@@ -2408,6 +2408,9 @@
       return Math.max(price, Math.round(base * (currentMode === "Retail" ? 1.25 : 1.18)) + (Number(delta) || 0));
     }
 
+    function syncSiteHeadH(){ var b=document.getElementById('promo-banner'); var h=document.querySelector('header'); var t=(b?b.offsetHeight:0)+(h?h.offsetHeight:0); document.documentElement.style.setProperty('--site-head-h', t+'px'); }
+    window.addEventListener('resize', syncSiteHeadH);
+    window.addEventListener('load', syncSiteHeadH);
     function openPDP(id, fromHistory) {
       syncSiteHeadH(); setTimeout(syncSiteHeadH,60);
       const p = products.find(x => x.id == id);
