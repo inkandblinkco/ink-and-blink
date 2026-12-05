@@ -1017,9 +1017,12 @@
   <!-- ===== FINAL MOBILE POLISH (must stay last so it wins the cascade) ===== -->
   <style id="mobile-polish">
     @media (max-width: 860px) {
-      .nav-actions .sn-icon-btn { min-width: 38px; min-height: 38px; justify-content: center; }
-      .sn-burger { width: 36px; height: 36px; min-width: 36px; margin-right: 0; }
+      header { align-items: center !important; }
+      header .brand, header .sn-search-box, header .nav-actions, header .sn-burger { align-self: center !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+      .nav-actions .sn-icon-btn { min-width: 38px; min-height: 38px; justify-content: center; align-items: center; }
+      .sn-burger { width: 36px; height: 36px; min-width: 36px; margin-right: 0; align-self: center !important; }
       .sn-burger span { width: 17px; }
+      .sn-search-box { height: 38px; }
     }
     @media (max-width: 600px) {
       .product-grid { gap: 10px !important; }
