@@ -3635,10 +3635,9 @@
       if (!el) return;
       syncSiteHeadH();
       var head = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--site-head-h')) || 120);
-      function go(behavior){ var y = el.getBoundingClientRect().top + window.pageYOffset - head - 24; window.scrollTo({ top: Math.max(0, y), behavior: behavior }); }
-      go('smooth');
-      setTimeout(function(){ go('auto'); }, 150);
-      setTimeout(function(){ go('auto'); }, 400);
+      var y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - head - 20);
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      setTimeout(function(){ window.scrollTo({ top: y, behavior: 'auto' }); }, 450);
     }
 
     // ---------- ADMIN PANEL ----------
