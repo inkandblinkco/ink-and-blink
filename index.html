@@ -454,7 +454,8 @@
     @media (max-width: 600px) {
       #shop-page { padding-top: 106px; padding-bottom: 76px; }
       .nova-marquee-section, .nova-worlds-section { padding-left: 1rem; padding-right: 1rem; }
-      .nova-item img { height: 170px; }
+      .nova-item { width: 160px; }
+      .nova-item img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: contain; }
       .anime-strip { display: flex; overflow-x: auto; scrollbar-width: none; gap: 10px; padding-bottom: 4px; }
       .anime-strip::-webkit-scrollbar { display: none; }
       .anime-card { flex: none; min-width: 140px; min-height: 72px; }
