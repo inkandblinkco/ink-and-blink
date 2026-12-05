@@ -2437,7 +2437,7 @@
       if (related.length === 0) related = products.filter(x => x.id != p.id);
       related = related.slice(0, 8);
 
-      document.getElementById("pdp-body").innerHTML = `<button class="pdp-back-float" onclick="closePDP()" aria-label="Back to store" title="Back to store"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>` + `<button class="pdp-back-float" onclick="closePDP()" aria-label="Back to store" title="Back to store"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>` + `
+      document.getElementById("pdp-body").innerHTML = `<button class="pdp-back-float" onclick="closePDP()" aria-label="Back to store" title="Back to store"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>` + `
         <div class="pdp-grid">
           <div class="pdp-gallery">
             <div class="pdp-main" id="pdp-main"></div>
@@ -3635,11 +3635,11 @@
       scrollToGrid();
     }
     function scrollToGrid() {
-      var el = document.getElementById("product-grid");
+      var el = document.getElementById("grid-title") || document.querySelector('.grid-head') || document.getElementById("product-grid");
       if (!el) return;
       syncSiteHeadH();
       var head = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--site-head-h')) || 112);
-      var y = el.getBoundingClientRect().top + window.pageYOffset - head - 28;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - head - 16;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
 
