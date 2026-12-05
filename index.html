@@ -343,7 +343,11 @@
     .worlds-more-btn.open .chev { transform: rotate(180deg); }
     .worlds-all-panel { display: none; margin-top: 10px; padding: 0; border: none; border-radius: 0; background: transparent; }
     .worlds-all-panel.on { display: block; }
-    .worlds-search { width: 100%; border: 1px solid #dcdce4; border-radius: 30px; padding: 10px 16px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: #17171d; background: #fff; margin-bottom: 12px; box-sizing: border-box; }
+    .worlds-head-actions { display:flex; align-items:center; gap:10px; margin-left:auto; flex-wrap:wrap; }
+    .worlds-search { width: 280px; max-width: 100%; border: 1px solid #dcdce4; border-radius: 30px; padding: 10px 16px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: #17171d; background: #fff; margin: 0; box-sizing: border-box; }
+    .worlds-hide-wrap { display:none; justify-content:center; margin-top: 12px; }
+    .worlds-all-panel.on .worlds-hide-wrap { display:flex; }
+    @media (max-width: 700px) { .worlds-head-actions { width:100%; margin-left:0; } .worlds-search { width:100%; } }
     .worlds-search:focus { outline: none; border-color: var(--purple-glow); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12); }
     .world-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 9px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
     .world-chips .anime-card { min-height: 84px; border-radius: 12px; }
@@ -1432,16 +1436,19 @@
     <section class="nova-worlds-section" id="worlds-section">
       <div class="worlds-head">
         <h2 class="worlds-title">Shop By Fan World</h2>
-        <button class="worlds-clear" id="worlds-clear" onclick="resetFilters()">✕ Clear filters</button>
+        <div class="worlds-head-actions">
+          <input class="worlds-search" id="worlds-search" type="search" placeholder="Search fan worlds..." oninput="onWorldSearchInput()" aria-label="Search fan worlds">
+          <button class="worlds-clear" id="worlds-clear" onclick="resetFilters()">✕ Clear filters</button>
+        </div>
       </div>
       <div class="anime-strip" id="anime-strip"></div>
       <div class="worlds-more-wrap" id="worlds-more-wrap">
         <button class="worlds-more-btn" id="worlds-more-btn" type="button" aria-expanded="false" aria-controls="worlds-all-panel" onclick="toggleWorldsPanel()">Show all fan worlds <span class="chev">▾</span></button>
       </div>
       <div class="worlds-all-panel" id="worlds-all-panel">
-        <input class="worlds-search" id="worlds-search" type="search" placeholder="Search fan worlds — e.g. Naruto, Demon Slayer…" oninput="onWorldSearchInput()" aria-label="Search fan worlds">
         <div class="world-chips" id="world-chips"></div>
         <p class="worlds-empty" id="worlds-empty">No fan world matches that name.</p>
+        <div class="worlds-hide-wrap"><button class="worlds-more-btn worlds-hide-btn" type="button" onclick="toggleWorldsPanel()">Hide fan worlds <span class="chev">▴</span></button></div>
       </div>
       <div class="world-subfilters" id="world-subfilters"></div>
     </section>
@@ -1819,7 +1826,7 @@
       top.forEach(([name, count]) => {
         strip.appendChild(makeWorldCard(name, count, currentWorld === name, () => filterWorld(name), false));
       });
-      renderWorldChips(list);
+      renderWorldChips(list, limit, top.map(([n]) => n));
       applyWorldsPanelState(list.length, limit);
       updateClearButton();
     }
@@ -1832,32 +1839,57 @@
       const limit = shown || worldsShownCount();
       if (!panel || !moreWrap || !btn) return;
       const hasMore = total > limit;
-      moreWrap.classList.toggle("on", hasMore);
+      moreWrap.classList.toggle("on", hasMore && !worldsPanelOpen);
       panel.classList.toggle("on", hasMore && worldsPanelOpen);
       btn.classList.toggle("open", worldsPanelOpen);
       btn.setAttribute("aria-expanded", worldsPanelOpen ? "true" : "false");
-      btn.innerHTML = (worldsPanelOpen ? "Hide fan world list" : `Show all ${total} fan worlds`) + ' <span class="chev">▾</span>';
+      btn.innerHTML = `Show all ${total} fan worlds <span class="chev">▾</span>`;
     }
 
-    function renderWorldChips(list) {
+    function renderWorldChips(list, limit, topNames) {
       const box = document.getElementById("world-chips");
       if (!box) return;
       const q = (document.getElementById("worlds-search")?.value || "").trim().toLowerCase();
-      const worlds = (list || worldList()).filter(([n]) => !q || n.toLowerCase().includes(q));
+      const full = (list || worldList());
+      const lim = (typeof limit === 'number') ? limit : (lastWorldLimit || worldsShownCount());
+      const topSet = new Set((!q && Array.isArray(topNames)) ? topNames : []);
+      const base = q ? full : full.filter(([n]) => !topSet.has(n));
+      const worlds = base.filter(([n]) => !q || n.toLowerCase().includes(q));
       box.innerHTML = "";
       worlds.forEach(([name, count]) => {
         box.appendChild(makeWorldCard(name, count, currentWorld === name, () => selectWorldFromPanel(name), true));
       });
       const empty = document.getElementById("worlds-empty");
       if (empty) empty.style.display = worlds.length ? "none" : "block";
+      const strip = document.getElementById("anime-strip");
+      if (strip) strip.style.display = q ? "none" : "";
     }
 
     function onWorldSearchInput() {
-      renderWorldChips();
+      const q = (document.getElementById("worlds-search")?.value || "").trim();
+      const list = worldList();
+      const limit = lastWorldLimit || worldsShownCount();
+      if (q) {
+        worldsPanelOpen = true;
+        renderWorldChips(list, limit);
+      } else {
+        // cleared search: restore normal expanded/top split
+        renderWorlds();
+        // keep panel open if it was open
+        if (worldsPanelOpen) { applyWorldsPanelState(list.length, limit); const panel=document.getElementById('worlds-all-panel'); const more=document.getElementById('worlds-more-wrap'); if(panel) panel.classList.add('on'); if(more) more.classList.remove('on'); }
+      }
+      applyWorldsPanelState(list.length, limit);
     }
 
     function toggleWorldsPanel() {
       worldsPanelOpen = !worldsPanelOpen;
+      if (!worldsPanelOpen) {
+        const search = document.getElementById("worlds-search");
+        if (search) search.value = "";
+        const strip = document.getElementById("anime-strip");
+        if (strip) strip.style.display = "";
+        renderWorldChips(worldList(), lastWorldLimit || worldsShownCount());
+      }
       applyWorldsPanelState();
       if (worldsPanelOpen) {
         const search = document.getElementById("worlds-search");
@@ -1867,6 +1899,10 @@
 
     function selectWorldFromPanel(name) {
       worldsPanelOpen = false;
+      const search = document.getElementById("worlds-search");
+      if (search) search.value = "";
+      const strip = document.getElementById("anime-strip");
+      if (strip) strip.style.display = "";
       filterWorld(name);
     }
 
