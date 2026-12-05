@@ -771,7 +771,7 @@
     .gate-skip:hover { color: #17171d; }
 
     /* ===== PRODUCT DETAIL PAGE ===== */
-    #pdp-view { position: fixed; left: 0; right: 0; bottom: 0; top: var(--site-head-h, 112px); z-index: 90; background: #fff; display: none; overflow-y: auto; }
+    #pdp-view { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--site-head-h, 112px) - 2px); z-index: 90; background: #fff; display: none; overflow-y: auto; border-top: 1px solid rgba(0,0,0,0.04); }
     #pdp-view.open { display: block; animation: fadeModal 0.25s ease; }
     .pdp-topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0.8rem 1.4rem; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #ececef; }
     .pdp-back { background: none; border: 1px solid #e4e4ea; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; color: #17171d; padding: 0.45rem 0.9rem; cursor: pointer; white-space: nowrap; }
@@ -1159,7 +1159,9 @@
     body.dark .pdp-details p { color: #d7cff0 !important; }
     body.dark .pdp-rel-name, body.dark .pdp-rel-price { color: #ead9ff !important; }
     body.dark .pdp-topbar .sn-search-ico { opacity: .8; }
-    body.dark .sn-burger span { background: #f4f1ff !important; }
+    body.dark .sn-burger span { background: #f4f1ff !important; } 
+    body.dark .pdp-wa, body.dark .pdp-wa:visited, body.dark .pdp-wa span { color: #fff !important; }
+    .save-chip { color: #fff !important; }
     body.dark .pdp-back:hover, body.dark .pdp-explore-chip:hover, body.dark .pdp-explore-top:hover, body.dark .pdp-wish-btn:hover, body.dark .pdp-rev-write:hover, body.dark .review-cta:hover { background: rgba(134,68,237,.25) !important; color: #fff !important; }
     body.dark .pdp-chip { background: rgba(193,92,255,.16) !important; color: #ead9ff !important; }
     body.dark .pdp-variant-chip.on { background: rgba(193,92,255,.18) !important; border-color: #c15cff !important; }
@@ -1595,7 +1597,7 @@
 
   <!-- PRODUCT DETAIL PAGE (fullscreen overlay) -->
   <div id="pdp-view">
-    <div class="pdp-body" id="pdp-body"><button class="pdp-back-float" onclick="closePDP()" aria-label="Back to store" title="Back to store"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+    <div class="pdp-body" id="pdp-body"></div>
   </div>
 
   <!-- ORDER PLACED PAGE -->
@@ -2407,6 +2409,7 @@
     }
 
     function openPDP(id, fromHistory) {
+      syncSiteHeadH(); setTimeout(syncSiteHeadH,60);
       const p = products.find(x => x.id == id);
       if (!p) return;
       if (!fromHistory && !(history.state && String(history.state.pdp) === String(id))) {
@@ -2431,7 +2434,7 @@
       if (related.length === 0) related = products.filter(x => x.id != p.id);
       related = related.slice(0, 8);
 
-      document.getElementById("pdp-body").innerHTML = `
+      document.getElementById("pdp-body").innerHTML = `<button class="pdp-back-float" onclick="closePDP()" aria-label="Back to store" title="Back to store"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>` + `<button class="pdp-back-float" onclick="closePDP()" aria-label="Back to store" title="Back to store"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>` + `
         <div class="pdp-grid">
           <div class="pdp-gallery">
             <div class="pdp-main" id="pdp-main"></div>
@@ -3629,7 +3632,12 @@
       scrollToGrid();
     }
     function scrollToGrid() {
-      document.getElementById("product-grid").scrollIntoView({ behavior: "smooth" });
+      var el = document.getElementById("product-grid");
+      if (!el) return;
+      syncSiteHeadH();
+      var head = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--site-head-h')) || 112);
+      var y = el.getBoundingClientRect().top + window.pageYOffset - head - 22;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
 
     // ---------- ADMIN PANEL ----------
