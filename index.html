@@ -773,9 +773,13 @@
     /* ===== PRODUCT DETAIL PAGE ===== */
     #pdp-view { position: fixed; inset: 0; z-index: 320; background: #fff; display: none; overflow-y: auto; }
     #pdp-view.open { display: block; animation: fadeModal 0.25s ease; }
-    .pdp-topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1.4rem; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #ececef; }
-    .pdp-back { background: none; border: 1px solid #e4e4ea; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; color: #17171d; padding: 0.45rem 0.9rem; cursor: pointer; }
+    .pdp-topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0.8rem 1.4rem; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #ececef; }
+    .pdp-back { background: none; border: 1px solid #e4e4ea; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; color: #17171d; padding: 0.45rem 0.9rem; cursor: pointer; white-space: nowrap; }
     .pdp-back:hover { background: #f4f4f7; }
+    .pdp-topbar-search { flex: 1; max-width: 520px; display: flex; align-items: center; gap: 8px; background: #f4f4f7; border: 1px solid #ececef; border-radius: 10px; padding: 0 12px; height: 40px; }
+    .pdp-topbar-search input { flex: 1; min-width: 0; border: none !important; background: transparent !important; font-family: inherit; font-size: 0.86rem; color: #17171d; outline: none; }
+    .pdp-topbar-search input::placeholder { color: #9a9aa4; }
+    .pdp-topbar-search .sn-search-ico { font-size: 0.85rem; opacity: 0.6; }
     .pdp-body { max-width: 1400px; margin: 0 auto; padding: 1.6rem 2rem 3rem; }
     .pdp-grid { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr); gap: 2.6rem; align-items: start; }
     .pdp-main { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: #f5f4f8; border: 1px solid #ececef; }
@@ -1139,6 +1143,19 @@
     body.dark .pdp-info h1 { color: #f4f1ff !important; }
     body.dark .pdp-main, body.dark .pdp-thumbs button { background: #1a1230 !important; border-color: rgba(255,255,255,.1) !important; }
     body.dark .pdp-back, body.dark .pdp-explore-chip, body.dark .pdp-explore-top, body.dark .pdp-wish-btn, body.dark .pdp-variant-chip, body.dark .pdp-rev-write, body.dark .review-cta, body.dark .pdp-rev-card, body.dark .pdp-rev-empty, body.dark .pdp-details, body.dark .pdp-rel-card { background: #180f30 !important; color: #ead9ff !important; border-color: rgba(160,100,255,.3) !important; }
+    body.dark .pdp-topbar { background: rgba(10,8,20,.96) !important; border-bottom-color: rgba(255,255,255,.08) !important; }
+    body.dark .pdp-topbar-search { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; }
+    body.dark .pdp-topbar-search input { color: #f4f1ff !important; }
+    body.dark .pdp-topbar-search input::placeholder { color: #8f87a8 !important; }
+    body.dark .pdp-back { background: #180f30 !important; color: #f4f1ff !important; border-color: rgba(160,100,255,.3) !important; }
+    body.dark .gate-close { color: #f4f1ff !important; }
+    body.dark .pdp-info p, body.dark .pdp-info span, body.dark .pdp-info label, body.dark .pdp-info li, body.dark .pdp-info .pdp-cat, body.dark .pdp-info .pdp-meta, body.dark .pdp-info .pdp-note, body.dark .pdp-info .pdp-price-note, body.dark .pdp-info .pdp-ship, body.dark .pdp-info .pdp-stock { color: #d7cff0 !important; }
+    body.dark .pdp-info .pdp-price, body.dark .pdp-info .price, body.dark .pdp-info h2, body.dark .pdp-info h3 { color: #f4f1ff !important; }
+    body.dark .pdp-details h3 { color: #f4f1ff !important; }
+    body.dark .pdp-details p { color: #d7cff0 !important; }
+    body.dark .pdp-rel-name, body.dark .pdp-rel-price { color: #ead9ff !important; }
+    body.dark .pdp-topbar .sn-search-ico { opacity: .8; }
+    body.dark .sn-burger span { background: #f4f1ff !important; }
     body.dark .pdp-back:hover, body.dark .pdp-explore-chip:hover, body.dark .pdp-explore-top:hover, body.dark .pdp-wish-btn:hover, body.dark .pdp-rev-write:hover, body.dark .review-cta:hover { background: rgba(134,68,237,.25) !important; color: #fff !important; }
     body.dark .pdp-chip { background: rgba(193,92,255,.16) !important; color: #ead9ff !important; }
     body.dark .pdp-variant-chip.on { background: rgba(193,92,255,.18) !important; border-color: #c15cff !important; }
@@ -1576,6 +1593,10 @@
   <div id="pdp-view">
     <div class="pdp-topbar">
       <button class="pdp-back" onclick="closePDP()">‹ Back to Store</button>
+      <div class="pdp-topbar-search">
+        <span class="sn-search-ico">🔍</span>
+        <input type="text" id="pdp-search-input" placeholder="Search products..." autocomplete="off" oninput="var v=this.value;var m=document.getElementById('search-input');if(m)m.value=v;onSearchInput(v);" onkeydown="if(event.key==='Enter'){var m=document.getElementById('search-input');if(m)m.value=this.value;onSearchEnter();closePDP();}">
+      </div>
       <button class="gate-close" onclick="closePDP()" aria-label="Close details">&times;</button>
     </div>
     <div class="pdp-body" id="pdp-body"></div>
