@@ -2681,7 +2681,7 @@
     }
 
     function onSearchEnter() {
-      if (currentSearch) document.getElementById("product-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (currentSearch) scrollToGrid();
     }
 
     function clearSearch() {
@@ -2894,8 +2894,6 @@
         ? wanted
         : (categories.find(c => c.toLowerCase().includes(wanted.toLowerCase())) || "All");
       filterCategory(found);
-      const grid = document.getElementById("product-grid");
-      if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     // ---------- Snitch-style category drawer ----------
@@ -2941,8 +2939,6 @@
         b.onclick = () => {
           filterCategory(cat);
           closeCatDrawer();
-          const grid = document.getElementById("product-grid");
-          if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
         };
         nav.appendChild(b);
       });
@@ -3635,12 +3631,14 @@
       scrollToGrid();
     }
     function scrollToGrid() {
-      var el = document.getElementById("grid-title") || document.querySelector('.grid-head') || document.getElementById("product-grid");
+      var el = document.querySelector('.grid-head') || document.getElementById("grid-title") || document.getElementById("product-grid");
       if (!el) return;
       syncSiteHeadH();
-      var head = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--site-head-h')) || 112);
-      var y = el.getBoundingClientRect().top + window.pageYOffset - head - 16;
-      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      var head = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--site-head-h')) || 120);
+      function go(behavior){ var y = el.getBoundingClientRect().top + window.pageYOffset - head - 24; window.scrollTo({ top: Math.max(0, y), behavior: behavior }); }
+      go('smooth');
+      setTimeout(function(){ go('auto'); }, 150);
+      setTimeout(function(){ go('auto'); }, 400);
     }
 
     // ---------- ADMIN PANEL ----------
