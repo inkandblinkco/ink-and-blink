@@ -1161,7 +1161,7 @@
     body.dark .pdp-topbar .sn-search-ico { opacity: .8; }
     body.dark .sn-burger span { background: #f4f1ff !important; } 
     body.dark .pdp-wa, body.dark .pdp-wa:visited, body.dark .pdp-wa span { color: #fff !important; }
-    .save-chip { color: #fff !important; }
+    body.dark .pdp-info .save-chip, body.dark .save-chip, .save-chip { color: #fff !important; }
     body.dark .pdp-back:hover, body.dark .pdp-explore-chip:hover, body.dark .pdp-explore-top:hover, body.dark .pdp-wish-btn:hover, body.dark .pdp-rev-write:hover, body.dark .review-cta:hover { background: rgba(134,68,237,.25) !important; color: #fff !important; }
     body.dark .pdp-chip { background: rgba(193,92,255,.16) !important; color: #ead9ff !important; }
     body.dark .pdp-variant-chip.on { background: rgba(193,92,255,.18) !important; border-color: #c15cff !important; }
@@ -3639,7 +3639,7 @@
       if (!el) return;
       syncSiteHeadH();
       var head = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--site-head-h')) || 112);
-      var y = el.getBoundingClientRect().top + window.pageYOffset - head - 22;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - head - 28;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
 
