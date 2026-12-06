@@ -161,6 +161,8 @@
     .crop-hint { font-size: 0.74rem; color: var(--muted); max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .crop-actions { display: flex; gap: 8px; }
     .crop-note { font-size: 0.74rem; font-weight: 700; color: #0d7a3d; margin-top: 4px; }
+    .crop-ratio-btn { border:1px solid #d8d8e2; background:#fff; color:#444; border-radius:8px; padding:5px 10px; font-size:0.72rem; font-weight:700; cursor:pointer; }
+    .crop-ratio-btn.active { background:#efe8ff; border-color:#8a5cf6; color:#5a2ecc; }
 
     @media (max-width: 1100px) {
       .two-col { grid-template-columns: 1fr; gap: 0; }
@@ -245,7 +247,7 @@
         <input type="text" id="new-img-url" placeholder="https://… or images/photo.webp">
         <label>Extra Photos (product page gallery):</label>
         <div class="sync-note" style="margin-top:0.25rem;">
-          Pick photos from your computer or choose ones already in the photo library — no links to copy. Every picked photo is cropped to 3:4, saved as a real file when you press <b>+ Save Product</b>, and goes live when you <b>Publish</b>.
+          Pick photos from your computer or choose ones already in the photo library — no links to copy. Product photos crop to <b>3:4</b> and card/tile images crop to <b>16:9</b> (you can switch in the cropper). Files are saved when you press <b>+ Save Product</b> and go live when you <b>Publish</b>.
         </div>
         <div id="extra-photo-strip" class="photo-strip"></div>
         <div class="photo-actions">
@@ -602,9 +604,13 @@ function json_(o) {
   <div id="crop-modal" class="crop-backdrop" onclick="if(event.target===this) cancelCrop()">
     <div class="crop-box" role="dialog" aria-modal="true" aria-labelledby="crop-title">
       <div class="crop-head">
-        <div>
-          <h3 id="crop-title">Crop photo to 3:4</h3>
-          <div class="crop-subtitle" id="crop-subtitle">Drag to move · zoom to frame the product</div>
+                <div>
+          <h3 id="crop-title">Crop photo</h3>
+          <div class="crop-subtitle" id="crop-subtitle">Drag to move ? zoom to frame</div>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <button type="button" class="mini crop-ratio-btn" id="crop-ratio-34" onclick="setCropRatio('3:4')">3:4 Product</button>
+            <button type="button" class="mini crop-ratio-btn" id="crop-ratio-169" onclick="setCropRatio('16:9')">16:9 Card</button>
+          </div>
         </div>
         <button type="button" class="mini" onclick="cancelCrop()" title="Close">✕</button>
       </div>
@@ -1332,14 +1338,57 @@ function json_(o) {
     // uploaded. The crop is taken from the original image at its own
     // resolution (never upscaled) and encoded once, so nothing is compressed
     // twice. 3:4 matches the storefront's product card and product page.
-    const CROP_RATIO_W = 3;
-    const CROP_RATIO_H = 4;
-    const CROP_MAX_W = 900;    // 900 × 1200 — sharper than the old 675 × 900
-    const CROP_MAX_H = 1200;
+        const CROP_RATIOS = {
+      '3:4':  { w: 3, h: 4, maxW: 900,  maxH: 1200, label: '3:4 Product' },
+      '16:9': { w: 16, h: 9, maxW: 1280, maxH: 720,  label: '16:9 Card' }
+    };
     const CROP_MIN_ZOOM = 1;   // 1 = the photo just fills the frame
     const CROP_MAX_ZOOM = 4;
     const croppedPicks = new WeakMap();  // File -> { dataUrl, ext, width, height }
     let cropSession = null;
+
+    function cropRatioConfig(ratio) { return CROP_RATIOS[ratio] || CROP_RATIOS['3:4']; }
+    function cropCurrentRatio() { return cropSession ? cropRatioConfig(cropSession.ratio) : CROP_RATIOS['3:4']; }
+    function syncCropRatioUI() {
+      const ratio = cropSession ? cropSession.ratio : '3:4';
+      const b34 = document.getElementById('crop-ratio-34');
+      const b169 = document.getElementById('crop-ratio-169');
+      if (b34) b34.classList.toggle('active', ratio === '3:4');
+      if (b169) b169.classList.toggle('active', ratio === '16:9');
+      const frame = document.getElementById('crop-frame');
+      if (frame) {
+        const cfg = cropRatioConfig(ratio);
+        frame.style.aspectRatio = cfg.w + ' / ' + cfg.h;
+        frame.style.width = ratio === '16:9' ? 'min(100%, 460px)' : 'min(100%, 330px)';
+      }
+      const title = document.getElementById('crop-title');
+      if (title) title.textContent = 'Crop photo to ' + ratio;
+    }
+    function setCropRatio(ratio) {
+      if (!cropSession || !CROP_RATIOS[ratio]) return;
+      const cfg = cropRatioConfig(ratio);
+      cropSession.ratio = ratio;
+      cropSession.ratioW = cfg.w;
+      cropSession.ratioH = cfg.h;
+      cropSession.maxW = cfg.maxW;
+      cropSession.maxH = cfg.maxH;
+      const frame = cropSession.frame;
+      syncCropRatioUI();
+      // re-measure frame after aspect-ratio change
+      cropSession.FW = frame.clientWidth || (ratio === '16:9' ? 460 : 330);
+      cropSession.FH = frame.clientHeight || Math.round(cropSession.FW * cfg.h / cfg.w);
+      const fitScale = Math.max(cropSession.FW / cropSession.W, cropSession.FH / cropSession.H);
+      cropSession.fitScale = fitScale;
+      cropSession.baseW = cropSession.W * fitScale;
+      cropSession.baseH = cropSession.H * fitScale;
+      cropSession.zoom = 1; cropSession.dx = 0; cropSession.dy = 0;
+      const el = document.getElementById('crop-img');
+      if (el) { el.style.width = cropSession.baseW + 'px'; el.style.height = cropSession.baseH + 'px'; }
+      const zoomEl = document.getElementById('crop-zoom');
+      if (zoomEl) zoomEl.value = '100';
+      cropClampOffsets();
+      cropPaint();
+    }
 
     function cropClamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
@@ -1355,9 +1404,11 @@ function json_(o) {
 
     // Opens the cropper for one file and resolves with the cropped shot:
     // { dataUrl, ext, width, height }. Resolves null when cancelled.
-    function cropPickedPhoto(file, label) {
+    function cropPickedPhoto(file, label, ratio) {
       if (!file) return Promise.resolve(null);
       if (cropSession) return Promise.resolve(null);
+      ratio = (ratio && CROP_RATIOS[ratio]) ? ratio : '3:4';
+      const cfg = cropRatioConfig(ratio);
       return loadPhotoFile(file).then(({ img, url }) => new Promise(resolve => {
         const modal = document.getElementById("crop-modal");
         const frame = document.getElementById("crop-frame");
@@ -1366,8 +1417,10 @@ function json_(o) {
         // The modal must be visible before measuring, or clientWidth is 0.
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
-        const FW = frame.clientWidth || 330;
-        const FH = frame.clientHeight || Math.round(FW * CROP_RATIO_H / CROP_RATIO_W);
+        frame.style.aspectRatio = cfg.w + ' / ' + cfg.h;
+        frame.style.width = ratio === '16:9' ? 'min(100%, 460px)' : 'min(100%, 330px)';
+        const FW = frame.clientWidth || (ratio === '16:9' ? 460 : 330);
+        const FH = frame.clientHeight || Math.round(FW * cfg.h / cfg.w);
 
         const W = img.naturalWidth || img.width;
         const H = img.naturalHeight || img.height;
@@ -1387,7 +1440,8 @@ function json_(o) {
         cropSession = {
           file, img, url, frame, FW, FH, W, H, fitScale, baseW, baseH,
           zoom: 1, dx: 0, dy: 0, pointers: new Map(), drag: null, pinch: null,
-          applied: false, resolve
+          applied: false, resolve,
+          ratio, ratioW: cfg.w, ratioH: cfg.h, maxW: cfg.maxW, maxH: cfg.maxH
         };
 
         const el = document.getElementById("crop-img");
@@ -1397,14 +1451,15 @@ function json_(o) {
         el.style.transform = "translate(-50%, -50%)";
 
         const subtitle = document.getElementById("crop-subtitle");
-        if (subtitle) subtitle.textContent = W + " × " + H + " px original — crop to 3:4";
+        if (subtitle) subtitle.textContent = W + " x " + H + " px original - crop to " + ratio;
         const nameEl = document.getElementById("crop-name");
-        if (nameEl) nameEl.textContent = (label ? label + " · " : "") + (file.name || "photo");
+        if (nameEl) nameEl.textContent = (label ? label + " - " : "") + (file.name || "photo");
         const zoomEl = document.getElementById("crop-zoom");
         if (zoomEl) zoomEl.value = "100";
         const applyBtn = document.getElementById("crop-apply-btn");
         if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = "Crop & use photo"; }
 
+        syncCropRatioUI();
         cropClampOffsets();
         cropPaint();
         frame.focus();
@@ -1464,17 +1519,20 @@ function json_(o) {
     // Biggest 3:4 output the crop can give without upscaling, capped at 900×1200.
     // Sizes are whole steps of 4 px tall / 3 px wide so the ratio is exact.
     function cropOutputSize(rect) {
+      const cfg = cropCurrentRatio();
+      const rw = cfg.w, rh = cfg.h;
       const maxW = Math.floor(rect.w + 1e-6);
       const maxH = Math.floor(rect.h + 1e-6);
-      if (maxH < 4 || maxW < 3) {
+      if (maxH < rh || maxW < rw) {
         return { w: Math.max(1, maxW), h: Math.max(1, maxH) };
       }
-      let h = Math.min(CROP_MAX_H, Math.floor(maxH / 4) * 4);
-      let w = h * CROP_RATIO_W / CROP_RATIO_H;
+      let h = Math.min(cfg.maxH, Math.floor(maxH / rh) * rh);
+      let w = Math.round(h * rw / rh);
       if (w > maxW) {
-        w = Math.floor(maxW / 3) * 3;
-        h = w * CROP_RATIO_H / CROP_RATIO_W;
+        w = Math.floor(maxW / rw) * rw;
+        h = Math.round(w * rh / rw);
       }
+      w = Math.round(h * rw / rh);
       return { w, h };
     }
 
@@ -1483,11 +1541,13 @@ function json_(o) {
       if (!s) return;
       const el = document.getElementById("crop-img");
       if (el) el.style.transform = "translate(-50%, -50%) translate(" + s.dx.toFixed(2) + "px, " + s.dy.toFixed(2) + "px) scale(" + s.zoom + ")";
-      const out = cropOutputSize(cropSourceRect());
+            const out = cropOutputSize(cropSourceRect());
       const info = document.getElementById("crop-info");
       if (info) {
-        info.innerHTML = "Output <b>" + out.w + " × " + out.h + " px</b> · exact 3:4" +
-          (out.h < 600 ? '<br><span style="color:#b45309">Small crop — zoom out a little for a sharper photo.</span>' : "");
+        const ratio = cropSession ? cropSession.ratio : '3:4';
+        const minH = ratio === '16:9' ? 360 : 600;
+        info.innerHTML = "Output <b>" + out.w + " x " + out.h + " px</b> - exact " + ratio +
+          (out.h < minH ? '<br><span style="color:#b45309">Small crop - zoom out a little for a sharper photo.</span>' : "");
       }
       const zoomEl = document.getElementById("crop-zoom");
       if (zoomEl && Number(zoomEl.value) !== Math.round(s.zoom * 100)) zoomEl.value = String(Math.round(s.zoom * 100));
@@ -1733,7 +1793,8 @@ function json_(o) {
       let note = row ? row.querySelector(".crop-note") : null;
       if (!file) { if (note) note.remove(); return; }
       const labelNode = row ? row.querySelector(".img-row-label") : null;
-      const shot = await cropPickedPhoto(file, labelNode ? labelNode.textContent.trim() : "Tile image");
+      const tileLabel = labelNode ? labelNode.textContent.trim() : "Tile image";
+      const shot = await cropPickedPhoto(file, tileLabel, "16:9");
       if (!shot) { input.value = ""; if (note) note.remove(); return; }
       if (row) {
         if (!note) {
