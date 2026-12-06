@@ -328,8 +328,8 @@
     .worlds-title::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 5px; border-radius: 3px; background: var(--purple-glow); }
     .worlds-clear { display: none; align-items: center; gap: 6px; border: 1px solid #d9d9e0; background: #fff; color: #43434d; font-weight: 700; font-size: 0.78rem; padding: 8px 14px; border-radius: 30px; cursor: pointer; }
     .worlds-clear:hover { border-color: var(--purple-glow); color: var(--purple-glow); }
-    .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
-    .anime-card { aspect-ratio: 16 / 9; min-height: 0; border: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform 0.25s, filter 0.3s, box-shadow 0.25s; overflow: hidden; position: relative; padding: 8px 9px; }
+    .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+    .anime-card { aspect-ratio: 16 / 9; min-height: 0; border: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform 0.25s, filter 0.3s, box-shadow 0.25s; overflow: hidden; position: relative; padding: 6px 8px; }
     .anime-card:hover { transform: translateY(-3px); filter: brightness(1.12); box-shadow: 0 12px 26px rgba(20, 20, 40, 0.16); }
     .anime-card.active { outline: 3px solid var(--purple-glow); outline-offset: 2px; }
     .anime-card > .w-name { font-weight: 800; font-size: 0.79rem; color: #fff; text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); line-height: 1.22; }
@@ -353,9 +353,9 @@
     .worlds-all-panel.on .worlds-hide-wrap { display:flex; }
     @media (max-width: 700px) { .worlds-head-actions { width:auto; margin-left:auto; } .worlds-search.on { width: 180px; } }
     .worlds-search:focus { outline: none; border-color: var(--purple-glow); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12); }
-    .world-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
-    .world-chips .anime-card { aspect-ratio: 16 / 9; min-height: 0; border-radius: 12px; }
-    .world-chips .anime-card .w-name { font-size: 0.79rem; }
+    .world-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+    .world-chips .anime-card { aspect-ratio: 16 / 9; min-height: 0; border-radius: 10px; }
+    .world-chips .anime-card .w-name { font-size: 0.76rem; }
     .worlds-empty { display: none; margin: 8px 2px 0; font-size: 0.8rem; color: var(--muted); }
     .world-subfilters { display: none; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid #ececef; }
     .world-subfilters.on { display: flex; }
@@ -460,8 +460,9 @@
       .nova-marquee-section, .nova-worlds-section { padding-left: 1rem; padding-right: 1rem; }
       .nova-item { width: 160px; }
       .nova-item img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: contain; }
-      .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; overflow: visible; }
-      .anime-card { min-width: 0; aspect-ratio: 16 / 9; min-height: 0; }
+      .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; overflow: visible; }
+      .anime-card { min-width: 0; aspect-ratio: 16 / 9; min-height: 0; padding: 6px; }
+      .anime-card > .w-name { font-size: 0.68rem; line-height: 1.15; }
       .anime-card .w-arrow { display: none; }
       .worlds-all-panel { padding: 11px; }
       .world-chips { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); max-height: 46vh; overflow-y: auto; padding-right: 2px; }
@@ -635,8 +636,8 @@
     .grid-head h2, .testimonials h2, .nova-marquee-title h2, .worlds-title { text-transform: uppercase; font-size: 1.6rem !important; font-weight: 800 !important; letter-spacing: 0.4px !important; }
 
     .categories-bar { gap: 16px; padding: 0.4rem 2rem 1.6rem; max-width: 1500px; margin: 0 auto; }
-    .cat-btn { width: 220px; flex: none; }
-    .cat-circle { width: 100%; aspect-ratio: 16 / 9; height: auto !important; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 44px; }
+    .cat-btn { width: 150px; flex: none; }
+    .cat-circle { width: 100%; aspect-ratio: 16 / 9; height: auto !important; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 32px; }
     .cat-circle img.cat-fill { border-radius: 12px !important; opacity: 0.92; }
     .cat-emoji { position: relative; z-index: 1; text-shadow: 0 4px 18px rgba(0,0,0,0.5); }
     .cat-btn:hover .cat-circle { transform: translateY(-5px) scale(1.02); box-shadow: 0 16px 34px rgba(20, 20, 40, 0.18) !important; }
@@ -670,7 +671,7 @@
     /* Straight (never tilted) photo tiles in a 3:4 frame, full banner height. */
     .sn-prod-card { position: relative; flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; background: transparent; border-radius: 18px; padding: 0; display: flex; align-items: center; justify-content: center; box-shadow: none; overflow: visible; }
     .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { width: auto; transform: none; }
-    .sn-prod-card img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; border-radius: 18px; display: block; }
+    .sn-prod-card img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 18px; display: block; }
     .sn-prod-price { position: absolute; right: -12px; top: -12px; background: #5a2ecc; color: #fff; font-weight: 800; font-size: 0.85rem; padding: 0.42rem 0.8rem; border-radius: 999px; box-shadow: 0 12px 26px rgba(0,0,0,0.35); white-space: nowrap; }
     body.wholesale .sn-prod-price { background: #2f6fd0; }
     .sn-slide .sn-shade { display: none; }
@@ -1038,8 +1039,8 @@
       .product-grid { gap: 10px !important; }
       .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; left: 7px !important; bottom: 7px !important; }
       .categories-bar { padding: 0.6rem 1rem 1rem !important; }
-      .cat-btn { width: 160px !important; flex: 0 0 auto !important; }
-      .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 30px !important; }
+      .cat-btn { width: 130px !important; flex: 0 0 auto !important; }
+      .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 24px !important; }
       .cat-label { font-size: 0.66rem !important; }
       .sn-stats-row { flex-wrap: nowrap !important; gap: 0.4rem !important; padding: 1.2rem 0.6rem 0.6rem !important; }
       .sn-stats-row .stat { flex: 1 1 0; min-width: 0; }
