@@ -286,7 +286,7 @@
     .categories-bar { display: flex; gap: 26px; align-items: flex-start; justify-content: center; flex-wrap: wrap; padding: 0.8rem 2rem 1.4rem; overflow-x: auto; scrollbar-width: none; }
     .categories-bar::-webkit-scrollbar { display: none; }
     .cat-btn { background: none !important; border: none !important; padding: 0 !important; backdrop-filter: none !important; box-shadow: none !important; display: flex; flex-direction: column; align-items: center; gap: 9px; white-space: nowrap; cursor: pointer; }
-    .cat-circle { width: 80px; height: 80px; border-radius: 50%; background: var(--bg-card); border: 2px solid rgba(160, 100, 255, 0.22); display: flex; align-items: center; justify-content: center; font-size: 30px; transition: all 0.25s ease; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
+    .cat-circle { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 12px; background: var(--bg-card); border: 2px solid rgba(160, 100, 255, 0.22); display: flex; align-items: center; justify-content: center; font-size: 30px; transition: all 0.25s ease; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); position: relative; overflow: hidden; }
     .cat-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.3px; }
     .cat-btn:hover .cat-circle { transform: translateY(-4px) scale(1.06); border-color: var(--purple-glow); box-shadow: 0 12px 28px rgba(134, 68, 237, 0.35); }
     .cat-btn.active .cat-circle { border-color: var(--purple-glow); box-shadow: 0 0 0 4px rgba(134, 68, 237, 0.18), 0 12px 28px rgba(134, 68, 237, 0.35); }
@@ -634,8 +634,8 @@
     .grid-head h2, .testimonials h2, .nova-marquee-title h2, .worlds-title { text-transform: uppercase; font-size: 1.6rem !important; font-weight: 800 !important; letter-spacing: 0.4px !important; }
 
     .categories-bar { gap: 16px; padding: 0.4rem 2rem 1.6rem; max-width: 1500px; margin: 0 auto; }
-    .cat-btn { width: 220px; flex: none; }
-    .cat-circle { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 44px; }
+    .cat-btn { width: 150px; flex: none; }
+    .cat-circle { width: 100%; aspect-ratio: 16 / 9; height: auto !important; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 32px; }
     .cat-circle img.cat-fill { border-radius: 12px !important; opacity: 0.92; }
     .cat-emoji { position: relative; z-index: 1; text-shadow: 0 4px 18px rgba(0,0,0,0.5); }
     .cat-btn:hover .cat-circle { transform: translateY(-5px) scale(1.02); box-shadow: 0 16px 34px rgba(20, 20, 40, 0.18) !important; }
@@ -711,7 +711,8 @@
       .sn-prod-price { font-size: 0.66rem; padding: 0.28rem 0.55rem; right: -7px; top: -7px; }
       .sn-slide-copy { padding: 0 1.1rem 0.6rem; }
       .sn-slide-copy .sn-eyebrow { font-size: 0.56rem; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 0.4rem; }
-      .sn-slide-copy h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+      .sn-slide-copy h2 { font-size: 1.45rem; margin-bottom: 0.25rem; white-space: nowrap; }
+      .sn-slide-copy h2 br { display: none; }
       .sn-slide-copy p { font-size: 0.72rem; line-height: 1.45; max-width: 330px; margin-bottom: 0.4rem; }
       .sn-from { font-size: 0.58rem; letter-spacing: 1.1px; margin-bottom: 0.55rem; }
       .sn-from b { font-size: 1.15rem; }
@@ -1035,8 +1036,8 @@
       .product-grid { gap: 10px !important; }
       .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; left: 7px !important; bottom: 7px !important; }
       .categories-bar { padding: 0.6rem 1rem 1rem !important; }
-      .cat-btn { width: 160px !important; flex: 0 0 auto !important; }
-      .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 30px !important; }
+      .cat-btn { width: 130px !important; flex: 0 0 auto !important; }
+      .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 24px !important; }
       .cat-label { font-size: 0.66rem !important; }
       .sn-stats-row { flex-wrap: nowrap !important; gap: 0.4rem !important; padding: 1.2rem 0.6rem 0.6rem !important; }
       .sn-stats-row .stat { flex: 1 1 0; min-width: 0; }
