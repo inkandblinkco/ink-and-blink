@@ -659,7 +659,8 @@
     .sn-slide-copy .sn-eyebrow { display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #e8dcff; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); padding: 5px 14px; border-radius: 20px; margin-bottom: 0.9rem; }
     .sn-slide-copy h2 { font-family: 'Poppins', sans-serif; text-transform: uppercase; font-weight: 800; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.02; margin-bottom: 0.65rem; letter-spacing: -0.3px; }
     .sn-slide-copy p { font-size: clamp(0.82rem, 1.05vw, 0.95rem); color: rgba(255,255,255,0.82); margin-bottom: 0.9rem; line-height: 1.55; max-width: 440px; }
-    .sn-from { display: flex; align-items: baseline; gap: 9px; margin: 0 0 1.15rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.68); }
+    .sn-cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .sn-from { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.68); }
     .sn-from b { font-size: clamp(1.35rem, 2.2vw, 1.95rem); font-weight: 800; color: #fff; letter-spacing: -0.3px; text-transform: none; line-height: 1; }
     .sn-slide-copy button { background: #fff; color: #17131f; border: none; border-radius: 8px; padding: 0.9rem 2rem; font-weight: 800; font-size: 0.86rem; letter-spacing: 0.6px; cursor: pointer; font-family: inherit; transition: transform .18s ease, background .18s ease; }
     .sn-slide-copy button:hover { background: #f1ecff; transform: translateY(-2px); }
@@ -694,7 +695,8 @@
       .sn-slide-copy .sn-eyebrow { font-size: 0.6rem; letter-spacing: 1.1px; padding: 4px 11px; margin-bottom: 0.5rem; }
       .sn-slide-copy h2 { font-size: clamp(1.7rem, 4.2vw, 2.4rem); margin-bottom: 0.4rem; }
       .sn-slide-copy p { font-size: clamp(0.74rem, 1.5vw, 0.88rem); line-height: 1.5; margin: 0 auto 0.6rem; max-width: 430px; }
-      .sn-from { justify-content: center; font-size: 0.6rem; letter-spacing: 1.2px; margin-bottom: 0.85rem; gap: 6px; }
+      .sn-cta-row { justify-content: center; gap: 12px; }
+      .sn-from { justify-content: center; font-size: 0.6rem; letter-spacing: 1.2px; margin-bottom: 0; gap: 6px; }
       .sn-from b { font-size: clamp(1.2rem, 2.6vw, 1.55rem); }
       .sn-slide-copy button { padding: 0.72rem 1.5rem; font-size: 0.76rem; }
       .sn-sl-btn { width: 36px; height: 36px; font-size: 1rem; top: 42%; }
@@ -714,7 +716,8 @@
       .sn-slide-copy h2 { font-size: 1.45rem; margin-bottom: 0.25rem; white-space: nowrap; }
       .sn-slide-copy h2 br { display: none; }
       .sn-slide-copy p { font-size: 0.72rem; line-height: 1.45; max-width: 330px; margin-bottom: 0.4rem; }
-      .sn-from { font-size: 0.58rem; letter-spacing: 1.1px; margin-bottom: 0.55rem; }
+      .sn-cta-row { justify-content: center; gap: 10px; flex-wrap: nowrap; }
+      .sn-from { font-size: 0.58rem; letter-spacing: 1.1px; margin-bottom: 0; gap: 6px; }
       .sn-from b { font-size: 1.15rem; }
       .sn-slide-copy button { padding: 0.7rem 1.4rem; font-size: 0.74rem; }
       .sn-sl-btn { width: 34px; height: 34px; font-size: 1rem; }
@@ -2793,14 +2796,14 @@
     // deleting a banner product falls through to another item from the same
     // category instead of showing a random product.
     const SN_SLIDES = [
-      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "⚔️ Signature Katanas", title: "OWN YOUR<br>FANDOM.", sub: "Hand-checked 104 cm katanas — display-grade finishes, safely packed and shipped India-wide.", label: "SHOP NOW →" },
-      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "🕷️ LED Masks & Helmets", title: "WEAR<br>THE MASK.", sub: "Flicker-eye LED masks and wearable helmets — the pieces everyone stops to ask about.", label: "SHOP NOW →" },
-      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🪄 Wands & Magic", title: "CAST A<br>SPELL.", sub: "Light-up, fire-effect and boxed wands for the fan who already owns the robe.", label: "SHOP NOW →" },
-      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🎎 Collectible Figures", title: "BUILD THE<br>SHELF.", sub: "From Q-posket cuties to 1/6 scale showpieces — thousands of figures across 47 fan worlds.", label: "SHOP NOW →" },
-      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "🎁 The Gift Edit", title: "GIFTS THAT<br>HIT.", sub: "Gift-boxed pen sets, diaries and keepsakes — ready to gift, wrapped safe and shipped fast.", label: "SHOP NOW →" }
+      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "⚔️ Signature Katanas", title: "OWN YOUR<br> FANDOM.", sub: "Hand-checked 104 cm katanas — display-grade finishes, safely packed and shipped India-wide.", label: "SHOP NOW →" },
+      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "🕷️ LED Masks & Helmets", title: "WEAR<br> THE MASK.", sub: "Flicker-eye LED masks and wearable helmets — the pieces everyone stops to ask about.", label: "SHOP NOW →" },
+      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🪄 Wands & Magic", title: "CAST A<br> SPELL.", sub: "Light-up, fire-effect and boxed wands for the fan who already owns the robe.", label: "SHOP NOW →" },
+      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🎎 Collectible Figures", title: "BUILD THE<br> SHELF.", sub: "From Q-posket cuties to 1/6 scale showpieces — thousands of figures across 47 fan worlds.", label: "SHOP NOW →" },
+      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "🎁 The Gift Edit", title: "GIFTS THAT<br> HIT.", sub: "Gift-boxed pen sets, diaries and keepsakes — ready to gift, wrapped safe and shipped fast.", label: "SHOP NOW →" }
     ];
     const SN_SLIDES_WHOLESALE = [
-      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "💼 Artesania Wholesale", title: "SCALE YOUR<br>STORE.", sub: "Reseller pricing on every katana — verified margins, MOQ ₹5,000 and weekly restocks.", label: "SHOP NOW →" },
+      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "💼 Artesania Wholesale", title: "SCALE YOUR<br> STORE.", sub: "Reseller pricing on every katana — verified margins, MOQ ₹5,000 and weekly restocks.", label: "SHOP NOW →" },
       { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "📦 B2B Pricing Active", title: "STOCK WHAT<br>SELLS.", sub: "LED masks are our fastest reorder — reseller price at 1.5× supplier cost.", label: "SHOP NOW →" },
       { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🤝 Bulk Wands", title: "MARGIN-PROOF<br>MAGIC.", sub: "Boxed and light-up wands move in every gift store — mixed cases available on request.", label: "SHOP NOW →" },
       { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🏷️ Reseller Prices", title: "FILL THE<br>SHELF.", sub: "Figures from entry price to 1/6 scale premium — one catalog, one invoice, GST included.", label: "SHOP NOW →" },
@@ -2895,8 +2898,10 @@
             '<span class="sn-eyebrow">' + s.eyebrow + '</span>' +
             '<h2>' + s.title + '</h2>' +
             '<p>' + s.sub + '</p>' +
-            (from ? '<div class="sn-from">Starting from <b>₹' + from.toLocaleString("en-IN") + '</b></div>' : '') +
-            '<button onclick="snGoCat(' + i + ')">' + s.label + '</button>' +
+            '<div class="sn-cta-row">' +
+              (from ? '<div class="sn-from">Starting from <b>₹' + from.toLocaleString("en-IN") + '</b></div>' : '') +
+              '<button onclick="snGoCat(' + i + ')">' + s.label + '</button>' +
+            '</div>' +
           '</div>' +
           '<div class="sn-slide-media">' + cards + '</div>' +
         '</div>';
