@@ -328,8 +328,8 @@
     .worlds-title::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 5px; border-radius: 3px; background: var(--purple-glow); }
     .worlds-clear { display: none; align-items: center; gap: 6px; border: 1px solid #d9d9e0; background: #fff; color: #43434d; font-weight: 700; font-size: 0.78rem; padding: 8px 14px; border-radius: 30px; cursor: pointer; }
     .worlds-clear:hover { border-color: var(--purple-glow); color: var(--purple-glow); }
-    .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 9px; }
-    .anime-card { min-height: 64px; border: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform 0.25s, filter 0.3s, box-shadow 0.25s; overflow: hidden; position: relative; padding: 8px 9px; }
+    .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
+    .anime-card { aspect-ratio: 16 / 9; min-height: 0; border: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform 0.25s, filter 0.3s, box-shadow 0.25s; overflow: hidden; position: relative; padding: 8px 9px; }
     .anime-card:hover { transform: translateY(-3px); filter: brightness(1.12); box-shadow: 0 12px 26px rgba(20, 20, 40, 0.16); }
     .anime-card.active { outline: 3px solid var(--purple-glow); outline-offset: 2px; }
     .anime-card > .w-name { font-weight: 800; font-size: 0.79rem; color: #fff; text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); line-height: 1.22; }
@@ -344,13 +344,16 @@
     .worlds-all-panel { display: none; margin-top: 10px; padding: 0; border: none; border-radius: 0; background: transparent; }
     .worlds-all-panel.on { display: block; }
     .worlds-head-actions { display:flex; align-items:center; gap:10px; margin-left:auto; flex-wrap:wrap; }
-    .worlds-search { width: 280px; max-width: 100%; border: 1px solid #dcdce4; border-radius: 30px; padding: 10px 16px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: #17171d; background: #fff; margin: 0; box-sizing: border-box; }
+    .worlds-search-icon { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #dcdce4; background: #fff; color: #333; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; flex: none; }
+    .worlds-search-icon:hover { border-color: var(--purple-glow); color: var(--purple-deep); }
+    .worlds-search { display: none; width: 240px; max-width: 100%; border: 1px solid #dcdce4; border-radius: 30px; padding: 10px 16px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: #17171d; background: #fff; margin: 0; box-sizing: border-box; }
+    .worlds-search.on { display: block; }
     .worlds-hide-wrap { display:none; justify-content:center; margin-top: 12px; }
     .worlds-all-panel.on .worlds-hide-wrap { display:flex; }
-    @media (max-width: 700px) { .worlds-head-actions { width:100%; margin-left:0; } .worlds-search { width:100%; } }
+    @media (max-width: 700px) { .worlds-head-actions { width:auto; margin-left:auto; } .worlds-search.on { width: 180px; } }
     .worlds-search:focus { outline: none; border-color: var(--purple-glow); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12); }
-    .world-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 9px; }
-    .world-chips .anime-card { min-height: 64px; border-radius: 12px; }
+    .world-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
+    .world-chips .anime-card { aspect-ratio: 16 / 9; min-height: 0; border-radius: 12px; }
     .world-chips .anime-card .w-name { font-size: 0.79rem; }
     .worlds-empty { display: none; margin: 8px 2px 0; font-size: 0.8rem; color: var(--muted); }
     .world-subfilters { display: none; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid #ececef; }
@@ -456,9 +459,8 @@
       .nova-marquee-section, .nova-worlds-section { padding-left: 1rem; padding-right: 1rem; }
       .nova-item { width: 160px; }
       .nova-item img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: contain; }
-      .anime-strip { display: flex; overflow-x: auto; scrollbar-width: none; gap: 10px; padding-bottom: 4px; }
-      .anime-strip::-webkit-scrollbar { display: none; }
-      .anime-card { flex: none; min-width: 140px; min-height: 72px; }
+      .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; overflow: visible; }
+      .anime-card { min-width: 0; aspect-ratio: 16 / 9; min-height: 0; }
       .anime-card .w-arrow { display: none; }
       .worlds-all-panel { padding: 11px; }
       .world-chips { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); max-height: 46vh; overflow-y: auto; padding-right: 2px; }
@@ -632,8 +634,8 @@
     .grid-head h2, .testimonials h2, .nova-marquee-title h2, .worlds-title { text-transform: uppercase; font-size: 1.6rem !important; font-weight: 800 !important; letter-spacing: 0.4px !important; }
 
     .categories-bar { gap: 16px; padding: 0.4rem 2rem 1.6rem; max-width: 1500px; margin: 0 auto; }
-    .cat-btn { width: 156px; flex: none; }
-    .cat-circle { width: 100%; aspect-ratio: 5 / 6; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 44px; }
+    .cat-btn { width: 220px; flex: none; }
+    .cat-circle { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 44px; }
     .cat-circle img.cat-fill { border-radius: 12px !important; opacity: 0.92; }
     .cat-emoji { position: relative; z-index: 1; text-shadow: 0 4px 18px rgba(0,0,0,0.5); }
     .cat-btn:hover .cat-circle { transform: translateY(-5px) scale(1.02); box-shadow: 0 16px 34px rgba(20, 20, 40, 0.18) !important; }
@@ -664,9 +666,9 @@
     .sn-slide-media { position: relative; z-index: 2; display: flex; align-items: stretch; justify-content: flex-end; gap: clamp(12px, 1.6vw, 26px); height: 100%; padding: clamp(11px, 1.5vw, 20px) clamp(18px, 2.6vw, 44px) 54px 0.4rem; }
     .sn-slide-media::before { content: ""; position: absolute; width: min(78%, 520px); height: min(76%, 360px); border-radius: 999px; background: rgba(255,255,255,0.14); filter: blur(34px); }
     /* Straight (never tilted) photo tiles in a 3:4 frame, full banner height. */
-    .sn-prod-card { position: relative; flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; background: #fff; border-radius: 18px; padding: clamp(8px, 0.9vw, 14px); display: flex; align-items: center; justify-content: center; box-shadow: 0 26px 54px rgba(0,0,0,0.42); }
+    .sn-prod-card { position: relative; flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; background: transparent; border-radius: 18px; padding: 0; display: flex; align-items: center; justify-content: center; box-shadow: none; overflow: visible; }
     .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { width: auto; transform: none; }
-    .sn-prod-card img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .sn-prod-card img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; border-radius: 18px; display: block; }
     .sn-prod-price { position: absolute; right: -12px; top: -12px; background: #5a2ecc; color: #fff; font-weight: 800; font-size: 0.85rem; padding: 0.42rem 0.8rem; border-radius: 999px; box-shadow: 0 12px 26px rgba(0,0,0,0.35); white-space: nowrap; }
     body.wholesale .sn-prod-price { background: #2f6fd0; }
     .sn-slide .sn-shade { display: none; }
@@ -685,7 +687,8 @@
       .sn-slide { grid-template-columns: 1fr; grid-template-rows: 42% 58%; align-items: stretch; }
       .sn-slide-media { grid-row: 1; padding: 0.9rem 0.8rem 0.1rem; gap: 12px; align-items: center; justify-content: center; }
       .sn-slide-media::before { width: min(62%, 300px); height: 48%; filter: blur(20px); }
-      .sn-prod-card, .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { flex: 0 0 auto; width: auto; height: min(100%, 250px); aspect-ratio: 3 / 4; padding: 9px; border-radius: 14px; }
+      .sn-prod-card, .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { flex: 0 0 auto; width: auto; height: min(100%, 250px); aspect-ratio: 3 / 4; padding: 0; border-radius: 14px; }
+      .sn-prod-card img { border-radius: 14px; }
       .sn-prod-price { font-size: 0.7rem; padding: 0.3rem 0.6rem; right: -6px; top: -6px; }
       .sn-slide-copy { grid-row: 2; padding: 0 1.4rem 1.4rem; max-width: none; text-align: center; }
       .sn-slide-copy .sn-eyebrow { font-size: 0.6rem; letter-spacing: 1.1px; padding: 4px 11px; margin-bottom: 0.5rem; }
@@ -699,17 +702,18 @@
       .sn-dots { bottom: 10px; }
     }
     @media (max-width: 700px) {
-      .snitch-hero { width: calc(100% - 2rem); height: clamp(440px, 120vw, 540px); border-radius: 14px; }
-      .sn-slide { grid-template-rows: 40% 60%; }
-      .sn-slide-media { padding: 0.8rem 0.7rem 0.1rem; gap: 10px; }
+      .snitch-hero { width: calc(100% - 2rem); height: clamp(400px, 108vw, 500px); border-radius: 14px; }
+      .sn-slide { grid-template-rows: 42% 58%; }
+      .sn-slide-media { padding: 0.8rem 0.7rem 0; gap: 10px; }
       .sn-slide-media::before { width: min(64%, 240px); height: 44%; filter: blur(18px); }
-      .sn-prod-card, .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { height: min(100%, 190px); padding: 8px; border-radius: 13px; }
+      .sn-prod-card, .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { height: min(100%, 190px); padding: 0; border-radius: 13px; }
+      .sn-prod-card img { border-radius: 13px; }
       .sn-prod-price { font-size: 0.66rem; padding: 0.28rem 0.55rem; right: -7px; top: -7px; }
-      .sn-slide-copy { padding: 0 1.1rem 1.5rem; }
-      .sn-slide-copy .sn-eyebrow { font-size: 0.56rem; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 0.45rem; }
-      .sn-slide-copy h2 { font-size: 1.6rem; margin-bottom: 0.35rem; }
-      .sn-slide-copy p { font-size: 0.72rem; line-height: 1.45; max-width: 330px; margin-bottom: 0.55rem; }
-      .sn-from { font-size: 0.58rem; letter-spacing: 1.1px; margin-bottom: 0.8rem; }
+      .sn-slide-copy { padding: 0 1.1rem 0.6rem; }
+      .sn-slide-copy .sn-eyebrow { font-size: 0.56rem; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 0.4rem; }
+      .sn-slide-copy h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+      .sn-slide-copy p { font-size: 0.72rem; line-height: 1.45; max-width: 330px; margin-bottom: 0.4rem; }
+      .sn-from { font-size: 0.58rem; letter-spacing: 1.1px; margin-bottom: 0.55rem; }
       .sn-from b { font-size: 1.15rem; }
       .sn-slide-copy button { padding: 0.7rem 1.4rem; font-size: 0.74rem; }
       .sn-sl-btn { width: 34px; height: 34px; font-size: 1rem; }
@@ -1030,10 +1034,10 @@
     @media (max-width: 600px) {
       .product-grid { gap: 10px !important; }
       .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; left: 7px !important; bottom: 7px !important; }
-      .categories-bar { flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; gap: 12px !important; padding: 0.6rem 1rem 1rem !important; max-width: none !important; margin: 0 !important; -webkit-overflow-scrolling: touch; }
-      .cat-btn { width: 76px !important; flex: 0 0 auto !important; }
-      .cat-circle { width: 62px !important; height: 62px !important; font-size: 24px !important; }
-      .cat-label { font-size: 0.62rem !important; letter-spacing: 0.2px !important; white-space: normal !important; line-height: 1.2 !important; text-align: center !important; }
+      .categories-bar { padding: 0.6rem 1rem 1rem !important; }
+      .cat-btn { width: 160px !important; flex: 0 0 auto !important; }
+      .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 30px !important; }
+      .cat-label { font-size: 0.66rem !important; }
       .sn-stats-row { flex-wrap: nowrap !important; gap: 0.4rem !important; padding: 1.2rem 0.6rem 0.6rem !important; }
       .sn-stats-row .stat { flex: 1 1 0; min-width: 0; }
       .sn-stats-row .stat b { font-size: 1.15rem; }
@@ -1442,6 +1446,9 @@
       <div class="worlds-head">
         <h2 class="worlds-title">Shop By Fan World</h2>
         <div class="worlds-head-actions">
+          <button class="worlds-search-icon" id="worlds-search-icon" type="button" onclick="toggleWorldSearch()" aria-label="Search fan worlds" title="Search fan worlds">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
           <input class="worlds-search" id="worlds-search" type="search" placeholder="Search fan worlds..." oninput="onWorldSearchInput()" aria-label="Search fan worlds">
           <button class="worlds-clear" id="worlds-clear" onclick="resetFilters()">✕ Clear filters</button>
         </div>
@@ -1870,6 +1877,15 @@
       if (strip) strip.style.display = q ? "none" : "";
     }
 
+    function toggleWorldSearch() {
+      const inp = document.getElementById("worlds-search");
+      if (!inp) return;
+      const willShow = !inp.classList.contains("on");
+      inp.classList.toggle("on", willShow);
+      if (willShow) { inp.focus(); }
+      else { inp.value = ""; onWorldSearchInput(); }
+    }
+
     function onWorldSearchInput() {
       const q = (document.getElementById("worlds-search")?.value || "").trim();
       const list = worldList();
@@ -1896,10 +1912,7 @@
         renderWorldChips(worldList(), lastWorldLimit || worldsShownCount());
       }
       applyWorldsPanelState();
-      if (worldsPanelOpen) {
-        const search = document.getElementById("worlds-search");
-        if (search && window.innerWidth > 600) setTimeout(() => search.focus(), 60);
-      }
+      // search is icon-toggled now; no auto-focus on panel open
     }
 
     function selectWorldFromPanel(name) {
