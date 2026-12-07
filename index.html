@@ -994,7 +994,7 @@
     .wish-footer .whatsapp-checkout-btn { display: block; width: 100%; }
 
     /* Wish heart on product cards */
-    .wish-btn { position: absolute; left: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(20, 20, 40, 0.35); backdrop-filter: blur(4px); color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s, background 0.18s, color 0.18s; }
+    .wish-btn { position: absolute; right: 12px; top: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(20, 20, 40, 0.35); backdrop-filter: blur(4px); color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s, background 0.18s, color 0.18s; }
     .wish-btn:hover { transform: scale(1.12); background: rgba(20, 20, 40, 0.65); }
     .wish-btn.active { background: #fff; color: #d24545; border-color: #fff; }
     .card-share-btn { position: absolute; right: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(20,20,40,0.35); backdrop-filter: blur(6px); color: #fff; display:flex; align-items:center; justify-content:center; cursor:pointer; transition: transform 0.2s, background 0.2s; }
@@ -2410,14 +2410,14 @@
         const bid = String(b.dataset.id || "");
         const on = wishlist.some(x => String(x) === bid);
         b.classList.toggle("active", on);
-        b.textContent = on ? "?" : "?";
+        b.textContent = on ? "♥" : "♡";
       });
       const pdpId = changedId || ((typeof pdpProduct !== 'undefined' && pdpProduct) ? String(pdpProduct.id) : "");
       if (pdpId) {
         const on = wishlist.some(x => String(x) === String(pdpId));
         document.querySelectorAll(".pdp-wish-btn").forEach(b => {
           b.classList.toggle("active", on);
-          b.textContent = on ? "?" : "?";
+          b.textContent = on ? "♥" : "♡";
         });
       }
     }
