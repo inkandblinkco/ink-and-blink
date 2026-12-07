@@ -636,8 +636,8 @@
     .snitch-sh { text-transform: uppercase !important; font-weight: 800 !important; font-size: 1.6rem !important; letter-spacing: 0.5px !important; }
     .grid-head h2, .testimonials h2, .nova-marquee-title h2, .worlds-title { text-transform: uppercase; font-size: 1.6rem !important; font-weight: 800 !important; letter-spacing: 0.4px !important; }
 
-    .categories-bar { gap: 16px; padding: 0.4rem 2rem 1.6rem; max-width: 1500px; margin: 0 auto; }
-    .cat-btn { width: 150px; flex: none; }
+    .categories-bar { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; padding: 0 2rem 1.6rem; max-width: 1200px; margin: 0 auto; overflow: visible; }
+    .cat-btn { width: 100%; min-width: 0; flex: none; }
     .cat-circle { width: 100%; aspect-ratio: 16 / 9; height: auto !important; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 32px; }
     .cat-circle img.cat-fill { border-radius: 12px !important; opacity: 0.92; }
     .cat-emoji { position: relative; z-index: 1; text-shadow: 0 4px 18px rgba(0,0,0,0.5); }
@@ -3256,6 +3256,26 @@
       catsExpandedMobile = !catsExpandedMobile;
       renderCategories();
     }
+    function catsShownCount() {
+      const container = document.getElementById("categories-container");
+      const total = categories.length;
+      if (!container || !total) return total;
+      if (window.innerWidth <= 600) return Math.min(total, 8); // mobile: 4 x 2 rows
+      const cs = getComputedStyle(container);
+      if (cs.display === "grid") {
+        const cols = (cs.gridTemplateColumns || '').split(' ').filter(Boolean).length;
+        if (cols > 0) return Math.max(2, Math.min(total, cols * 2));
+      }
+      const width = container.getBoundingClientRect().width || container.clientWidth || 1200;
+      const gap = parseFloat(cs.columnGap || cs.gap) || 16;
+      const cols = Math.max(1, Math.floor((width + gap) / (130 + gap)));
+      return Math.max(2, Math.min(total, cols * 2));
+    }
+    let catsExpanded = false;
+    function toggleCatsMore() {
+      catsExpanded = !catsExpanded;
+      renderCategories();
+    }
     function renderCategories() {
       const container = document.getElementById("categories-container");
       const select = document.getElementById("new-category");
@@ -3264,9 +3284,8 @@
       if (select) select.innerHTML = "";
       renderSnNav();
 
-      const isMobile = window.innerWidth <= 600;
-      const limit = 8; // 4 x 2 rows
-      const visibleCats = (isMobile && !catsExpandedMobile) ? categories.slice(0, limit) : categories;
+      const limit = catsShownCount();
+      const visibleCats = (!catsExpanded) ? categories.slice(0, limit) : categories;
 
       visibleCats.forEach(cat => {
         const btn = document.createElement("button");
@@ -3294,12 +3313,12 @@
       const moreWrap = document.getElementById('cats-more-wrap');
       const moreBtn = document.getElementById('cats-more-btn');
       if (moreWrap && moreBtn) {
-        const hasMore = isMobile && categories.length > limit;
+        const hasMore = categories.length > limit;
         moreWrap.style.display = hasMore ? 'flex' : 'none';
-        moreBtn.textContent = catsExpandedMobile ? 'Hide categories' : ('Show all categories (' + categories.length + ')');
+        moreBtn.textContent = catsExpanded ? 'Hide categories' : ('Show all categories (' + categories.length + ')');
         moreBtn.style.background = 'transparent';
         moreBtn.style.border = 'none';
-        moreBtn.style.color = '#d8ccff';
+        moreBtn.style.color = 'inherit';
         moreBtn.style.padding = '6px 4px';
         moreBtn.style.font = 'inherit';
         moreBtn.style.fontSize = '12px';
