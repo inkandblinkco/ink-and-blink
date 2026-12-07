@@ -1044,7 +1044,7 @@
     }
     @media (max-width: 600px) {
       .product-grid { gap: 10px !important; }
-      .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; left: 7px !important; bottom: 7px !important; }
+      .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; right: 7px !important; top: 7px !important; left: auto !important; bottom: auto !important; }
       .card-share-btn { width: 28px !important; height: 28px !important; right: 7px !important; bottom: 7px !important; }
       .card-share-btn svg { width: 12px; height: 12px; }
       .categories-bar { padding: 0.6rem 0.8rem 1rem !important; display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; overflow: visible !important; justify-content: stretch !important; }
@@ -2388,7 +2388,7 @@
     let wishlist = [];
     try { wishlist = JSON.parse(localStorage.getItem("ink_wishlist")) || []; } catch (e) { wishlist = []; }
 
-        function toggleWish(id, ev) {
+            function toggleWish(id, ev) {
       if (ev) { ev.stopPropagation(); ev.preventDefault(); }
       const idStr = String(id);
       const i = wishlist.findIndex(x => String(x) === idStr);
@@ -2396,20 +2396,30 @@
       if (i >= 0) { wishlist.splice(i, 1); if (p) snToast(`Removed "${p.name}" from wishlist`); }
       else { wishlist.push(id); if (p) snToast(`? "${p.name}" saved to wishlist`); }
       localStorage.setItem("ink_wishlist", JSON.stringify(wishlist));
-      updateWishUI();
-      renderProducts();
+      updateWishUI(idStr);
       const wd = document.getElementById('wish-drawer');
       if (wd && wd.classList.contains('open')) renderWishDrawer();
     }
 
-    function updateWishUI() {
+    function updateWishUI(changedId) {
       document.getElementById("wish-count").textContent = `(${wishlist.length})`;
-      document.getElementById("ac-wish-count").textContent = `(${wishlist.length})`;
+      const ac = document.getElementById("ac-wish-count"); if (ac) ac.textContent = `(${wishlist.length})`;
       const wBadge = document.getElementById("wish-badge");
       if (wBadge) { wBadge.textContent = wishlist.length; wBadge.classList.toggle("zero", wishlist.length === 0); }
       document.querySelectorAll(".wish-btn").forEach(b => {
-        b.classList.toggle("active", wishlist.includes(Number(b.dataset.id)) || wishlist.includes(b.dataset.id));
+        const bid = String(b.dataset.id || "");
+        const on = wishlist.some(x => String(x) === bid);
+        b.classList.toggle("active", on);
+        b.textContent = on ? "?" : "?";
       });
+      const pdpId = changedId || ((typeof pdpProduct !== 'undefined' && pdpProduct) ? String(pdpProduct.id) : "");
+      if (pdpId) {
+        const on = wishlist.some(x => String(x) === String(pdpId));
+        document.querySelectorAll(".pdp-wish-btn").forEach(b => {
+          b.classList.toggle("active", on);
+          b.textContent = on ? "?" : "?";
+        });
+      }
     }
 
     function wishPrice(p) { return displayPriceFor(p); }
@@ -2612,7 +2622,7 @@
                         <div class="pdp-buy">
               <input type="number" class="qty-input" id="pdp-qty" value="1" min="1" max="99">
               <button class="add-btn" onclick="pdpAddToBag()">${currentMode === "Wholesale" ? "Add to Bulk Order" : "Add to Bag"}</button>
-              <button class="pdp-wish-btn ${wished ? "active" : ""}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wished ? "?" : "?"}</button>
+              <button class="pdp-wish-btn ${wished ? "active" : ""}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wished ? "♥" : "♡"}</button>
               <button class="pdp-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share product">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               </button>
@@ -3482,7 +3492,7 @@ function renderProducts() {
             <span class="product-tag">${p.packQty && p.singleOf ? "Pack of " + p.packQty : p.category}</span>
             ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; right:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">⭐</span>'}
             ${variantCount ? `<span class="variant-count">${variantCount} ${escHtml(variantKindText(p))}</span>` : ""}
-            <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "?" : "?"}</button>
+            <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "♥" : "♡"}</button>
             <button class="card-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
