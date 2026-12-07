@@ -1439,7 +1439,7 @@
       <div class="categories-bar" id="categories-container"></div>
 
     <div id="cats-more-wrap" style="display:none;justify-content:center;margin:-0.2rem 0 0.8rem;">
-      <button id="cats-more-btn" onclick="toggleCatsMore()" style="background:transparent;border:none;color:#d8ccff;font-size:12px;font-weight:700;cursor:pointer;padding:6px 4px;font-family:inherit;">Show all categories ?</button>
+      <button id="cats-more-btn" onclick="toggleCatsMore()" style="background:transparent;border:none;color:#d8ccff;font-size:12px;font-weight:700;cursor:pointer;padding:6px 4px;font-family:inherit;">Show all categories</button>
     </div>
     </section>
 
@@ -1876,8 +1876,8 @@
       btn.classList.toggle("open", !!worldsPanelOpen);
       btn.setAttribute("aria-expanded", worldsPanelOpen ? "true" : "false");
       btn.innerHTML = worldsPanelOpen
-        ? `Hide fan worlds <span class="chev">?</span>`
-        : `Show all ${total} fan worlds <span class="chev">?</span>`;
+        ? `Hide fan worlds`
+        : `Show all ${total} fan worlds`;
     }
 
     function renderWorldChips(list, limit, topNames) {
@@ -3295,7 +3295,7 @@
       if (moreWrap && moreBtn) {
         const hasMore = isMobile && categories.length > limit;
         moreWrap.style.display = hasMore ? 'flex' : 'none';
-        moreBtn.textContent = catsExpandedMobile ? 'Hide categories ?' : ('Show all categories (' + categories.length + ') ?');
+        moreBtn.textContent = catsExpandedMobile ? 'Hide categories' : ('Show all categories (' + categories.length + ')');
         moreBtn.style.background = 'transparent';
         moreBtn.style.border = 'none';
         moreBtn.style.color = '#d8ccff';
