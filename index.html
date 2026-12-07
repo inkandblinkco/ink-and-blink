@@ -337,7 +337,7 @@
     .anime-card .w-arrow { display: none; }
     .worlds-more-wrap { display: none; justify-content: center; margin-top: 12px; }
     .worlds-more-wrap.on { display: flex; }
-    .worlds-more-btn { display: inline-flex; align-items: center; gap: 7px; border: 1px dashed #cfcfd8; background: #fff; color: #43434d; font-weight: 800; font-size: 0.8rem; padding: 9px 20px; border-radius: 30px; cursor: pointer; font-family: inherit; transition: all 0.18s; }
+    .worlds-more-btn { display: inline-flex; align-items: center; gap: 7px; border: none; background: transparent; color: #43434d; font-weight: 800; font-size: 0.8rem; padding: 8px 4px; border-radius: 0; cursor: pointer; font-family: inherit; transition: all 0.18s; }
     .worlds-more-btn:hover { border-color: var(--purple-glow); color: var(--purple-glow); }
     .worlds-more-btn .chev { font-size: 0.68rem; transition: transform 0.2s; }
     .worlds-more-btn.open .chev { transform: rotate(180deg); }
@@ -459,11 +459,14 @@
       .nova-marquee-section, .nova-worlds-section { padding-left: 1rem; padding-right: 1rem; }
       .nova-item { width: 160px; }
       .nova-item img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: contain; }
-      .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; overflow: visible; }
-      .anime-card { min-width: 0; aspect-ratio: 16 / 9; min-height: 0; }
+      .anime-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; overflow: visible; }
+      .anime-card { min-width: 0; aspect-ratio: 16 / 9; min-height: 0; padding: 4px; }
+      .anime-card > .w-name { font-size: 0.56rem; line-height: 1.1; word-break: break-word; }
       .anime-card .w-arrow { display: none; }
       .worlds-all-panel { padding: 11px; }
-      .world-chips { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+      .world-chips { grid-template-columns: repeat(4, 1fr); gap: 6px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+      .world-chips .anime-card { aspect-ratio: 16 / 9; min-height: 0; padding: 4px; }
+      .world-chips .anime-card .w-name { font-size: 0.56rem; line-height: 1.1; }
       .rev-slide { flex: 0 0 100%; padding: 0; }
       .rev-nav.prev { left: 2px; }
       .rev-nav.next { right: 2px; }
@@ -1038,10 +1041,10 @@
     @media (max-width: 600px) {
       .product-grid { gap: 10px !important; }
       .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; left: 7px !important; bottom: 7px !important; }
-      .categories-bar { padding: 0.6rem 1rem 1rem !important; }
-      .cat-btn { width: 130px !important; flex: 0 0 auto !important; }
-      .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 24px !important; }
-      .cat-label { font-size: 0.66rem !important; }
+      .categories-bar { padding: 0.6rem 0.8rem 1rem !important; display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; overflow: visible !important; justify-content: stretch !important; }
+      .cat-btn { width: 100% !important; min-width: 0 !important; flex: none !important; gap: 6px !important; }
+      .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 20px !important; }
+      .cat-label { font-size: 0.58rem !important; line-height: 1.15 !important; white-space: normal !important; text-align: center !important; }
       .sn-stats-row { flex-wrap: nowrap !important; gap: 0.4rem !important; padding: 1.2rem 0.6rem 0.6rem !important; }
       .sn-stats-row .stat { flex: 1 1 0; min-width: 0; }
       .sn-stats-row .stat b { font-size: 1.15rem; }
@@ -1191,7 +1194,8 @@
     body.dark .sn-nav * { color: #f4f1ff !important; }
     body.dark .sn-prod-card { background: rgba(24,15,48,.85) !important; border-color: rgba(160,100,255,.25) !important; color: #f4f1ff !important; }
     body.dark .sn-prod-card * { color: #f4f1ff !important; }
-    body.dark .worlds-more-btn, body.dark .page-btn, body.dark .review-cta { background: #180f30 !important; color: #ead9ff !important; border-color: rgba(160,100,255,.3) !important; }
+    body.dark .worlds-more-btn { background: transparent !important; color: #ead9ff !important; border: none !important; }
+    body.dark .page-btn, body.dark .review-cta { background: #180f30 !important; color: #ead9ff !important; border-color: rgba(160,100,255,.3) !important; }
     body.dark .page-btn.active { background: #8644ed !important; color: #fff !important; }
     body.dark .worlds-title, body.dark .worlds-sub { color: #f4f1ff !important; }
     body.dark #sticky-bag { background: #0b0714 !important; border-color: rgba(255,255,255,.08) !important; }
@@ -1433,6 +1437,10 @@
     <section class="snitch-cat-section">
       <div class="snitch-sh-head"><h2 class="snitch-sh">Shop By Category</h2></div>
       <div class="categories-bar" id="categories-container"></div>
+
+    <div id="cats-more-wrap" style="display:none;justify-content:center;margin:-0.2rem 0 0.8rem;">
+      <button id="cats-more-btn" onclick="toggleCatsMore()" style="background:transparent;border:none;color:#d8ccff;font-size:12px;font-weight:700;cursor:pointer;padding:6px 4px;font-family:inherit;">Show all categories ?</button>
+    </div>
     </section>
 
     <!-- Scrolling collection strip -->
@@ -1802,6 +1810,7 @@
       const strip = document.getElementById("anime-strip");
       const total = worldList().length;
       if (!strip || !total) return total;
+      if (window.innerWidth <= 600) return Math.min(total, 8); // mobile: 4 x 2 rows
       const cs = getComputedStyle(strip);
       const width = strip.getBoundingClientRect().width || strip.clientWidth || 1200;
       const gap = parseFloat(cs.columnGap || cs.gap) || (cs.display === "flex" ? 10 : 9);
@@ -1833,16 +1842,22 @@
       const list = worldList();
       const limit = worldsShownCount();
       lastWorldLimit = limit;
-      let top = list.slice(0, limit);
-      if (currentWorld && !top.some(([n]) => n === currentWorld)) {
-        const picked = list.find(([n]) => n === currentWorld);
-        if (picked) top = [picked, ...top].slice(0, limit);
+      const q = (document.getElementById("worlds-search")?.value || "").trim().toLowerCase();
+      let shown = list;
+      if (q) {
+        shown = list.filter(([n]) => n.toLowerCase().includes(q));
+      } else if (!worldsPanelOpen) {
+        shown = list.slice(0, limit);
+        if (currentWorld && !shown.some(([n]) => n === currentWorld)) {
+          const picked = list.find(([n]) => n === currentWorld);
+          if (picked) shown = [picked, ...shown].slice(0, limit);
+        }
       }
       strip.innerHTML = "";
-      top.forEach(([name, count]) => {
+      shown.forEach(([name, count]) => {
         strip.appendChild(makeWorldCard(name, count, currentWorld === name, () => filterWorld(name), false));
       });
-      renderWorldChips(list, limit, top.map(([n]) => n));
+      renderWorldChips(list, limit, shown.map(([n]) => n));
       applyWorldsPanelState(list.length, limit);
       updateClearButton();
     }
@@ -1855,30 +1870,25 @@
       const limit = shown || worldsShownCount();
       if (!panel || !moreWrap || !btn) return;
       const hasMore = total > limit;
-      moreWrap.classList.toggle("on", hasMore && !worldsPanelOpen);
-      panel.classList.toggle("on", hasMore && worldsPanelOpen);
-      btn.classList.toggle("open", worldsPanelOpen);
+      // Seamless: keep extra panel hidden, show toggle button below strip
+      panel.classList.remove("on");
+      moreWrap.classList.toggle("on", hasMore);
+      btn.classList.toggle("open", !!worldsPanelOpen);
       btn.setAttribute("aria-expanded", worldsPanelOpen ? "true" : "false");
-      btn.innerHTML = `Show all ${total} fan worlds <span class="chev">▾</span>`;
+      btn.innerHTML = worldsPanelOpen
+        ? `Hide fan worlds <span class="chev">?</span>`
+        : `Show all ${total} fan worlds <span class="chev">?</span>`;
     }
 
     function renderWorldChips(list, limit, topNames) {
       const box = document.getElementById("world-chips");
       if (!box) return;
-      const q = (document.getElementById("worlds-search")?.value || "").trim().toLowerCase();
-      const full = (list || worldList());
-      const lim = (typeof limit === 'number') ? limit : (lastWorldLimit || worldsShownCount());
-      const topSet = new Set((!q && Array.isArray(topNames)) ? topNames : []);
-      const base = q ? full : full.filter(([n]) => !topSet.has(n));
-      const worlds = base.filter(([n]) => !q || n.toLowerCase().includes(q));
+      // Seamless mode: no separate chip panel; search results render in main strip.
       box.innerHTML = "";
-      worlds.forEach(([name, count]) => {
-        box.appendChild(makeWorldCard(name, count, currentWorld === name, () => selectWorldFromPanel(name), true));
-      });
       const empty = document.getElementById("worlds-empty");
-      if (empty) empty.style.display = worlds.length ? "none" : "block";
+      if (empty) empty.style.display = "none";
       const strip = document.getElementById("anime-strip");
-      if (strip) strip.style.display = q ? "none" : "";
+      if (strip) strip.style.display = "";
     }
 
     function toggleWorldSearch() {
@@ -1911,12 +1921,8 @@
       if (!worldsPanelOpen) {
         const search = document.getElementById("worlds-search");
         if (search) search.value = "";
-        const strip = document.getElementById("anime-strip");
-        if (strip) strip.style.display = "";
-        renderWorldChips(worldList(), lastWorldLimit || worldsShownCount());
       }
-      applyWorldsPanelState();
-      // search is icon-toggled now; no auto-focus on panel open
+      renderWorlds();
     }
 
     function selectWorldFromPanel(name) {
@@ -3244,6 +3250,11 @@
 
     const catIcons = { "All": "🛍️", "Katanas": "🗡️", "Anime Figures": "🧸", "Wands": "🪄", "Cosplay": "🎭", "Keychains": "🔑", "Gifts & Stationery": "🎁" };
 
+    let catsExpandedMobile = false;
+    function toggleCatsMore() {
+      catsExpandedMobile = !catsExpandedMobile;
+      renderCategories();
+    }
     function renderCategories() {
       const container = document.getElementById("categories-container");
       const select = document.getElementById("new-category");
@@ -3252,25 +3263,51 @@
       if (select) select.innerHTML = "";
       renderSnNav();
 
-      categories.forEach(cat => {
+      const isMobile = window.innerWidth <= 600;
+      const limit = 8; // 4 x 2 rows
+      const visibleCats = (isMobile && !catsExpandedMobile) ? categories.slice(0, limit) : categories;
+
+      visibleCats.forEach(cat => {
         const btn = document.createElement("button");
         btn.className = `cat-btn ${currentCategory === cat ? 'active' : ''}`;
         btn.dataset.cat = cat;
         const img = categoryImages[cat];
-        btn.innerHTML = `<span class="cat-circle"><span class="cat-emoji">${catIcons[cat] || "⭐"}</span>${img ? `<img class="cat-fill" src="${img}" alt="${cat}" onerror="this.remove()" onload="if(this.previousElementSibling) this.previousElementSibling.style.display='none'">` : ""}</span><span class="cat-label">${cat}</span>`;
+        btn.innerHTML = `<span class="cat-circle"><span class="cat-emoji">${catIcons[cat] || "?"}</span>${img ? `<img class="cat-fill" src="${img}" alt="${cat}" onerror="this.remove()" onload="if(this.previousElementSibling) this.previousElementSibling.style.display='none'">` : ""}</span><span class="cat-label">${cat}</span>`;
         btn.onclick = () => filterCategory(cat);
         container.appendChild(btn);
-
-        if(cat !== "All" && select) {
-          const opt = document.createElement("option");
-          opt.value = cat;
-          opt.textContent = cat;
-          select.appendChild(opt);
-        }
       });
+
+      // populate select fully
+      if (select) {
+        select.innerHTML = '';
+        categories.forEach(cat => {
+          if(cat !== "All") {
+            const opt = document.createElement("option");
+            opt.value = cat;
+            opt.textContent = cat;
+            select.appendChild(opt);
+          }
+        });
+      }
+
+      const moreWrap = document.getElementById('cats-more-wrap');
+      const moreBtn = document.getElementById('cats-more-btn');
+      if (moreWrap && moreBtn) {
+        const hasMore = isMobile && categories.length > limit;
+        moreWrap.style.display = hasMore ? 'flex' : 'none';
+        moreBtn.textContent = catsExpandedMobile ? 'Hide categories ?' : ('Show all categories (' + categories.length + ') ?');
+        moreBtn.style.background = 'transparent';
+        moreBtn.style.border = 'none';
+        moreBtn.style.color = '#d8ccff';
+        moreBtn.style.padding = '6px 4px';
+        moreBtn.style.font = 'inherit';
+        moreBtn.style.fontSize = '12px';
+        moreBtn.style.fontWeight = '700';
+        moreBtn.style.cursor = 'pointer';
+      }
     }
 
-    function renderProducts() {
+function renderProducts() {
       const grid = document.getElementById("product-grid");
       grid.innerHTML = "";
       const filtered = filteredProducts();
