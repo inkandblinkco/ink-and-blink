@@ -129,10 +129,10 @@
     .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s; }
     .product-card:hover .product-img-wrap img { transform: scale(1.09); }
 
-    .product-tag { position: absolute; top: 12px; left: 12px; background: rgba(20, 8, 48, 0.85); color: var(--purple-light); font-size: 0.63rem; font-weight: 700; padding: 5px 12px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.6px; backdrop-filter: blur(4px); border: 1px solid var(--border); }
+    .product-tag { position: absolute; bottom: 12px; left: 12px; background: rgba(20, 8, 48, 0.85); color: var(--purple-light); font-size: 0.63rem; font-weight: 700; padding: 5px 12px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.6px; backdrop-filter: blur(4px); border: 1px solid var(--border); }
     .variant-count { position: absolute; right: 10px; bottom: 10px; background: rgba(20, 8, 48, 0.86); color: #fff; font-size: 0.6rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(4px); letter-spacing: 0.2px; }
     body.wholesale .variant-count { background: rgba(20, 45, 95, 0.9); }
-    .urgency-badge { position: absolute; top: 12px; right: 12px; background: linear-gradient(120deg, #d1006e, #ff2e88); color: #fff; font-size: 0.62rem; font-weight: 800; padding: 5px 11px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 3px 14px rgba(255,46,136,0.55); }
+    .urgency-badge { position: absolute; top: 12px; left: 12px; background: linear-gradient(120deg, #d1006e, #ff2e88); color: #fff; font-size: 0.62rem; font-weight: 800; padding: 5px 11px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 3px 14px rgba(255,46,136,0.55); }
     body.wholesale .urgency-badge { background: linear-gradient(120deg, #b57e00, #ffb703); color: #1a1200; box-shadow: 0 3px 14px rgba(255,183,3,0.4); }
 
     .product-info { padding: 11px 13px 12px; display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -226,8 +226,8 @@
       .product-footer { flex-direction: row; gap: 5px; }
       .product-card .qty-input { width: 36px; padding: 5px 1px; font-size: 0.8rem; border-radius: 7px; }
       .product-card .add-btn { padding: 7px 5px; font-size: 0.8rem; border-radius: 7px; }
-      .product-tag { top: 7px; left: 7px; padding: 3px 7px; font-size: 0.5rem; }
-      .urgency-badge { top: 7px; right: 7px; padding: 3px 6px; font-size: 0.48rem; }
+      .product-tag { bottom: 7px; left: 7px; top: auto; padding: 3px 7px; font-size: 0.5rem; }
+      .urgency-badge { top: 7px; left: 7px; right: auto; padding: 3px 6px; font-size: 0.48rem; }
       .wish-btn { left: 7px; bottom: 7px; width: 28px; height: 28px; font-size: 0.9rem; }
       .testimonials { padding: 2.4rem 1rem 0.5rem; }
     }
