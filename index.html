@@ -1812,13 +1812,14 @@
       if (!strip || !total) return total;
       if (window.innerWidth <= 600) return Math.min(total, 8); // mobile: 4 x 2 rows
       const cs = getComputedStyle(strip);
-      const width = strip.getBoundingClientRect().width || strip.clientWidth || 1200;
-      const gap = parseFloat(cs.columnGap || cs.gap) || (cs.display === "flex" ? 10 : 9);
-      if (cs.display === "flex") {
-        const visible = Math.floor((width + gap) / (140 + gap));
-        return Math.max(1, Math.min(total, visible + 4));
+      // Desktop/tablet: 2 rows, columns follow the actual CSS grid (responsive).
+      if (cs.display === "grid") {
+        const cols = (cs.gridTemplateColumns || '').split(' ').filter(Boolean).length;
+        if (cols > 0) return Math.max(2, Math.min(total, cols * 2));
       }
-      const cols = Math.max(1, Math.floor((width + gap) / (122 + gap)));
+      const width = strip.getBoundingClientRect().width || strip.clientWidth || 1200;
+      const gap = parseFloat(cs.columnGap || cs.gap) || 9;
+      const cols = Math.max(1, Math.floor((width + gap) / (150 + gap)));
       return Math.max(2, Math.min(total, cols * 2));
     }
 
