@@ -2388,15 +2388,18 @@
     let wishlist = [];
     try { wishlist = JSON.parse(localStorage.getItem("ink_wishlist")) || []; } catch (e) { wishlist = []; }
 
-    function toggleWish(id, ev) {
+        function toggleWish(id, ev) {
       if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-      const i = wishlist.indexOf(id);
-      const p = products.find(p => p.id === id);
+      const idStr = String(id);
+      const i = wishlist.findIndex(x => String(x) === idStr);
+      const p = products.find(p => String(p.id) === idStr);
       if (i >= 0) { wishlist.splice(i, 1); if (p) snToast(`Removed "${p.name}" from wishlist`); }
-      else { wishlist.push(id); if (p) snToast(`♡ "${p.name}" saved to wishlist`); }
+      else { wishlist.push(id); if (p) snToast(`? "${p.name}" saved to wishlist`); }
       localStorage.setItem("ink_wishlist", JSON.stringify(wishlist));
       updateWishUI();
       renderProducts();
+      const wd = document.getElementById('wish-drawer');
+      if (wd && wd.classList.contains('open')) renderWishDrawer();
     }
 
     function updateWishUI() {
@@ -3004,9 +3007,10 @@
         const from = fromPrice(s.cat, s);
         const cards = picks.map((p, n) => {
           const price = snPriceOf(p);
-          return '<div class="sn-prod-card sn-card-' + (n + 1) + '">' +
+          const pid = String(p.id).replace(/'/g, "\\'");
+          return '<div class="sn-prod-card sn-card-' + (n + 1) + '" role="button" tabindex="0" style="cursor:pointer" onclick="openPDP(\'' + pid + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openPDP(\'' + pid + '\')}">' +
             '<img src="' + String(p.img).replace(/([?&])w=\d+/, "$1w=1600") + '" alt="' + escHtml(p.name) + '" decoding="async">' +
-            (price ? '<span class="sn-prod-price">₹' + price.toLocaleString("en-IN") + '</span>' : '') +
+            (price ? '<span class="sn-prod-price">?' + price.toLocaleString("en-IN") + '</span>' : '') +
           '</div>';
         }).join("");
         return '<div class="sn-slide sn-t' + (s.theme || 1) + (i === 0 ? " on" : "") + '">' +
@@ -3478,7 +3482,7 @@ function renderProducts() {
             <span class="product-tag">${p.packQty && p.singleOf ? "Pack of " + p.packQty : p.category}</span>
             ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; right:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">⭐</span>'}
             ${variantCount ? `<span class="variant-count">${variantCount} ${escHtml(variantKindText(p))}</span>` : ""}
-            <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "♥" : "♡"}</button>
+            <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "?" : "?"}</button>
             <button class="card-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
