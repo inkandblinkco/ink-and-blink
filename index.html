@@ -836,6 +836,8 @@
     .pdp-wish-btn { width: 46px; height: 46px; flex: none; border-radius: 12px; border: 1px solid #e4e4ea; background: #fff; color: #17171d; font-size: 1.15rem; cursor: pointer; transition: all 0.18s; }
     .pdp-wish-btn:hover { border-color: #cbb6f5; background: #fafafb; }
     .pdp-wish-btn.active { color: #d24545; border-color: #d24545; }
+    .pdp-share-btn { width: 46px; height: 46px; flex: none; border-radius: 12px; border: 1px solid #e4e4ea; background: #fff; color: #17171d; cursor: pointer; transition: all 0.18s; display:inline-flex; align-items:center; justify-content:center; }
+    .pdp-share-btn:hover { border-color: #cbb6f5; background: #fafafb; color: var(--purple-deep); }
     .pdp-trust { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; color: #43434d; border-top: 1px solid #ececef; padding-top: 1rem; margin-top: 1rem; }
     .pdp-wa { display: inline-block; margin-top: 0.9rem; font-size: 0.88rem; font-weight: 700; color: #17171d; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -995,6 +997,8 @@
     .wish-btn { position: absolute; left: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(20, 20, 40, 0.35); backdrop-filter: blur(4px); color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s, background 0.18s, color 0.18s; }
     .wish-btn:hover { transform: scale(1.12); background: rgba(20, 20, 40, 0.65); }
     .wish-btn.active { background: #fff; color: #d24545; border-color: #fff; }
+    .card-share-btn { position: absolute; right: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(20,20,40,0.35); backdrop-filter: blur(6px); color: #fff; display:flex; align-items:center; justify-content:center; cursor:pointer; transition: transform 0.2s, background 0.2s; }
+    .card-share-btn:hover { transform: scale(1.12); background: rgba(20,20,40,0.55); }
 
     /* Toast */
     .sn-toast { position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 16px); z-index: 400; background: #14141a; color: #fff; font-size: 0.85rem; font-weight: 600; padding: 0.75rem 1.3rem; border-radius: 30px; opacity: 0; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35); }
@@ -1041,6 +1045,8 @@
     @media (max-width: 600px) {
       .product-grid { gap: 10px !important; }
       .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; left: 7px !important; bottom: 7px !important; }
+      .card-share-btn { width: 28px !important; height: 28px !important; right: 7px !important; bottom: 7px !important; }
+      .card-share-btn svg { width: 12px; height: 12px; }
       .categories-bar { padding: 0.6rem 0.8rem 1rem !important; display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; overflow: visible !important; justify-content: stretch !important; }
       .cat-btn { width: 100% !important; min-width: 0 !important; flex: none !important; gap: 6px !important; }
       .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 20px !important; }
@@ -2095,6 +2101,12 @@
             renderImageMarquee();
             renderStats();
             updateCartUI();
+
+            // Deep link: ?p=<productId>
+            try {
+              const deepP = new URLSearchParams(location.search).get('p');
+              if (deepP) setTimeout(() => openPDP(deepP), 120);
+            } catch(e) {}
             loadLiveOrderCount();
             loadRemoteReviews();
             return; // success — stop trying sources
@@ -2476,12 +2488,38 @@
     function syncSiteHeadH(){ var b=document.getElementById('promo-banner'); var h=document.querySelector('header'); var t=(b?b.offsetHeight:0)+(h?h.offsetHeight:0); document.documentElement.style.setProperty('--site-head-h', t+'px'); }
     window.addEventListener('resize', syncSiteHeadH);
     window.addEventListener('load', syncSiteHeadH);
+    function productShareUrl(id) {
+      const u = new URL(location.href);
+      u.search = '';
+      u.searchParams.set('p', String(id));
+      return u.toString();
+    }
+    async function shareProduct(id, ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      const p = products.find(x => x.id == id);
+      if (!p) return;
+      const url = productShareUrl(id);
+      const title = p.name || 'Ink & Blink Product';
+      const text = `${title} - ?${displayPriceFor(p)}`;
+      if (navigator.share) {
+        try { await navigator.share({ title, text, url }); return; } catch (e) { /* cancelled/fallback */ }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Product link copied!');
+      } catch (e) {
+        prompt('Copy product link:', url);
+      }
+    }
     function openPDP(id, fromHistory) {
       syncSiteHeadH(); setTimeout(syncSiteHeadH,60);
       const p = products.find(x => x.id == id);
       if (!p) return;
+      const shareUrl = productShareUrl(id);
       if (!fromHistory && !(history.state && String(history.state.pdp) === String(id))) {
-        try { history.pushState({ pdp: String(id) }, "", location.pathname + location.search); } catch (e) {}
+        try { history.pushState({ pdp: String(id) }, "", shareUrl); } catch (e) {}
+      } else {
+        try { history.replaceState({ pdp: String(id) }, "", shareUrl); } catch (e) {}
       }
       pdpProduct = p;
       pdpVariantIndex = hasVariants(p) ? 0 : -1;
@@ -2547,10 +2585,13 @@
               <p>Hand-checked piece by The Artesania Studio. For more details & live photos, message us on WhatsApp — we respond in minutes. 💬</p>
             </div>`}
 
-            <div class="pdp-buy">
+                        <div class="pdp-buy">
               <input type="number" class="qty-input" id="pdp-qty" value="1" min="1" max="99">
               <button class="add-btn" onclick="pdpAddToBag()">${currentMode === "Wholesale" ? "Add to Bulk Order" : "Add to Bag"}</button>
-              <button class="pdp-wish-btn ${wished ? "active" : ""}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wished ? "♥" : "♡"}</button>
+              <button class="pdp-wish-btn ${wished ? "active" : ""}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wished ? "?" : "?"}</button>
+              <button class="pdp-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share product">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
             </div>
 
             ${galleryHasVideo() ? `<div class="pdp-chip">🎬 Product video available — check the gallery</div>` : ""}
@@ -2580,13 +2621,56 @@
 
         <section class="pdp-explore">
           <h2>Keep Exploring</h2>
-          <p>That's only one shelf — there are thousands more collectibles waiting in the store.</p>
+          <p>Explore all fan worlds.</p>
           <div class="pdp-explore-chips">${pdpExploreWorlds(p)}</div>
           <div class="pdp-explore-actions">
-            <button class="pdp-explore-all" onclick="pdpJumpAll()">Browse all products →</button>
-            <button class="pdp-explore-top" onclick="pdpScrollTop()">↑ Back to top</button>
+            <button class="pdp-explore-top" onclick="pdpScrollTop()">Back to top</button>
           </div>
         </section>
+        <section class="snitch-eband">
+      <h3>Made For The Fandom</h3>
+      <p>Anime collectibles, cosplay props, fan-world merch and gift boxes — hand-checked, safely packed and shipped India-wide by The Artesania Studio. New drops every Friday, 6 PM.</p>
+      <button onclick="filterCategory('All')">Explore Everything →</button>
+    </section>
+        <footer>
+      <div class="foot-grid">
+        <div class="foot-col">
+          <div class="footer-brand">Ink & Blink</div>
+          <div class="footer-sub">The Artesania Studio</div>
+          <p>Premium anime collectibles, katanas & gifts by The Artesania Studio. Hand-checked, safely packed, shipped India-wide. New drops every Friday.</p>
+          <p>💬 Direct orders & support: <b>+91 90755 90745</b></p>
+        </div>
+        <div class="foot-col">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="scrollToGrid(); return false;">All Products</a>
+          <a href="#">Terms</a>
+          <a href="#">Shipping</a>
+          <a href="#">Replacement Policy</a>
+          <a href="#">Contact</a>
+          <a onclick="footerModeSwitch(); return false;">💼 Wholesale Portal</a>
+        </div>
+        <div class="foot-col">
+          <h4>Shop</h4>
+          <a onclick="jumpCategory('Katanas')">Katanas</a>
+          <a onclick="jumpCategory('Anime Figures')">Anime Figures</a>
+          <a onclick="jumpCategory('Wands')">Wands</a>
+          <a onclick="jumpCategory('Cosplay')">Cosplay</a>
+          <a onclick="jumpCategory('Keychains')">Keychains</a>
+          <a onclick="jumpCategory('Gifts & Stationery')">Gifts & Stationery</a>
+        </div>
+        <div class="foot-col">
+          <h4>Why Ink & Blink</h4>
+          <a onclick="scrollToGrid(); return false;">🔥 Shop Best Sellers</a>
+          <a>🛡️ 100% Quality-Checked</a>
+          <a id="foot-dispatch">🚚 72h Avg. Dispatch</a>
+          <a id="foot-orders">📦 4,800+ Orders Delivered</a>
+          <a id="foot-rating">⭐ 4.8★ Average Rating</a>
+        </div>
+      </div>
+      <div class="foot-legal">
+        <span>© <span id="foot-year">2026</span> Ink & Blink — All Rights Reserved.</span>
+      </div>
+    </footer>
       `;
 
       pdpRenderMain();
@@ -2688,10 +2772,9 @@
       filterCategory(c);
     }
 
-    function pdpExploreWorlds(p) {
-      const names = worldList().map(([n]) => n).filter(n => n && n !== p.world);
-      const picks = (p.world ? [p.world] : []).concat(names.slice(0, 7));
-      return picks.map(w => `<button class="pdp-explore-chip" onclick="pdpJumpWorld(decodeURIComponent('${encodeURIComponent(w)}'))">🌍 ${escHtml(w)}</button>`).join("");
+        function pdpExploreWorlds(p) {
+      const names = worldList().map(([n]) => n);
+      return names.map(w => `<button class="pdp-explore-chip${w === p.world ? ' on' : ''}" onclick="pdpJumpWorld(decodeURIComponent('${encodeURIComponent(w)}'))">${escHtml(w)}</button>`).join("");
     }
     function pdpJumpWorld(w) { closePDP(); filterWorld(w); }
     function pdpJumpAll() { closePDP(); resetFilters(); }
@@ -2708,6 +2791,12 @@
       view.classList.remove("open");
       document.body.style.overflow = "";
       if (wasOpen && !fromHistory && history.state && history.state.pdp) history.back();
+      if (wasOpen && fromHistory) {
+        try { const u=new URL(location.href); u.searchParams.delete('p'); history.replaceState({}, "", u.pathname + u.search + u.hash); } catch(e) {}
+      }
+      if (wasOpen && !fromHistory && !(history.state && history.state.pdp)) {
+        try { const u=new URL(location.href); u.searchParams.delete('p'); history.replaceState({}, "", u.pathname + u.search + u.hash); } catch(e) {}
+      }
     }
 
     window.addEventListener("popstate", e => {
@@ -3129,6 +3218,7 @@
     }
 
     function filterCategory(cat) {
+      const _pdp=document.getElementById("pdp-view"); if(_pdp && _pdp.classList.contains("open")) closePDP();
       clearSearchBox();
       currentWorld = "";
       currentCategory = cat;
@@ -3368,6 +3458,9 @@ function renderProducts() {
             ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; right:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">⭐</span>'}
             ${variantCount ? `<span class="variant-count">${variantCount} ${escHtml(variantKindText(p))}</span>` : ""}
             <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "♥" : "♡"}</button>
+            <button class="card-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
             <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
           </div>
           <div class="product-info">
@@ -3743,10 +3836,12 @@ function renderProducts() {
     }
 
     function jumpCategory(cat) {
+      const _pdp=document.getElementById("pdp-view"); if(_pdp && _pdp.classList.contains("open")) closePDP();
       if (categories.includes(cat)) filterCategory(cat);
       scrollToGrid();
     }
     function scrollToGrid() {
+      const _pdp=document.getElementById("pdp-view"); if(_pdp && _pdp.classList.contains("open")) closePDP();
       var el = document.querySelector('.grid-head') || document.getElementById("grid-title") || document.getElementById("product-grid");
       if (!el) return;
       syncSiteHeadH();
