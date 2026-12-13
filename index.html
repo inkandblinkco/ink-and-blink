@@ -2534,6 +2534,11 @@
       u.searchParams.set('p', String(id));
       return u.toString();
     }
+    function cleanProductUrl() {
+      const u = new URL(location.href);
+      u.searchParams.delete('p');
+      return u.pathname + u.search + u.hash;
+    }
     async function shareProduct(id, ev) {
       if (ev) { ev.preventDefault(); ev.stopPropagation(); }
       const p = products.find(x => x.id == id);
@@ -2555,11 +2560,11 @@
       syncSiteHeadH(); setTimeout(syncSiteHeadH,60);
       const p = products.find(x => x.id == id);
       if (!p) return;
-      const shareUrl = productShareUrl(id);
+      const cleanUrl = cleanProductUrl();
       if (!fromHistory && !(history.state && String(history.state.pdp) === String(id))) {
-        try { history.pushState({ pdp: String(id) }, "", shareUrl); } catch (e) {}
+        try { history.pushState({ pdp: String(id), pdpPushed: true }, "", cleanUrl); } catch (e) {}
       } else {
-        try { history.replaceState({ pdp: String(id) }, "", shareUrl); } catch (e) {}
+        try { history.replaceState({ pdp: String(id), pdpPushed: false }, "", cleanUrl); } catch (e) {}
       }
       pdpProduct = p;
       pdpVariantIndex = hasVariants(p) ? 0 : -1;
@@ -2830,12 +2835,10 @@
       if (main) { try { main.pause(); } catch (e) {} }
       view.classList.remove("open");
       document.body.style.overflow = "";
-      if (wasOpen && !fromHistory && history.state && history.state.pdp) history.back();
-      if (wasOpen && fromHistory) {
-        try { const u=new URL(location.href); u.searchParams.delete('p'); history.replaceState({}, "", u.pathname + u.search + u.hash); } catch(e) {}
-      }
-      if (wasOpen && !fromHistory && !(history.state && history.state.pdp)) {
-        try { const u=new URL(location.href); u.searchParams.delete('p'); history.replaceState({}, "", u.pathname + u.search + u.hash); } catch(e) {}
+      if (wasOpen && !fromHistory && history.state && history.state.pdp && history.state.pdpPushed) {
+        history.back();
+      } else {
+        try { const u = new URL(location.href); u.searchParams.delete('p'); history.replaceState({}, "", u.pathname + u.search + u.hash); } catch(e) {}
       }
     }
 
