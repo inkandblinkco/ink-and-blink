@@ -1670,7 +1670,7 @@
 
     // ---- Passwords are stored as one-way SHA-256 hashes (never plain text) ----
     // To change a password: compute the hash of your new password (e.g. sha-256.online-hashcalculator.com) and replace below.
-    const WHOLESALE_HASH = "3975379ae11d1ed85ccb884257a86e51a4f2d565c25d2fc30124f39273cc8053";   // was: hidden
+    const WHOLESALE_HASH = "71e1708d7f7ccacfcef064eab056cae4c53476312bbb7e1bf59a1904c1378ed7";   // was: hidden
 
     async function sha256Hex(text) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
