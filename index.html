@@ -3490,7 +3490,7 @@ function renderProducts() {
         card.innerHTML = `
           <div class="product-img-wrap">
             <span class="product-tag">${p.packQty && p.singleOf ? "Pack of " + p.packQty : p.category}</span>
-            ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; right:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">⭐</span>'}
+            ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; left:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">⭐</span>'}
             ${variantCount ? `<span class="variant-count">${variantCount} ${escHtml(variantKindText(p))}</span>` : ""}
             <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "♥" : "♡"}</button>
             <button class="card-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share">
