@@ -2110,10 +2110,17 @@
             renderStats();
             updateCartUI();
 
-            // Deep link: ?p=<productId>
+            // Deep link: ?p=<productId>, or restore an open product on refresh only.
             try {
               const deepP = new URLSearchParams(location.search).get('p');
-              if (deepP) setTimeout(() => openPDP(deepP), 120);
+              let restoreP = deepP;
+              if (!restoreP) {
+                let navType = '';
+                try { const nav = performance.getEntriesByType('navigation')[0]; navType = nav && nav.type; } catch (e) {}
+                if (!navType && performance.navigation) navType = performance.navigation.type === 1 ? 'reload' : 'navigate';
+                if (navType === 'reload') restoreP = sessionStorage.getItem('ink_open_pdp');
+              }
+              if (restoreP) setTimeout(() => openPDP(restoreP), 120);
             } catch(e) {}
             loadLiveOrderCount();
             loadRemoteReviews();
@@ -2567,6 +2574,7 @@
         try { history.replaceState({ pdp: String(id), pdpPushed: false }, "", cleanUrl); } catch (e) {}
       }
       pdpProduct = p;
+      try { sessionStorage.setItem('ink_open_pdp', String(p.id)); } catch (e) {}
       pdpVariantIndex = hasVariants(p) ? 0 : -1;
       const variant = currentPdpVariant();
       pdpMedia = buildPdpMedia(p, variant);
@@ -2834,6 +2842,7 @@
       const main = document.querySelector("#pdp-main video");
       if (main) { try { main.pause(); } catch (e) {} }
       view.classList.remove("open");
+      try { sessionStorage.removeItem('ink_open_pdp'); } catch (e) {}
       document.body.style.overflow = "";
       if (wasOpen && !fromHistory && history.state && history.state.pdp && history.state.pdpPushed) {
         history.back();
