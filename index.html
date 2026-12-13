@@ -2990,29 +2990,34 @@
       // Two photos per banner: preferred products first, then the priciest
       // items in the same category as a safe fallback.
       const twoFor = (s) => {
+        let usable = products.filter(p => snHasImg(p) && inCat(p, s.cat) && !/blank-listing/i.test(p.img));
+        if (s.cat === "Katanas") {
+          const rx = s.fromMatch ? new RegExp(s.fromMatch, "i") : null;
+          const skip = s.fromSkip ? new RegExp(s.fromSkip, "i") : null;
+          const narrow = usable.filter(p => (!rx || rx.test(p.name)) && (!skip || !skip.test(p.name)));
+          if (narrow.length >= 2) usable = narrow;
+        }
+        const banded = usable.filter(p => snPriceOf(p) >= 299 && snPriceOf(p) <= 6000);
+        const pool = (banded.length >= 2 ? banded : usable);
+        // Newest products first, so newly published flow images can appear in
+        // the banner. Product ids are timestamp-like and larger for newer items.
+        const newest = pool.slice().sort((a, b) => {
+          const na = Number(a.id) || 0, nb = Number(b.id) || 0;
+          return nb - na;
+        }).slice(0, 16);
+        // Rotate the featured pair daily while staying inside the newest pool.
+        const today = new Date();
+        const dayNum = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
+        const startIdx = (dayNum + (s.theme || 0) * 3) % Math.max(1, newest.length);
         const out = [];
-        (s.ids || []).forEach(id => {
-          if (out.length >= 2) return;
-          const hit = products.find(p => String(p.id) === String(id));
-          if (snHasImg(hit) && !out.includes(hit)) out.push(hit);
-        });
-        if (out.length < 2) {
-          const usable = products.filter(p => snHasImg(p) && inCat(p, s.cat) && !/blank-listing/i.test(p.img));
-          // Stay in a sane price band so a fallback never shows a ₹3 lakh
-          // showpiece or an ₹80 keychain in a banner.
-          const banded = usable.filter(p => snPriceOf(p) >= 299 && snPriceOf(p) <= 6000);
-          const pool = (banded.length >= 2 ? banded : usable)
-            .slice()
-            .sort((a, b) => snPriceOf(b) - snPriceOf(a));
-          for (const p of pool) {
-            if (out.length >= 2) break;
-            if (!out.includes(p)) out.push(p);
-          }
+        for (let k = 0; k < newest.length && out.length < 2; k++) {
+          const p = newest[(startIdx + k) % newest.length];
+          if (!out.includes(p)) out.push(p);
         }
         return out.slice(0, 2);
       };
 
-      box.innerHTML = slides.map((s, i) => {
+box.innerHTML = slides.map((s, i) => {
         const picks = twoFor(s);
         const from = fromPrice(s.cat, s);
         const cards = picks.map((p, n) => {
