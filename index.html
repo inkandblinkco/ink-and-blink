@@ -1729,8 +1729,24 @@
     let categories = JSON.parse(localStorage.getItem("ink_categories")) || defaultCategories.slice();
 
     // The dashboard APPENDS new and imported products at the end of the catalog
-    // array, so the file is oldest-first. Show the newest uploads first. The
-    // three curated "New Arrival" picks stay pinned at the very top.
+    // array, so the file is oldest-first. Keep the three curated "New Arrival"
+    // picks pinned at the very top, then rotate the rest daily (stable for the day).
+    function daySeed() {
+      const d = new Date();
+      return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    }
+    function shuffleDaily(arr, salt) {
+      const a = Array.isArray(arr) ? arr.slice() : [];
+      let seed = (daySeed() ^ ((salt || 0) * 2654435761)) >>> 0;
+      for (let i = a.length - 1; i > 0; i--) {
+        seed = Math.imul(seed ^ (seed >>> 16), 2246822519) >>> 0;
+        seed = Math.imul(seed ^ (seed >>> 13), 3266489917) >>> 0;
+        seed = (seed ^ (seed >>> 16)) >>> 0;
+        const j = seed % (i + 1);
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
     function newestFirst(list) {
       const arr = Array.isArray(list) ? list.slice() : [];
       const featured = [], rest = [];
@@ -1738,8 +1754,7 @@
         const curatedNew = /new arrival/i.test(String(p.badge || "")) && /curated-/i.test(String(p.img || ""));
         (curatedNew ? featured : rest).push(p);
       }
-      rest.reverse();
-      return featured.concat(rest);
+      return featured.concat(shuffleDaily(rest, 7));
     }
 
     let products = newestFirst(JSON.parse(localStorage.getItem("ink_products")) || (defaultProducts.map(p => ({ badgeDefault: null, ...p }))));
