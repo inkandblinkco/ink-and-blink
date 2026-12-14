@@ -3490,7 +3490,7 @@ function renderProducts() {
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:1.6rem 0;">
-          <p>${currentSearch ? `Not on the website? We might have missed adding it! Please message us on <a href="https://wa.me/919075590745" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700">9075590745</a>, we’ll help you out.` : "No products here yet."}</p>
+          <p>${currentSearch ? `Not on the website? We might have missed adding it! Please message us on <a href="https://wa.me/919075590745" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700">9075590745</a>, we'll help you out.` : "No products here yet."}</p>
           <button class="load-more-btn grid-empty-reset" onclick="resetFilters()">Show all products</button>
         </div>`;
         renderPagination(0, 0);
