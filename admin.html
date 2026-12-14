@@ -229,7 +229,7 @@
         <div class="row2" style="grid-template-columns:1fr 1fr 1fr;">
           <div><label>Retail Price (₹):</label><input type="number" id="new-retail-price" placeholder="e.g. 599"></div>
           <div><label>Wholesale Price (₹):</label><input type="number" id="new-wholesale-price" placeholder="e.g. 399" oninput="updateSkuPreview()"></div>
-          <div><label>SKU (auto):</label><input type="text" id="new-sku" placeholder="IB0001-BDS-0" readonly style="background:#f6f6fb;color:#555;"></div>
+          <div><label>SKU:</label><input type="text" id="new-sku" placeholder="IB0001-BDS-0" oninput="this.dataset.touched='1'" style="background:#fff;color:#333;"></div>
         </div>
         <div class="row2">
           <div><label>Category:</label><select id="new-category"></select></div>
@@ -1094,7 +1094,10 @@ function json_(o) {
       renderAdminList();
     }
 
-    function updateSkuPreview() {
+    function updateSkuPreview(force) {
+      const el = document.getElementById("new-sku");
+      if (!el) return;
+      if (!force && el.dataset.touched === "1" && el.value.trim()) return;
       const id = document.getElementById("edit-product-id").value;
       const wholesale = parseFloat(document.getElementById("new-wholesale-price").value);
       const retail = parseFloat(document.getElementById("new-retail-price").value);
@@ -1107,8 +1110,7 @@ function json_(o) {
       }
       const n = String(Math.max(1, idx)).padStart(4, "0");
       const bd = Math.round(Number(isNaN(wholesale) ? (isNaN(retail) ? 0 : retail) : wholesale));
-      const el = document.getElementById("new-sku");
-      if (el) el.value = `IB${n}-BDS-${bd}`;
+      el.value = `IB${n}-BDS-${bd}`;
     }
 
     function startEditProduct(id) {
@@ -1118,6 +1120,8 @@ function json_(o) {
       document.getElementById("new-name").value = p.name;
       document.getElementById("new-retail-price").value = p.retailPrice || p.price;
       document.getElementById("new-wholesale-price").value = p.wholesalePrice || p.price;
+      const skuEl = document.getElementById("new-sku");
+      if (skuEl) { skuEl.dataset.touched = p.sku ? "1" : ""; skuEl.value = p.sku || ""; }
       updateSkuPreview();
       document.getElementById("new-category").value = p.category;
       setWorldSelect(p.world || "");
@@ -1161,7 +1165,8 @@ function json_(o) {
       if (imgNote) { imgNote.style.display = "none"; imgNote.textContent = ""; }
       setWorldSelect("");
       document.getElementById("new-img-file").value = "";
-      updateSkuPreview();
+      const skuEl = document.getElementById("new-sku"); if (skuEl) { skuEl.dataset.touched = ""; skuEl.value = ""; }
+      updateSkuPreview(true);
       document.getElementById("form-title").textContent = "Add New Product";
       document.getElementById("save-product-btn").textContent = "+ Save Product";
       document.getElementById("cancel-edit-btn").style.display = "none";
