@@ -65,7 +65,7 @@
     .login-perk span { display: flex; align-items: center; gap: 5px; }
 
     /* ===== Header ===== */
-    header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(8, 5, 18, 0.85); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); padding: 0.7rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(8, 5, 18, 0.85); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); padding: 0.7rem 2rem; display: flex; justify-content: space-between; align-items: center; }
     body.wholesale header { background: rgba(5, 9, 18, 0.88); }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; }
     .brand-logo-circle { width: 46px; height: 46px; border-radius: 50%; background: none; border: none; display: flex; align-items: center; justify-content: center; color: #17171d; font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.95rem; user-select: none; box-shadow: none; position: relative; overflow: hidden; }
@@ -129,10 +129,10 @@
     .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s; }
     .product-card:hover .product-img-wrap img { transform: scale(1.09); }
 
-    .product-tag { position: absolute; bottom: 12px; left: 12px; background: rgba(20, 8, 48, 0.85); color: var(--purple-light); font-size: 0.63rem; font-weight: 700; padding: 5px 12px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.6px; backdrop-filter: blur(4px); border: 1px solid var(--border); }
+    .product-tag { position: absolute; top: 12px; left: 12px; background: rgba(20, 8, 48, 0.85); color: var(--purple-light); font-size: 0.63rem; font-weight: 700; padding: 5px 12px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.6px; backdrop-filter: blur(4px); border: 1px solid var(--border); }
     .variant-count { position: absolute; right: 10px; bottom: 10px; background: rgba(20, 8, 48, 0.86); color: #fff; font-size: 0.6rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(4px); letter-spacing: 0.2px; }
     body.wholesale .variant-count { background: rgba(20, 45, 95, 0.9); }
-    .urgency-badge { position: absolute; top: 12px; left: 12px; background: linear-gradient(120deg, #d1006e, #ff2e88); color: #fff; font-size: 0.62rem; font-weight: 800; padding: 5px 11px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 3px 14px rgba(255,46,136,0.55); }
+    .urgency-badge { position: absolute; top: 12px; right: 12px; background: linear-gradient(120deg, #d1006e, #ff2e88); color: #fff; font-size: 0.62rem; font-weight: 800; padding: 5px 11px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 3px 14px rgba(255,46,136,0.55); }
     body.wholesale .urgency-badge { background: linear-gradient(120deg, #b57e00, #ffb703); color: #1a1200; box-shadow: 0 3px 14px rgba(255,183,3,0.4); }
 
     .product-info { padding: 11px 13px 12px; display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -194,17 +194,11 @@
     /* ===== Cart Drawer ===== */
     #cart-drawer { position: fixed; right: -420px; top: 0; bottom: 0; width: 420px; max-width: 100%; background: #0c0718; border-left: 1px solid var(--border); z-index: 200; display: flex; flex-direction: column; transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: -20px 0 60px rgba(0,0,0,0.8); }
     #cart-drawer.open { right: 0; }
-    .cart-header { padding: 3.2rem 1.7rem 1.2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .cart-header { padding: 1.7rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .cart-header h3 { color: var(--purple-light); font-size: 1.3rem; }
     .close-cart { background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: pointer; line-height: 1; }
     .cart-items-list { flex: 1; overflow-y: auto; padding: 1.7rem; display: flex; flex-direction: column; gap: 14px; }
     .cart-item { display: flex; gap: 14px; align-items: center; background: var(--bg-solid); padding: 12px; border-radius: 14px; border: 1px solid var(--border); }
-
-    .cart-qty-price { font-size: 0.8rem; color: var(--purple-light); }
-    body.dark .cart-qty-price { color: #fff !important; }
-    .cart-remove-btn { position: relative; flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: #ff4d6b; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.18s, color 0.18s, transform 0.18s; }
-    .cart-remove-btn:hover { background: rgba(255,77,107,0.1); color: #ff2e57; transform: scale(1.05); }
-    body.dark .cart-remove-btn { color: #ff6b85; border-color: rgba(255,255,255,0.12); }
     .cart-item img { width: 62px; height: 62px; border-radius: 10px; object-fit: cover; }
     .cart-footer { padding: 1.7rem; border-top: 1px solid var(--border); background: rgba(0,0,0,0.3); }
     .cart-total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; font-weight: 700; }
@@ -232,8 +226,8 @@
       .product-footer { flex-direction: row; gap: 5px; }
       .product-card .qty-input { width: 36px; padding: 5px 1px; font-size: 0.8rem; border-radius: 7px; }
       .product-card .add-btn { padding: 7px 5px; font-size: 0.8rem; border-radius: 7px; }
-      .product-tag { bottom: 7px; left: 7px; top: auto; padding: 3px 7px; font-size: 0.5rem; }
-      .urgency-badge { top: 7px; left: 7px; right: auto; padding: 3px 6px; font-size: 0.48rem; }
+      .product-tag { top: 7px; left: 7px; padding: 3px 7px; font-size: 0.5rem; }
+      .urgency-badge { top: 7px; right: 7px; padding: 3px 6px; font-size: 0.48rem; }
       .wish-btn { left: 7px; bottom: 7px; width: 28px; height: 28px; font-size: 0.9rem; }
       .testimonials { padding: 2.4rem 1rem 0.5rem; }
     }
@@ -269,7 +263,7 @@
     /* Purple background glows pass through from base stylesheet */
 
     /* Fixed announcement marquee above header */
-    #promo-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 201; background: linear-gradient(90deg, #4a19a8, #c15cff, #4a19a8); color: #fff; overflow: hidden; padding: 10px 0; white-space: nowrap; }
+    #promo-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 101; background: linear-gradient(90deg, #4a19a8, #c15cff, #4a19a8); color: #fff; overflow: hidden; padding: 10px 0; white-space: nowrap; }
     body.wholesale #promo-banner { background: linear-gradient(90deg, #123b82, #4da3ff, #123b82); }
     .banner-marquee { width: 100%; overflow: hidden; }
     .banner-track { display: flex; width: max-content; animation: bannerSlide 38s linear infinite; }
@@ -292,7 +286,7 @@
     .categories-bar { display: flex; gap: 26px; align-items: flex-start; justify-content: center; flex-wrap: wrap; padding: 0.8rem 2rem 1.4rem; overflow-x: auto; scrollbar-width: none; }
     .categories-bar::-webkit-scrollbar { display: none; }
     .cat-btn { background: none !important; border: none !important; padding: 0 !important; backdrop-filter: none !important; box-shadow: none !important; display: flex; flex-direction: column; align-items: center; gap: 9px; white-space: nowrap; cursor: pointer; }
-    .cat-circle { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 12px; background: var(--bg-card); border: 2px solid rgba(160, 100, 255, 0.22); display: flex; align-items: center; justify-content: center; font-size: 30px; transition: all 0.25s ease; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); position: relative; overflow: hidden; }
+    .cat-circle { width: 80px; height: 80px; border-radius: 50%; background: var(--bg-card); border: 2px solid rgba(160, 100, 255, 0.22); display: flex; align-items: center; justify-content: center; font-size: 30px; transition: all 0.25s ease; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
     .cat-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.3px; }
     .cat-btn:hover .cat-circle { transform: translateY(-4px) scale(1.06); border-color: var(--purple-glow); box-shadow: 0 12px 28px rgba(134, 68, 237, 0.35); }
     .cat-btn.active .cat-circle { border-color: var(--purple-glow); box-shadow: 0 0 0 4px rgba(134, 68, 237, 0.18), 0 12px 28px rgba(134, 68, 237, 0.35); }
@@ -334,8 +328,8 @@
     .worlds-title::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 5px; border-radius: 3px; background: var(--purple-glow); }
     .worlds-clear { display: none; align-items: center; gap: 6px; border: 1px solid #d9d9e0; background: #fff; color: #43434d; font-weight: 700; font-size: 0.78rem; padding: 8px 14px; border-radius: 30px; cursor: pointer; }
     .worlds-clear:hover { border-color: var(--purple-glow); color: var(--purple-glow); }
-    .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
-    .anime-card { aspect-ratio: 16 / 9; min-height: 0; border: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform 0.25s, filter 0.3s, box-shadow 0.25s; overflow: hidden; position: relative; padding: 8px 9px; }
+    .anime-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 9px; }
+    .anime-card { min-height: 64px; border: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform 0.25s, filter 0.3s, box-shadow 0.25s; overflow: hidden; position: relative; padding: 8px 9px; }
     .anime-card:hover { transform: translateY(-3px); filter: brightness(1.12); box-shadow: 0 12px 26px rgba(20, 20, 40, 0.16); }
     .anime-card.active { outline: 3px solid var(--purple-glow); outline-offset: 2px; }
     .anime-card > .w-name { font-weight: 800; font-size: 0.79rem; color: #fff; text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); line-height: 1.22; }
@@ -343,24 +337,17 @@
     .anime-card .w-arrow { display: none; }
     .worlds-more-wrap { display: none; justify-content: center; margin-top: 12px; }
     .worlds-more-wrap.on { display: flex; }
-    .worlds-more-btn { display: inline-flex; align-items: center; gap: 7px; border: none; background: transparent; color: #43434d; font-weight: 800; font-size: 0.8rem; padding: 8px 4px; border-radius: 0; cursor: pointer; font-family: inherit; transition: all 0.18s; }
+    .worlds-more-btn { display: inline-flex; align-items: center; gap: 7px; border: 1px dashed #cfcfd8; background: #fff; color: #43434d; font-weight: 800; font-size: 0.8rem; padding: 9px 20px; border-radius: 30px; cursor: pointer; font-family: inherit; transition: all 0.18s; }
     .worlds-more-btn:hover { border-color: var(--purple-glow); color: var(--purple-glow); }
     .worlds-more-btn .chev { font-size: 0.68rem; transition: transform 0.2s; }
     .worlds-more-btn.open .chev { transform: rotate(180deg); }
-    .worlds-all-panel { display: none; margin-top: 10px; padding: 0; border: none; border-radius: 0; background: transparent; }
+    .worlds-all-panel { display: none; margin-top: 12px; padding: 14px; border: 1px solid #ececf2; border-radius: 16px; background: #fbfbfd; }
     .worlds-all-panel.on { display: block; }
-    .worlds-head-actions { display:flex; align-items:center; gap:10px; margin-left:auto; flex-wrap:wrap; }
-    .worlds-search-icon { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #dcdce4; background: #fff; color: #333; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; flex: none; }
-    .worlds-search-icon:hover { border-color: var(--purple-glow); color: var(--purple-deep); }
-    .worlds-search { display: none; width: 240px; max-width: 100%; border: 1px solid #dcdce4; border-radius: 30px; padding: 10px 16px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: #17171d; background: #fff; margin: 0; box-sizing: border-box; }
-    .worlds-search.on { display: block; }
-    .worlds-hide-wrap { display:none; justify-content:center; margin-top: 12px; }
-    .worlds-all-panel.on .worlds-hide-wrap { display:flex; }
-    @media (max-width: 700px) { .worlds-head-actions { width:auto; margin-left:auto; } .worlds-search.on { width: 180px; } }
+    .worlds-search { width: 100%; border: 1px solid #dcdce4; border-radius: 30px; padding: 10px 16px; font-family: inherit; font-size: 0.84rem; font-weight: 600; color: #17171d; background: #fff; margin-bottom: 12px; box-sizing: border-box; }
     .worlds-search:focus { outline: none; border-color: var(--purple-glow); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12); }
-    .world-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
-    .world-chips .anime-card { aspect-ratio: 16 / 9; min-height: 0; border-radius: 12px; }
-    .world-chips .anime-card .w-name { font-size: 0.79rem; }
+    .world-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 9px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+    .world-chips .anime-card { min-height: 84px; border-radius: 12px; }
+    .world-chips .anime-card .w-name { font-size: 0.72rem; }
     .worlds-empty { display: none; margin: 8px 2px 0; font-size: 0.8rem; color: var(--muted); }
     .world-subfilters { display: none; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid #ececef; }
     .world-subfilters.on { display: flex; }
@@ -463,16 +450,13 @@
     @media (max-width: 600px) {
       #shop-page { padding-top: 106px; padding-bottom: 76px; }
       .nova-marquee-section, .nova-worlds-section { padding-left: 1rem; padding-right: 1rem; }
-      .nova-item { width: 160px; }
-      .nova-item img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: contain; }
-      .anime-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; overflow: visible; }
-      .anime-card { min-width: 0; aspect-ratio: 16 / 9; min-height: 0; padding: 4px; }
-      .anime-card > .w-name { font-size: 0.56rem; line-height: 1.1; word-break: break-word; }
+      .nova-item img { height: 170px; }
+      .anime-strip { display: flex; overflow-x: auto; scrollbar-width: none; gap: 10px; padding-bottom: 4px; }
+      .anime-strip::-webkit-scrollbar { display: none; }
+      .anime-card { flex: none; min-width: 140px; min-height: 72px; }
       .anime-card .w-arrow { display: none; }
       .worlds-all-panel { padding: 11px; }
-      .world-chips { grid-template-columns: repeat(4, 1fr); gap: 6px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
-      .world-chips .anime-card { aspect-ratio: 16 / 9; min-height: 0; padding: 4px; }
-      .world-chips .anime-card .w-name { font-size: 0.56rem; line-height: 1.1; }
+      .world-chips { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); max-height: 46vh; overflow-y: auto; padding-right: 2px; }
       .rev-slide { flex: 0 0 100%; padding: 0; }
       .rev-nav.prev { left: 2px; }
       .rev-nav.next { right: 2px; }
@@ -642,9 +626,9 @@
     .snitch-sh { text-transform: uppercase !important; font-weight: 800 !important; font-size: 1.6rem !important; letter-spacing: 0.5px !important; }
     .grid-head h2, .testimonials h2, .nova-marquee-title h2, .worlds-title { text-transform: uppercase; font-size: 1.6rem !important; font-weight: 800 !important; letter-spacing: 0.4px !important; }
 
-    .categories-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; padding: 0 2rem 1.6rem; max-width: 1500px; margin: 0 auto; overflow: visible; }
-    .cat-btn { width: 100%; min-width: 0; flex: none; }
-    .cat-circle { width: 100%; aspect-ratio: 16 / 9; height: auto !important; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 32px; }
+    .categories-bar { gap: 16px; padding: 0.4rem 2rem 1.6rem; max-width: 1500px; margin: 0 auto; }
+    .cat-btn { width: 156px; flex: none; }
+    .cat-circle { width: 100%; aspect-ratio: 5 / 6; border-radius: 12px !important; background: linear-gradient(160deg, #242430, #14141a) !important; border: none !important; box-shadow: none !important; font-size: 44px; }
     .cat-circle img.cat-fill { border-radius: 12px !important; opacity: 0.92; }
     .cat-emoji { position: relative; z-index: 1; text-shadow: 0 4px 18px rgba(0,0,0,0.5); }
     .cat-btn:hover .cat-circle { transform: translateY(-5px) scale(1.02); box-shadow: 0 16px 34px rgba(20, 20, 40, 0.18) !important; }
@@ -668,17 +652,16 @@
     .sn-slide-copy .sn-eyebrow { display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #e8dcff; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); padding: 5px 14px; border-radius: 20px; margin-bottom: 0.9rem; }
     .sn-slide-copy h2 { font-family: 'Poppins', sans-serif; text-transform: uppercase; font-weight: 800; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.02; margin-bottom: 0.65rem; letter-spacing: -0.3px; }
     .sn-slide-copy p { font-size: clamp(0.82rem, 1.05vw, 0.95rem); color: rgba(255,255,255,0.82); margin-bottom: 0.9rem; line-height: 1.55; max-width: 440px; }
-    .sn-cta-row { display: block; }
-    .sn-from { display: flex; align-items: baseline; gap: 8px; margin: 0 0 1.0rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.68); }
+    .sn-from { display: flex; align-items: baseline; gap: 9px; margin: 0 0 1.15rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.68); }
     .sn-from b { font-size: clamp(1.35rem, 2.2vw, 1.95rem); font-weight: 800; color: #fff; letter-spacing: -0.3px; text-transform: none; line-height: 1; }
     .sn-slide-copy button { background: #fff; color: #17131f; border: none; border-radius: 8px; padding: 0.9rem 2rem; font-weight: 800; font-size: 0.86rem; letter-spacing: 0.6px; cursor: pointer; font-family: inherit; transition: transform .18s ease, background .18s ease; }
     .sn-slide-copy button:hover { background: #f1ecff; transform: translateY(-2px); }
     .sn-slide-media { position: relative; z-index: 2; display: flex; align-items: stretch; justify-content: flex-end; gap: clamp(12px, 1.6vw, 26px); height: 100%; padding: clamp(11px, 1.5vw, 20px) clamp(18px, 2.6vw, 44px) 54px 0.4rem; }
     .sn-slide-media::before { content: ""; position: absolute; width: min(78%, 520px); height: min(76%, 360px); border-radius: 999px; background: rgba(255,255,255,0.14); filter: blur(34px); }
     /* Straight (never tilted) photo tiles in a 3:4 frame, full banner height. */
-    .sn-prod-card { position: relative; flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; background: transparent; border-radius: 18px; padding: 0; display: flex; align-items: center; justify-content: center; box-shadow: none; overflow: visible; }
+    .sn-prod-card { position: relative; flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; background: #fff; border-radius: 18px; padding: clamp(8px, 0.9vw, 14px); display: flex; align-items: center; justify-content: center; box-shadow: 0 26px 54px rgba(0,0,0,0.42); }
     .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { width: auto; transform: none; }
-    .sn-prod-card img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; border-radius: 18px; display: block; }
+    .sn-prod-card img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
     .sn-prod-price { position: absolute; right: -12px; top: -12px; background: #5a2ecc; color: #fff; font-weight: 800; font-size: 0.85rem; padding: 0.42rem 0.8rem; border-radius: 999px; box-shadow: 0 12px 26px rgba(0,0,0,0.35); white-space: nowrap; }
     body.wholesale .sn-prod-price { background: #2f6fd0; }
     .sn-slide .sn-shade { display: none; }
@@ -697,15 +680,13 @@
       .sn-slide { grid-template-columns: 1fr; grid-template-rows: 42% 58%; align-items: stretch; }
       .sn-slide-media { grid-row: 1; padding: 0.9rem 0.8rem 0.1rem; gap: 12px; align-items: center; justify-content: center; }
       .sn-slide-media::before { width: min(62%, 300px); height: 48%; filter: blur(20px); }
-      .sn-prod-card, .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { flex: 0 0 auto; width: auto; height: min(100%, 250px); aspect-ratio: 3 / 4; padding: 0; border-radius: 14px; }
-      .sn-prod-card img { border-radius: 14px; }
+      .sn-prod-card, .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { flex: 0 0 auto; width: auto; height: min(100%, 250px); aspect-ratio: 3 / 4; padding: 9px; border-radius: 14px; }
       .sn-prod-price { font-size: 0.7rem; padding: 0.3rem 0.6rem; right: -6px; top: -6px; }
-      .sn-slide-copy { grid-row: 2; padding: 0 1.4rem 0.8rem; max-width: none; text-align: center; }
+      .sn-slide-copy { grid-row: 2; padding: 0 1.4rem 1.4rem; max-width: none; text-align: center; }
       .sn-slide-copy .sn-eyebrow { font-size: 0.6rem; letter-spacing: 1.1px; padding: 4px 11px; margin-bottom: 0.5rem; }
       .sn-slide-copy h2 { font-size: clamp(1.7rem, 4.2vw, 2.4rem); margin-bottom: 0.4rem; }
       .sn-slide-copy p { font-size: clamp(0.74rem, 1.5vw, 0.88rem); line-height: 1.5; margin: 0 auto 0.6rem; max-width: 430px; }
-      .sn-cta-row { display:flex; align-items:center; justify-content: center; gap: 12px; flex-wrap: nowrap; }
-      .sn-from { justify-content: center; font-size: 0.6rem; letter-spacing: 1.2px; margin-bottom: 0; gap: 6px; }
+      .sn-from { justify-content: center; font-size: 0.6rem; letter-spacing: 1.2px; margin-bottom: 0.85rem; gap: 6px; }
       .sn-from b { font-size: clamp(1.2rem, 2.6vw, 1.55rem); }
       .sn-slide-copy button { padding: 0.72rem 1.5rem; font-size: 0.76rem; }
       .sn-sl-btn { width: 36px; height: 36px; font-size: 1rem; top: 42%; }
@@ -713,24 +694,21 @@
       .sn-dots { bottom: 10px; }
     }
     @media (max-width: 700px) {
-      .snitch-hero { width: calc(100% - 2rem); height: clamp(370px, 96vw, 450px); border-radius: 14px; }
-      .sn-slide { grid-template-rows: 46% 54%; }
-      .sn-slide-media { padding: 0.4rem 0.5rem 0; gap: 10px; }
+      .snitch-hero { width: calc(100% - 2rem); height: clamp(440px, 120vw, 540px); border-radius: 14px; }
+      .sn-slide { grid-template-rows: 40% 60%; }
+      .sn-slide-media { padding: 0.8rem 0.7rem 0.1rem; gap: 10px; }
       .sn-slide-media::before { width: min(64%, 240px); height: 44%; filter: blur(18px); }
-      .sn-prod-card, .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { height: min(100%, 230px); padding: 0; border-radius: 13px; }
-      .sn-prod-card img { border-radius: 13px; }
+      .sn-prod-card, .sn-prod-card.sn-card-1, .sn-prod-card.sn-card-2 { height: min(100%, 190px); padding: 8px; border-radius: 13px; }
       .sn-prod-price { font-size: 0.66rem; padding: 0.28rem 0.55rem; right: -7px; top: -7px; }
-      .sn-slide-copy { padding: 0 1.1rem 0.35rem; }
-      .sn-slide-copy .sn-eyebrow { font-size: 0.56rem; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 0.4rem; }
-      .sn-slide-copy h2 { font-size: 1.45rem; margin-bottom: 0.25rem; white-space: nowrap; }
-      .sn-slide-copy h2 br { display: none; }
-      .sn-slide-copy p { font-size: 0.72rem; line-height: 1.45; max-width: 330px; margin-bottom: 0.4rem; }
-      .sn-cta-row { display:flex; align-items:center; justify-content: center; gap: 10px; flex-wrap: nowrap; }
-      .sn-from { font-size: 0.58rem; letter-spacing: 1.1px; margin-bottom: 0; gap: 6px; }
+      .sn-slide-copy { padding: 0 1.1rem 1.5rem; }
+      .sn-slide-copy .sn-eyebrow { font-size: 0.56rem; letter-spacing: 1px; padding: 4px 10px; margin-bottom: 0.45rem; }
+      .sn-slide-copy h2 { font-size: 1.6rem; margin-bottom: 0.35rem; }
+      .sn-slide-copy p { font-size: 0.72rem; line-height: 1.45; max-width: 330px; margin-bottom: 0.55rem; }
+      .sn-from { font-size: 0.58rem; letter-spacing: 1.1px; margin-bottom: 0.8rem; }
       .sn-from b { font-size: 1.15rem; }
       .sn-slide-copy button { padding: 0.7rem 1.4rem; font-size: 0.74rem; }
       .sn-sl-btn { width: 34px; height: 34px; font-size: 1rem; }
-      .sn-dots { bottom: 6px; }
+      .sn-dots { bottom: 8px; }
     }
     @media (max-width: 600px) {
       .snitch-hero { width: calc(100% - 1.7rem); border-radius: 12px; }
@@ -793,22 +771,20 @@
     .gate-skip:hover { color: #17171d; }
 
     /* ===== PRODUCT DETAIL PAGE ===== */
-    #pdp-view { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--site-head-h, 112px) - 2px); z-index: 90; background: #fff; display: none; overflow-y: auto; border-top: 1px solid rgba(0,0,0,0.04); }
+    #pdp-view { position: fixed; inset: 0; z-index: 320; background: #fff; display: none; overflow-y: auto; }
     #pdp-view.open { display: block; animation: fadeModal 0.25s ease; }
-    .pdp-topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0.8rem 1.4rem; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #ececef; }
-    .pdp-back { background: none; border: 1px solid #e4e4ea; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; color: #17171d; padding: 0.45rem 0.9rem; cursor: pointer; white-space: nowrap; }
+    .pdp-topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1.4rem; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid #ececef; }
+    .pdp-back { background: none; border: 1px solid #e4e4ea; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; color: #17171d; padding: 0.45rem 0.9rem; cursor: pointer; }
     .pdp-back:hover { background: #f4f4f7; }
-    .pdp-topbar-search { flex: 1; max-width: 520px; display: flex; align-items: center; gap: 8px; background: #f4f4f7; border: 1px solid #ececef; border-radius: 10px; padding: 0 12px; height: 40px; }
-    .pdp-topbar-search input { flex: 1; min-width: 0; border: none !important; background: transparent !important; font-family: inherit; font-size: 0.86rem; color: #17171d; outline: none; }
-    .pdp-topbar-search input::placeholder { color: #9a9aa4; }
-    .pdp-topbar-search .sn-search-ico { font-size: 0.85rem; opacity: 0.6; }
-    .pdp-body { max-width: 1400px; margin: 0 auto; padding: 1rem 2rem 3rem; position: relative; }
-    .pdp-back-float { position: sticky; top: 10px; z-index: 6; width: 38px; height: 38px; border-radius: 10px; border: 1px solid #e4e4ea; background: #fff; color: #17171d; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin: 0 0 10px 0; box-shadow: 0 4px 14px rgba(0,0,0,.06); padding: 0; }
-    .pdp-back-float:hover { background: #f4f4f7; }
-    body.dark .pdp-back-float { background: #180f30 !important; color: #f4f1ff !important; border-color: rgba(160,100,255,.3) !important; }
+    .pdp-body { max-width: 1400px; margin: 0 auto; padding: 1.6rem 2rem 3rem; }
     .pdp-grid { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr); gap: 2.6rem; align-items: start; }
+    .pdp-gallery { position: relative; }
     .pdp-main { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: #f5f4f8; border: 1px solid #ececef; }
     .pdp-main img, .pdp-main video, .pdp-main iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: none; }
+    .pdp-main.zoomable { cursor: crosshair; }
+    .pdp-zoom-lens { position: absolute; width: 140px; height: 140px; border: 2px solid rgba(90,46,204,.6); background: rgba(124,58,237,.10); box-shadow: 0 0 0 1px rgba(255,255,255,.85) inset; border-radius: 8px; pointer-events: none; display: none; z-index: 5; }
+    .pdp-zoom-result { position: absolute; top: 0; left: calc(100% + 18px); width: min(520px, calc(100vw - 100% - 5rem)); aspect-ratio: 3 / 4; border-radius: 16px; border: 1px solid #ececef; background-color: #fff; background-repeat: no-repeat; box-shadow: 0 18px 44px rgba(0,0,0,.16); display: none; z-index: 30; pointer-events: none; }
+    @media (max-width: 980px) { .pdp-zoom-result, .pdp-zoom-lens { display: none !important; } .pdp-main.zoomable { cursor: default; } }
     .pdp-thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
     .pdp-thumbs:empty { display: none; margin-top: 0; }
     .pdp-thumbs button { width: 62px; height: 62px; border-radius: 10px; overflow: hidden; border: 2px solid #e8e8ee; background: #f5f4f8; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; color: #43434d; font-size: 1.1rem; transition: border-color 0.2s; }
@@ -842,8 +818,6 @@
     .pdp-wish-btn { width: 46px; height: 46px; flex: none; border-radius: 12px; border: 1px solid #e4e4ea; background: #fff; color: #17171d; font-size: 1.15rem; cursor: pointer; transition: all 0.18s; }
     .pdp-wish-btn:hover { border-color: #cbb6f5; background: #fafafb; }
     .pdp-wish-btn.active { color: #d24545; border-color: #d24545; }
-    .pdp-share-btn { width: 46px; height: 46px; flex: none; border-radius: 12px; border: 1px solid #e4e4ea; background: #fff; color: #17171d; cursor: pointer; transition: all 0.18s; display:inline-flex; align-items:center; justify-content:center; }
-    .pdp-share-btn:hover { border-color: #cbb6f5; background: #fafafb; color: var(--purple-deep); }
     .pdp-trust { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; color: #43434d; border-top: 1px solid #ececef; padding-top: 1rem; margin-top: 1rem; }
     .pdp-wa { display: inline-block; margin-top: 0.9rem; font-size: 0.88rem; font-weight: 700; color: #17171d; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -931,7 +905,6 @@
 
     /* Header: search bar */
     .sn-search-box { flex: 1; display: flex; align-items: center; gap: 8px; max-width: 520px; margin: 0 1.2rem; background: #f4f4f7; border: 1px solid #ececef; border-radius: 10px; padding: 0 12px; height: 42px; transition: border-color 0.2s, background 0.2s; }
-    .sn-search-box { align-self: center; }
     .sn-search-box:focus-within { border-color: #b79bff; background: #fff; }
     body.wholesale .sn-search-box:focus-within { border-color: #7fa8e0; }
     .sn-search-ico { font-size: 0.85rem; opacity: 0.6; }
@@ -1000,11 +973,9 @@
     .wish-footer .whatsapp-checkout-btn { display: block; width: 100%; }
 
     /* Wish heart on product cards */
-    .wish-btn { position: absolute; right: 12px; top: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(20, 20, 40, 0.35); backdrop-filter: blur(4px); color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s, background 0.18s, color 0.18s; }
+    .wish-btn { position: absolute; left: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(20, 20, 40, 0.35); backdrop-filter: blur(4px); color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.18s, background 0.18s, color 0.18s; }
     .wish-btn:hover { transform: scale(1.12); background: rgba(20, 20, 40, 0.65); }
     .wish-btn.active { background: #fff; color: #d24545; border-color: #fff; }
-    .card-share-btn { position: absolute; right: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(20,20,40,0.35); backdrop-filter: blur(6px); color: #fff; display:flex; align-items:center; justify-content:center; cursor:pointer; transition: transform 0.2s, background 0.2s; }
-    .card-share-btn:hover { transform: scale(1.12); background: rgba(20,20,40,0.55); }
 
     /* Toast */
     .sn-toast { position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 16px); z-index: 400; background: #14141a; color: #fff; font-size: 0.85rem; font-weight: 600; padding: 0.75rem 1.3rem; border-radius: 30px; opacity: 0; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35); }
@@ -1012,7 +983,7 @@
 
     /* Responsive: compact header + hide long labels on phones */
     @media (max-width: 860px) {
-      header { padding: 0.55rem 0.7rem; gap: 6px; justify-content: flex-start; align-items: center; min-height: 56px; }
+      header { padding: 0.5rem 0.7rem; gap: 6px; justify-content: flex-start; }
       .brand { flex: 0 0 auto; gap: 8px; }
       .brand-logo-circle { width: 40px; height: 40px; }
       .hide-xs { display: none; }
@@ -1021,14 +992,14 @@
       .sn-search-box { flex: 1 1 0%; width: auto; min-width: 0; max-width: none; margin: 0 2px; padding: 0 8px; gap: 5px; }
       .sn-search { width: 100%; font-size: 0.78rem; }
       .sn-search-ico { font-size: 0.72rem; }
-      .nav-actions { flex: 0 0 auto; gap: 0; margin-left: auto; align-items: center; align-self: center; }
+      .nav-actions { flex: 0 0 auto; gap: 0; margin-left: auto; }
       .nav-actions .action-btn, .nav-actions .sn-ghost-btn { padding: 0.4rem 0.3rem !important; font-size: 0.95rem !important; }
       .sn-svg { width: 20px; height: 20px; }
       .sn-badge { top: -2px; right: -1px; min-width: 15px; height: 15px; font-size: 0.58rem; }
       #account-pop { right: 12px; top: 96px; width: 280px; }
     }
     @media (max-width: 560px) {
-      header { padding: 0.5rem 0.55rem; align-items: center; min-height: 52px; }
+      header { padding: 0.45rem 0.55rem; }
       .brand-logo-circle { width: 36px; height: 36px; }
       .brand-text span:first-child { font-size: 0.82rem !important; }
       .sn-search-box { height: 36px; padding: 0 6px; }
@@ -1039,24 +1010,17 @@
   <!-- ===== FINAL MOBILE POLISH (must stay last so it wins the cascade) ===== -->
   <style id="mobile-polish">
     @media (max-width: 860px) {
-      header { align-items: center !important; padding-top: 8px !important; padding-bottom: 8px !important; min-height: 56px !important; }
-      header .brand, header .sn-search-box, header .nav-actions, header .sn-burger { align-self: center !important; margin-top: 0 !important; margin-bottom: 0 !important; }
-      .brand { align-items: center !important; }
-      .brand-logo-circle, .brand-text { align-self: center !important; }
-      .nav-actions .sn-icon-btn { min-width: 38px; min-height: 38px; justify-content: center; align-items: center; }
-      .sn-burger { width: 36px; height: 36px; min-width: 36px; margin-right: 0; align-self: center !important; }
+      .nav-actions .sn-icon-btn { min-width: 38px; min-height: 38px; justify-content: center; }
+      .sn-burger { width: 36px; height: 36px; min-width: 36px; margin-right: 0; }
       .sn-burger span { width: 17px; }
-      .sn-search-box { height: 38px; align-self: center !important; }
     }
     @media (max-width: 600px) {
       .product-grid { gap: 10px !important; }
-      .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; right: 7px !important; top: 7px !important; left: auto !important; bottom: auto !important; }
-      .card-share-btn { width: 28px !important; height: 28px !important; right: 7px !important; bottom: 7px !important; }
-      .card-share-btn svg { width: 12px; height: 12px; }
-      .categories-bar { padding: 0.6rem 0.8rem 1rem !important; display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; overflow: visible !important; justify-content: stretch !important; }
-      .cat-btn { width: 100% !important; min-width: 0 !important; flex: none !important; gap: 6px !important; }
-      .cat-circle { width: 100% !important; aspect-ratio: 16 / 9 !important; height: auto !important; font-size: 20px !important; }
-      .cat-label { font-size: 0.58rem !important; line-height: 1.15 !important; white-space: normal !important; text-align: center !important; }
+      .wish-btn { width: 28px !important; height: 28px !important; font-size: 0.9rem !important; left: 7px !important; bottom: 7px !important; }
+      .categories-bar { flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; gap: 12px !important; padding: 0.6rem 1rem 1rem !important; max-width: none !important; margin: 0 !important; -webkit-overflow-scrolling: touch; }
+      .cat-btn { width: 76px !important; flex: 0 0 auto !important; }
+      .cat-circle { width: 62px !important; height: 62px !important; font-size: 24px !important; }
+      .cat-label { font-size: 0.62rem !important; letter-spacing: 0.2px !important; white-space: normal !important; line-height: 1.2 !important; text-align: center !important; }
       .sn-stats-row { flex-wrap: nowrap !important; gap: 0.4rem !important; padding: 1.2rem 0.6rem 0.6rem !important; }
       .sn-stats-row .stat { flex: 1 1 0; min-width: 0; }
       .sn-stats-row .stat b { font-size: 1.15rem; }
@@ -1077,217 +1041,8 @@
       .brand-text { display: none; }
     }
   </style>
-  <style id="dark-theme">
-    /* ================= DARK THEME (default) ================= */
-    body.dark {
-      --bg: #070510;
-      --bg-solid: #0b0714;
-      --bg-card: #180f30;
-      --border: rgba(160,100,255,.28);
-      --text: #f4f1ff;
-      --muted: #a89fc4;
-      --card-shadow: 0 10px 30px rgba(0,0,0,.35);
-      background: #070510 !important;
-      color: #f4f1ff !important;
-      color-scheme: dark;
-    }
-    body.dark header { background: rgba(10,8,20,.94) !important; border-bottom-color: rgba(255,255,255,.08) !important; }
-    body.dark .brand-text span:first-child { color: #ead9ff !important; }
-    body.dark .brand-text span:last-child { color: #a89fc4 !important; }
-    body.dark .logo-fallback { color: #ead9ff !important; }
-    body.dark .sn-search-box { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; }
-    body.dark .sn-search-box:focus-within { background: rgba(255,255,255,.09) !important; border-color: #8644ed !important; }
-    body.dark .sn-search { color: #f4f1ff !important; background: transparent !important; }
-    body.dark .sn-search::placeholder { color: #8f87a8 !important; }
-    body.dark .nav-actions .action-btn, body.dark .sn-ghost-btn { color: #f4f1ff !important; background: transparent !important; }
-    body.dark .nav-actions .action-btn:hover, body.dark .sn-ghost-btn:hover { background: rgba(255,255,255,.08) !important; }
-    body.dark .sn-badge { background: #c15cff !important; color: #12061f !important; }
-    body.dark .sn-burger { color: #f4f1ff !important; }
-    body.dark .sn-burger:hover { background: rgba(255,255,255,.08) !important; }
-    body.dark .mode-selector { background: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.12) !important; box-shadow: none !important; }
-    body.dark .mode-selector button { color: #a89fc4 !important; }
-    body.dark .mode-selector button.active { background: linear-gradient(120deg,#8644ed,#c15cff) !important; color: #fff !important; }
-    body.dark .snitch-hero { background: #0b0714 !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark .sn-stats-row { background: #070510 !important; }
-    body.dark .sn-stats-row .stat b { color: #c15cff !important; }
-    body.dark .sn-stats-row .stat span { color: #a89fc4 !important; }
-    body.dark .snitch-cat-section { background: #070510 !important; }
-    body.dark .cat-btn { color: #ead9ff !important; }
-    body.dark .cat-btn .cat-label { color: #a89fc4 !important; }
-    body.dark .cat-btn.active .cat-label { color: #c15cff !important; }
-    body.dark .cat-circle { background: #1a1230 !important; border-color: rgba(160,100,255,.25) !important; color: #ead9ff !important; box-shadow: none !important; }
-    body.dark .grid-head h2 { color: #f4f1ff !important; }
-    body.dark .grid-head .live-dot { color: #a89fc4 !important; }
-    body.dark .view-all { color: #f4f1ff !important; border-color: rgba(255,255,255,.14) !important; background: transparent !important; }
-    body.dark .view-all:hover { background: #8644ed !important; border-color: #8644ed !important; color: #fff !important; }
-    body.dark .product-card { background: rgba(24,15,48,.72) !important; border-color: rgba(255,255,255,.07) !important; box-shadow: none !important; }
-    body.dark .product-card:hover { border-color: #c15cff !important; box-shadow: 0 16px 40px rgba(134,68,237,.25), 0 0 24px rgba(193,92,255,.25) !important; }
-    body.dark .product-img-wrap { background: linear-gradient(140deg,#1c1130,#060310) !important; }
-    body.dark .product-info h3 { color: #f4f1ff !important; }
-    body.dark .price { color: #ead9ff !important; }
-    body.dark .compare-price { color: #a89fc4 !important; }
-    body.dark .ship-hint { color: #2ee6a8 !important; }
-    body.dark .rating-row small { color: #a89fc4 !important; }
-    body.dark .stars, body.dark .review-stars { color: #ffb703 !important; }
-    body.dark .sort-select { background: #1a1230 !important; border-color: rgba(160,100,255,.35) !important; color: #f4f1ff !important; }
-    body.dark .qty-input { background: rgba(0,0,0,.42) !important; border-color: rgba(160,100,255,.25) !important; color: #fff !important; }
-    body.dark .add-btn { background: linear-gradient(135deg,#4a19a8,#8644ed) !important; box-shadow: 0 5px 18px rgba(134,68,237,.35) !important; }
-    body.dark .add-btn:hover { background: linear-gradient(135deg,#5a25c4,#9a5bff) !important; }
-    body.dark .add-btn.added { background: #128a5a !important; }
-    body.dark .nova-item { background: #180f30 !important; border-color: rgba(160,100,255,.25) !important; color: #f4f1ff !important; }
-    body.dark .nova-item h3, body.dark .nova-item .n-name { color: #f4f1ff !important; }
-    body.dark .nova-marquee-title h2 { color: #f4f1ff !important; }
-    body.dark .trust-strip { background: #0b0714 !important; color: #a89fc4 !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark .trust-strip * { color: #a89fc4 !important; }
-    body.dark .testimonials { background: #070510 !important; }
-    body.dark .testimonials h2 { color: #f4f1ff !important; }
-    body.dark .testimonials .sub { color: #a89fc4 !important; }
-    body.dark .rev-card, body.dark .review-card { background: #180f30 !important; border-color: rgba(160,100,255,.22) !important; color: #f4f1ff !important; }
-    body.dark .rev-card *, body.dark .review-card * { color: #f4f1ff !important; }
-    body.dark .rev-card .stars, body.dark .review-card .stars { color: #ffb703 !important; }
-    body.dark footer { background: #0b0714 !important; border-top-color: rgba(255,255,255,.08) !important; }
-    body.dark footer * { color: #a89fc4 !important; }
-    body.dark footer a:hover { color: #ead9ff !important; }
-    body.dark .foot-col a, body.dark .foot-legal { color: #a89fc4 !important; }
-    body.dark #cart-drawer, body.dark #wish-drawer, body.dark #cat-drawer { background: #0b0714 !important; color: #f4f1ff !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark .cart-header, body.dark .cat-drawer-head { border-color: rgba(255,255,255,.08) !important; }
-    body.dark .cart-footer, body.dark .wish-footer { background: #1a1230 !important; border-color: rgba(255,255,255,.08) !important; color: #f4f1ff !important; }
-    body.dark .cart-footer *, body.dark .wish-footer * { color: #f4f1ff !important; }
-    body.dark #cart-drawer h2, body.dark #wish-drawer h2, body.dark #cat-drawer h2,
-    body.dark #cart-drawer h3, body.dark #wish-drawer h3, body.dark #cat-drawer h3 { color: #f4f1ff !important; }
-    body.dark #cart-drawer p, body.dark #wish-drawer p, body.dark #cat-drawer p { color: #a89fc4 !important; }
-    body.dark .cart-item, body.dark .wish-item, body.dark #wish-drawer .cart-item { background: #1a1230 !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark .cart-item, body.dark .wish-item, body.dark .cart-item *, body.dark .wish-item * { color: #f4f1ff !important; }
-    body.dark .cart-item { background: #1a1230 !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark .cart-item-name { color: #f4f1ff !important; }
-    body.dark .cat-drawer-head h3 { color: #f4f1ff !important; }
-    body.dark .cat-drawer-close { background: #1a1230 !important; color: #ead9ff !important; }
-    body.dark .cat-drawer-close:hover { background: rgba(134,68,237,.25) !important; color: #fff !important; }
-    body.dark .sn-nav button:hover { background: rgba(255,255,255,.06) !important; color: #f4f1ff !important; }
-    body.dark .sn-nav button.active { background: rgba(193,92,255,.14) !important; color: #c15cff !important; box-shadow: inset 3px 0 0 #c15cff !important; }
-    body.dark .customer-login-box, body.dark .review-modal-box, body.dark .order-box, body.dark #account-pop, body.dark #pdp-view { background: #0b0714 !important; color: #f4f1ff !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark .customer-login-box h2, body.dark .review-modal-box h2, body.dark .order-box h2 { color: #f4f1ff !important; }
-    body.dark .customer-login-box input, body.dark .review-modal-box input, body.dark .review-modal-box select, body.dark .review-modal-box textarea, body.dark #order-email { background: #1a1230 !important; color: #f4f1ff !important; border-color: rgba(160,100,255,.3) !important; }
-    body.dark .customer-login-box input::placeholder, body.dark .review-modal-box input::placeholder, body.dark .review-modal-box textarea::placeholder, body.dark #order-email::placeholder { color: #8f87a8 !important; }
-    body.dark .auth-tabs { background: #1a1230 !important; }
-    body.dark .auth-tab { color: #a89fc4 !important; }
-    body.dark .auth-tab.active { background: #8644ed !important; color: #fff !important; }
-    body.dark .ac-name, body.dark .ac-row { color: #f4f1ff !important; }
-    body.dark .ac-row:hover { background: rgba(193,92,255,.12) !important; }
-    body.dark .ac-signout { background: #1a1230 !important; color: #f4f1ff !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark .ac-mini-btn.ghost { background: #1a1230 !important; color: #f4f1ff !important; }
-    body.dark #order-placed { background: rgba(10,6,20,.97) !important; }
-    body.dark .op-items { background: #1a1230 !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark .pdp-body { background: #070510 !important; color: #f4f1ff !important; }
-    body.dark .pdp-info h1 { color: #f4f1ff !important; }
-    body.dark .pdp-main, body.dark .pdp-thumbs button { background: #1a1230 !important; border-color: rgba(255,255,255,.1) !important; }
-    body.dark .pdp-back, body.dark .pdp-explore-chip, body.dark .pdp-explore-top, body.dark .pdp-wish-btn, body.dark .pdp-variant-chip, body.dark .pdp-rev-write, body.dark .review-cta, body.dark .pdp-rev-card, body.dark .pdp-rev-empty, body.dark .pdp-details, body.dark .pdp-rel-card { background: #180f30 !important; color: #ead9ff !important; border-color: rgba(160,100,255,.3) !important; }
-    body.dark .pdp-topbar { background: rgba(10,8,20,.96) !important; border-bottom-color: rgba(255,255,255,.08) !important; }
-    body.dark .pdp-topbar-search { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; }
-    body.dark .pdp-topbar-search input { color: #f4f1ff !important; }
-    body.dark .pdp-topbar-search input::placeholder { color: #8f87a8 !important; }
-    body.dark .pdp-back { background: #180f30 !important; color: #f4f1ff !important; border-color: rgba(160,100,255,.3) !important; }
-    body.dark .gate-close { color: #f4f1ff !important; }
-    body.dark .pdp-info p, body.dark .pdp-info span, body.dark .pdp-info label, body.dark .pdp-info li, body.dark .pdp-info .pdp-cat, body.dark .pdp-info .pdp-meta, body.dark .pdp-info .pdp-note, body.dark .pdp-info .pdp-price-note, body.dark .pdp-info .pdp-ship, body.dark .pdp-info .pdp-stock { color: #d7cff0 !important; }
-    body.dark .pdp-info .pdp-price, body.dark .pdp-info .price, body.dark .pdp-info h2, body.dark .pdp-info h3 { color: #f4f1ff !important; }
-    body.dark .pdp-details h3 { color: #f4f1ff !important; }
-    body.dark .pdp-details p { color: #d7cff0 !important; }
-    body.dark .pdp-rel-name, body.dark .pdp-rel-price { color: #ead9ff !important; }
-    body.dark .pdp-topbar .sn-search-ico { opacity: .8; }
-    body.dark .sn-burger span { background: #f4f1ff !important; } 
-    body.dark .pdp-wa, body.dark .pdp-wa:visited, body.dark .pdp-wa span { color: #fff !important; }
-    body.dark .pdp-info .save-chip, body.dark .save-chip, .save-chip { color: #fff !important; }
-    body.dark .pdp-back:hover, body.dark .pdp-explore-chip:hover, body.dark .pdp-explore-top:hover, body.dark .pdp-wish-btn:hover, body.dark .pdp-rev-write:hover, body.dark .review-cta:hover { background: rgba(134,68,237,.25) !important; color: #fff !important; }
-    body.dark .pdp-chip { background: rgba(193,92,255,.16) !important; color: #ead9ff !important; }
-    body.dark .pdp-variant-chip.on { background: rgba(193,92,255,.18) !important; border-color: #c15cff !important; }
-    body.dark .pdp-pack-link { background: rgba(193,92,255,.1) !important; color: #c15cff !important; border-color: rgba(193,92,255,.35) !important; }
-    body.dark .pdp-rel-name, body.dark .pdp-rel-price, body.dark .pdp-related h2, body.dark .pdp-explore h2, body.dark .pdp-reviews h2, body.dark .pdp-rev-sub b, body.dark .pdp-rev-who b { color: #f4f1ff !important; }
-    body.dark .pdp-rel-img { background: #1a1230 !important; }
-    body.dark .pdp-rev-sub, body.dark .pdp-rev-who { color: #a89fc4 !important; }
-    body.dark .sn-nav { background: #0b0714 !important; }
-    body.dark .sn-nav * { color: #f4f1ff !important; }
-    body.dark .sn-prod-card { background: rgba(24,15,48,.85) !important; border-color: rgba(160,100,255,.25) !important; color: #f4f1ff !important; }
-    body.dark .sn-prod-card * { color: #f4f1ff !important; }
-    body.dark .worlds-more-btn { background: transparent !important; color: #ead9ff !important; border: none !important; }
-    body.dark .page-btn, body.dark .review-cta { background: #180f30 !important; color: #ead9ff !important; border-color: rgba(160,100,255,.3) !important; }
-    body.dark .page-btn.active { background: #8644ed !important; color: #fff !important; }
-    body.dark .worlds-title, body.dark .worlds-sub { color: #f4f1ff !important; }
-    body.dark #sticky-bag { background: #0b0714 !important; border-color: rgba(255,255,255,.08) !important; }
-    body.dark #sticky-bag * { color: #f4f1ff !important; }
-    body.dark .sn-toast { background: #180f30 !important; color: #f4f1ff !important; }
-    body.dark .cat-drawer-all { background: linear-gradient(135deg,#4a19a8,#8644ed) !important; }
-    body.dark .whatsapp-checkout-btn { background: #128a5a !important; color: #fff !important; }
-    /* preview palette surfaces that were still light */
-    body.dark .board-bg { background: #070510 !important; }
-    body.dark .wave-overlay { opacity: .22 !important; }
-    body.dark .nova-item img { background: #1c1130 !important; }
-    body.dark .sn-slide-copy button { background: #ead9ff !important; color: #17171d !important; }
-    body.dark .sn-slide-copy button:hover { background: #f4f1ff !important; }
-    body.dark .snitch-eband { background: #0b0714 !important; color: #f4f1ff !important; }
-    body.dark .snitch-eband h3 { color: #f4f1ff !important; }
-    body.dark .snitch-eband p { color: #a89fc4 !important; }
-    body.dark .snitch-eband button { background: #ead9ff !important; color: #17171d !important; }
-    body.dark .snitch-eband button:hover { background: #f4f1ff !important; }
-    /* theme toggle pill */
-    #theme-toggle {
-      display: inline-flex !important;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem !important;
-      font-weight: 700 !important;
-      padding: 0.42rem 0.72rem !important;
-      border-radius: 999px !important;
-      border: 1px solid #c15cff !important;
-      background: #ead9ff !important;
-      color: #4a19a8 !important;
-      box-shadow: 0 2px 8px rgba(134,68,237,.16) !important;
-      line-height: 1;
-    }
-    #theme-toggle:hover {
-      background: #f4f1ff !important;
-      border-color: #8644ed !important;
-      transform: translateY(-1px);
-      box-shadow: 0 5px 14px rgba(134,68,237,.25) !important;
-    }
-    #theme-toggle .theme-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: .01em;
-      margin-left: 1px;
-    }
-    body.dark #theme-toggle {
-      background: rgba(255,255,255,.08) !important;
-      border-color: rgba(160,100,255,.35) !important;
-      color: #f4f1ff !important;
-      box-shadow: none !important;
-    }
-    body.dark #theme-toggle:hover {
-      background: rgba(255,255,255,.14) !important;
-      border-color: #c15cff !important;
-    }
-    #theme-toggle .theme-sun { display: none; }
-    body.dark #theme-toggle .theme-moon { display: none; }
-    body.dark #theme-toggle .theme-sun { display: block; }
-    #theme-toggle svg { width: 17px; height: 17px; }
-    #theme-toggle .theme-moon { stroke: #4a19a8 !important; }
-    body.dark .sn-svg { stroke: #f4f1ff !important; }
-    body.dark #theme-toggle .theme-sun { stroke: #ffb703 !important; }
-    @media (max-width: 760px) {
-      #theme-toggle { padding: 0.5rem !important; }
-      #theme-toggle .theme-label { display: none; }
-    }
-  </style>
 </head>
-<body class="dark">
-  <script>
-    (function () {
-      try {
-        if (localStorage.getItem("ib-theme") === "light") {
-          document.body.classList.remove("dark");
-        }
-      } catch (e) {}
-    })();
-  </script>
+<body>
   <div class="board-bg"></div>
   <div class="wave-overlay"></div>
 
@@ -1398,10 +1153,6 @@
         <button class="sn-search-clear" id="search-clear" style="display:none" onclick="clearSearch()" aria-label="Clear search">&times;</button>
       </div>
       <div class="nav-actions">
-        <button class="action-btn sn-ghost-btn sn-icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Switch to light mode" aria-label="Switch to light mode" aria-pressed="true">
-          <svg class="sn-svg theme-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="sn-svg theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
         <button class="action-btn sn-ghost-btn sn-icon-btn" onclick="toggleWishDrawer(true)" title="Wishlist" aria-label="Wishlist">
           <svg class="sn-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <span class="sn-badge" id="wish-badge">0</span>
@@ -1451,10 +1202,6 @@
     <section class="snitch-cat-section">
       <div class="snitch-sh-head"><h2 class="snitch-sh">Shop By Category</h2></div>
       <div class="categories-bar" id="categories-container"></div>
-
-    <div id="cats-more-wrap" style="display:none;justify-content:center;margin:-0.2rem 0 0.8rem;">
-      <button id="cats-more-btn" onclick="toggleCatsMore()" style="background:transparent;border:none;color:#d8ccff;font-size:12px;font-weight:700;cursor:pointer;padding:6px 4px;font-family:inherit;">Show all categories</button>
-    </div>
     </section>
 
     <!-- Scrolling collection strip -->
@@ -1471,22 +1218,16 @@
     <section class="nova-worlds-section" id="worlds-section">
       <div class="worlds-head">
         <h2 class="worlds-title">Shop By Fan World</h2>
-        <div class="worlds-head-actions">
-          <button class="worlds-search-icon" id="worlds-search-icon" type="button" onclick="toggleWorldSearch()" aria-label="Search fan worlds" title="Search fan worlds">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          </button>
-          <input class="worlds-search" id="worlds-search" type="search" placeholder="Search fan worlds..." oninput="onWorldSearchInput()" aria-label="Search fan worlds">
-          <button class="worlds-clear" id="worlds-clear" onclick="resetFilters()">✕ Clear filters</button>
-        </div>
+        <button class="worlds-clear" id="worlds-clear" onclick="resetFilters()">✕ Clear filters</button>
       </div>
       <div class="anime-strip" id="anime-strip"></div>
       <div class="worlds-more-wrap" id="worlds-more-wrap">
         <button class="worlds-more-btn" id="worlds-more-btn" type="button" aria-expanded="false" aria-controls="worlds-all-panel" onclick="toggleWorldsPanel()">Show all fan worlds <span class="chev">▾</span></button>
       </div>
       <div class="worlds-all-panel" id="worlds-all-panel">
+        <input class="worlds-search" id="worlds-search" type="search" placeholder="Search fan worlds — e.g. Naruto, Demon Slayer…" oninput="onWorldSearchInput()" aria-label="Search fan worlds">
         <div class="world-chips" id="world-chips"></div>
         <p class="worlds-empty" id="worlds-empty">No fan world matches that name.</p>
-        <div class="worlds-hide-wrap"><button class="worlds-more-btn worlds-hide-btn" type="button" onclick="toggleWorldsPanel()">Hide fan worlds <span class="chev">▴</span></button></div>
       </div>
       <div class="world-subfilters" id="world-subfilters"></div>
     </section>
@@ -1600,7 +1341,7 @@
     </div>
   </div>
 
-  <div id="overlay" onclick="toggleCart(false); toggleWishDrawer(false); hideAccount();"></div>
+  <div id="overlay" onclick="toggleCart(false); hideAccount();"></div>
 
   <!-- ACCOUNT DROPDOWN -->
   <div id="account-pop">
@@ -1642,6 +1383,10 @@
 
   <!-- PRODUCT DETAIL PAGE (fullscreen overlay) -->
   <div id="pdp-view">
+    <div class="pdp-topbar">
+      <button class="pdp-back" onclick="closePDP()">‹ Back to Store</button>
+      <button class="gate-close" onclick="closePDP()" aria-label="Close details">&times;</button>
+    </div>
     <div class="pdp-body" id="pdp-body"></div>
   </div>
 
@@ -1839,16 +1584,14 @@
       const strip = document.getElementById("anime-strip");
       const total = worldList().length;
       if (!strip || !total) return total;
-      if (window.innerWidth <= 600) return Math.min(total, 8); // mobile: 4 x 2 rows
       const cs = getComputedStyle(strip);
-      // Desktop/tablet: 2 rows, columns follow the actual CSS grid (responsive).
-      if (cs.display === "grid") {
-        const cols = (cs.gridTemplateColumns || '').split(' ').filter(Boolean).length;
-        if (cols > 0) return Math.max(2, Math.min(total, cols * 2));
-      }
       const width = strip.getBoundingClientRect().width || strip.clientWidth || 1200;
-      const gap = parseFloat(cs.columnGap || cs.gap) || 9;
-      const cols = Math.max(1, Math.floor((width + gap) / (150 + gap)));
+      const gap = parseFloat(cs.columnGap || cs.gap) || (cs.display === "flex" ? 10 : 9);
+      if (cs.display === "flex") {
+        const visible = Math.floor((width + gap) / (140 + gap));
+        return Math.max(1, Math.min(total, visible + 4));
+      }
+      const cols = Math.max(1, Math.floor((width + gap) / (122 + gap)));
       return Math.max(2, Math.min(total, cols * 2));
     }
 
@@ -1872,22 +1615,16 @@
       const list = worldList();
       const limit = worldsShownCount();
       lastWorldLimit = limit;
-      const q = (document.getElementById("worlds-search")?.value || "").trim().toLowerCase();
-      let shown = list;
-      if (q) {
-        shown = list.filter(([n]) => n.toLowerCase().includes(q));
-      } else if (!worldsPanelOpen) {
-        shown = list.slice(0, limit);
-        if (currentWorld && !shown.some(([n]) => n === currentWorld)) {
-          const picked = list.find(([n]) => n === currentWorld);
-          if (picked) shown = [picked, ...shown].slice(0, limit);
-        }
+      let top = list.slice(0, limit);
+      if (currentWorld && !top.some(([n]) => n === currentWorld)) {
+        const picked = list.find(([n]) => n === currentWorld);
+        if (picked) top = [picked, ...top].slice(0, limit);
       }
       strip.innerHTML = "";
-      shown.forEach(([name, count]) => {
+      top.forEach(([name, count]) => {
         strip.appendChild(makeWorldCard(name, count, currentWorld === name, () => filterWorld(name), false));
       });
-      renderWorldChips(list, limit, shown.map(([n]) => n));
+      renderWorldChips(list);
       applyWorldsPanelState(list.length, limit);
       updateClearButton();
     }
@@ -1900,67 +1637,41 @@
       const limit = shown || worldsShownCount();
       if (!panel || !moreWrap || !btn) return;
       const hasMore = total > limit;
-      // Seamless: keep extra panel hidden, show toggle button below strip
-      panel.classList.remove("on");
       moreWrap.classList.toggle("on", hasMore);
-      btn.classList.toggle("open", !!worldsPanelOpen);
+      panel.classList.toggle("on", hasMore && worldsPanelOpen);
+      btn.classList.toggle("open", worldsPanelOpen);
       btn.setAttribute("aria-expanded", worldsPanelOpen ? "true" : "false");
-      btn.innerHTML = worldsPanelOpen
-        ? `Hide fan worlds`
-        : `Show all ${total} fan worlds`;
+      btn.innerHTML = (worldsPanelOpen ? "Hide fan world list" : `Show all ${total} fan worlds`) + ' <span class="chev">▾</span>';
     }
 
-    function renderWorldChips(list, limit, topNames) {
+    function renderWorldChips(list) {
       const box = document.getElementById("world-chips");
       if (!box) return;
-      // Seamless mode: no separate chip panel; search results render in main strip.
+      const q = (document.getElementById("worlds-search")?.value || "").trim().toLowerCase();
+      const worlds = (list || worldList()).filter(([n]) => !q || n.toLowerCase().includes(q));
       box.innerHTML = "";
+      worlds.forEach(([name, count]) => {
+        box.appendChild(makeWorldCard(name, count, currentWorld === name, () => selectWorldFromPanel(name), true));
+      });
       const empty = document.getElementById("worlds-empty");
-      if (empty) empty.style.display = "none";
-      const strip = document.getElementById("anime-strip");
-      if (strip) strip.style.display = "";
-    }
-
-    function toggleWorldSearch() {
-      const inp = document.getElementById("worlds-search");
-      if (!inp) return;
-      const willShow = !inp.classList.contains("on");
-      inp.classList.toggle("on", willShow);
-      if (willShow) { inp.focus(); }
-      else { inp.value = ""; onWorldSearchInput(); }
+      if (empty) empty.style.display = worlds.length ? "none" : "block";
     }
 
     function onWorldSearchInput() {
-      const q = (document.getElementById("worlds-search")?.value || "").trim();
-      const list = worldList();
-      const limit = lastWorldLimit || worldsShownCount();
-      if (q) {
-        worldsPanelOpen = true;
-        renderWorldChips(list, limit);
-      } else {
-        // cleared search: restore normal expanded/top split
-        renderWorlds();
-        // keep panel open if it was open
-        if (worldsPanelOpen) { applyWorldsPanelState(list.length, limit); const panel=document.getElementById('worlds-all-panel'); const more=document.getElementById('worlds-more-wrap'); if(panel) panel.classList.add('on'); if(more) more.classList.remove('on'); }
-      }
-      applyWorldsPanelState(list.length, limit);
+      renderWorldChips();
     }
 
     function toggleWorldsPanel() {
       worldsPanelOpen = !worldsPanelOpen;
-      if (!worldsPanelOpen) {
+      applyWorldsPanelState();
+      if (worldsPanelOpen) {
         const search = document.getElementById("worlds-search");
-        if (search) search.value = "";
+        if (search && window.innerWidth > 600) setTimeout(() => search.focus(), 60);
       }
-      renderWorlds();
     }
 
     function selectWorldFromPanel(name) {
       worldsPanelOpen = false;
-      const search = document.getElementById("worlds-search");
-      if (search) search.value = "";
-      const strip = document.getElementById("anime-strip");
-      if (strip) strip.style.display = "";
       filterWorld(name);
     }
 
@@ -2124,19 +1835,6 @@
             renderImageMarquee();
             renderStats();
             updateCartUI();
-
-            // Deep link: ?p=<productId>, or restore an open product on refresh only.
-            try {
-              const deepP = new URLSearchParams(location.search).get('p');
-              let restoreP = deepP;
-              if (!restoreP) {
-                let navType = '';
-                try { const nav = performance.getEntriesByType('navigation')[0]; navType = nav && nav.type; } catch (e) {}
-                if (!navType && performance.navigation) navType = performance.navigation.type === 1 ? 'reload' : 'navigate';
-                if (navType === 'reload') restoreP = sessionStorage.getItem('ink_open_pdp');
-              }
-              if (restoreP) setTimeout(() => openPDP(restoreP), 120);
-            } catch(e) {}
             loadLiveOrderCount();
             loadRemoteReviews();
             return; // success — stop trying sources
@@ -2337,15 +2035,6 @@
       snToast("You're signed out. Your bag & wishlist stay saved on this device.");
     }
 
-    // close account pop on outside click
-    document.addEventListener('click', (e) => {
-      const pop = document.getElementById('account-pop');
-      if (!pop || !pop.classList.contains('open')) return;
-      if (pop.contains(e.target)) return;
-      if (e.target.closest('[onclick*="toggleAccount"]')) return;
-      hideAccount();
-    });
-
     function toggleAccount(ev) {
       if (ev) ev.stopPropagation();
       if (!customerInfo) { openAccountGate(); return; }
@@ -2416,38 +2105,25 @@
     let wishlist = [];
     try { wishlist = JSON.parse(localStorage.getItem("ink_wishlist")) || []; } catch (e) { wishlist = []; }
 
-            function toggleWish(id, ev) {
+    function toggleWish(id, ev) {
       if (ev) { ev.stopPropagation(); ev.preventDefault(); }
-      const idStr = String(id);
-      const i = wishlist.findIndex(x => String(x) === idStr);
-      const p = products.find(p => String(p.id) === idStr);
+      const i = wishlist.indexOf(id);
+      const p = products.find(p => p.id === id);
       if (i >= 0) { wishlist.splice(i, 1); if (p) snToast(`Removed "${p.name}" from wishlist`); }
-      else { wishlist.push(id); if (p) snToast(`? "${p.name}" saved to wishlist`); }
+      else { wishlist.push(id); if (p) snToast(`♡ "${p.name}" saved to wishlist`); }
       localStorage.setItem("ink_wishlist", JSON.stringify(wishlist));
-      updateWishUI(idStr);
-      const wd = document.getElementById('wish-drawer');
-      if (wd && wd.classList.contains('open')) renderWishDrawer();
+      updateWishUI();
+      renderProducts();
     }
 
-    function updateWishUI(changedId) {
+    function updateWishUI() {
       document.getElementById("wish-count").textContent = `(${wishlist.length})`;
-      const ac = document.getElementById("ac-wish-count"); if (ac) ac.textContent = `(${wishlist.length})`;
+      document.getElementById("ac-wish-count").textContent = `(${wishlist.length})`;
       const wBadge = document.getElementById("wish-badge");
       if (wBadge) { wBadge.textContent = wishlist.length; wBadge.classList.toggle("zero", wishlist.length === 0); }
       document.querySelectorAll(".wish-btn").forEach(b => {
-        const bid = String(b.dataset.id || "");
-        const on = wishlist.some(x => String(x) === bid);
-        b.classList.toggle("active", on);
-        b.textContent = on ? "♥" : "♡";
+        b.classList.toggle("active", wishlist.includes(Number(b.dataset.id)) || wishlist.includes(b.dataset.id));
       });
-      const pdpId = changedId || ((typeof pdpProduct !== 'undefined' && pdpProduct) ? String(pdpProduct.id) : "");
-      if (pdpId) {
-        const on = wishlist.some(x => String(x) === String(pdpId));
-        document.querySelectorAll(".pdp-wish-btn").forEach(b => {
-          b.classList.toggle("active", on);
-          b.textContent = on ? "♥" : "♡";
-        });
-      }
     }
 
     function wishPrice(p) { return displayPriceFor(p); }
@@ -2468,7 +2144,7 @@
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; margin-left:auto;">
             <button class="add-btn" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="wishToBag('${p.id}')">Add to Bag</button>
-            <button class="cart-remove-btn" aria-label="Remove item" title="Remove item" onclick="toggleWish('${p.id}')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+            <button class="close-cart" style="position:static; font-size:1.05rem;" onclick="toggleWish('${p.id}')">&times; Remove</button>
           </div>
         </div>
       `).join("");
@@ -2477,18 +2153,8 @@
 
     function toggleWishDrawer(open) {
       const d = document.getElementById("wish-drawer");
-      const overlay = document.getElementById("overlay");
       d.classList.toggle("open", open);
-      if (open) {
-        hideAccount();
-        const cart = document.getElementById("cart-drawer");
-        if (cart) cart.classList.remove("open");
-        if (overlay) overlay.classList.add("open");
-        renderWishDrawer();
-      } else {
-        const cartOpen = document.getElementById("cart-drawer")?.classList.contains("open");
-        if (overlay && !cartOpen) overlay.classList.remove("open");
-      }
+      if (open) { hideAccount(); renderWishDrawer(); }
     }
 
     function wishToBag(id) {
@@ -2547,49 +2213,13 @@
       return Math.max(price, Math.round(base * (currentMode === "Retail" ? 1.25 : 1.18)) + (Number(delta) || 0));
     }
 
-    function syncSiteHeadH(){ var b=document.getElementById('promo-banner'); var h=document.querySelector('header'); var t=(b?b.offsetHeight:0)+(h?h.offsetHeight:0); document.documentElement.style.setProperty('--site-head-h', t+'px'); }
-    window.addEventListener('resize', syncSiteHeadH);
-    window.addEventListener('load', syncSiteHeadH);
-    function productShareUrl(id) {
-      const u = new URL(location.href);
-      u.search = '';
-      u.searchParams.set('p', String(id));
-      return u.toString();
-    }
-    function cleanProductUrl() {
-      const u = new URL(location.href);
-      u.searchParams.delete('p');
-      return u.pathname + u.search + u.hash;
-    }
-    async function shareProduct(id, ev) {
-      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-      const p = products.find(x => x.id == id);
-      if (!p) return;
-      const url = productShareUrl(id);
-      const title = p.name || 'Ink & Blink Product';
-      const text = `${title} - ?${displayPriceFor(p)}`;
-      if (navigator.share) {
-        try { await navigator.share({ title, text, url }); return; } catch (e) { /* cancelled/fallback */ }
-      }
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast('Product link copied!');
-      } catch (e) {
-        prompt('Copy product link:', url);
-      }
-    }
     function openPDP(id, fromHistory) {
-      syncSiteHeadH(); setTimeout(syncSiteHeadH,60);
       const p = products.find(x => x.id == id);
       if (!p) return;
-      const cleanUrl = cleanProductUrl();
       if (!fromHistory && !(history.state && String(history.state.pdp) === String(id))) {
-        try { history.pushState({ pdp: String(id), pdpPushed: true }, "", cleanUrl); } catch (e) {}
-      } else {
-        try { history.replaceState({ pdp: String(id), pdpPushed: false }, "", cleanUrl); } catch (e) {}
+        try { history.pushState({ pdp: String(id) }, "", location.pathname + location.search); } catch (e) {}
       }
       pdpProduct = p;
-      try { sessionStorage.setItem('ink_open_pdp', String(p.id)); } catch (e) {}
       pdpVariantIndex = hasVariants(p) ? 0 : -1;
       const variant = currentPdpVariant();
       pdpMedia = buildPdpMedia(p, variant);
@@ -2608,10 +2238,11 @@
       if (related.length === 0) related = products.filter(x => x.id != p.id);
       related = related.slice(0, 8);
 
-      document.getElementById("pdp-body").innerHTML = `<button class="pdp-back-float" onclick="closePDP()" aria-label="Back to store" title="Back to store"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>` + `
+      document.getElementById("pdp-body").innerHTML = `
         <div class="pdp-grid">
           <div class="pdp-gallery">
             <div class="pdp-main" id="pdp-main"></div>
+            <div class="pdp-zoom-result" id="pdp-zoom-result" aria-hidden="true"></div>
             <div class="pdp-thumbs" id="pdp-thumbs"></div>
           </div>
           <div class="pdp-info">
@@ -2653,13 +2284,10 @@
               <p>Hand-checked piece by The Artesania Studio. For more details & live photos, message us on WhatsApp — we respond in minutes. 💬</p>
             </div>`}
 
-                        <div class="pdp-buy">
+            <div class="pdp-buy">
               <input type="number" class="qty-input" id="pdp-qty" value="1" min="1" max="99">
               <button class="add-btn" onclick="pdpAddToBag()">${currentMode === "Wholesale" ? "Add to Bulk Order" : "Add to Bag"}</button>
               <button class="pdp-wish-btn ${wished ? "active" : ""}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wished ? "♥" : "♡"}</button>
-              <button class="pdp-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share product">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              </button>
             </div>
 
             ${galleryHasVideo() ? `<div class="pdp-chip">🎬 Product video available — check the gallery</div>` : ""}
@@ -2689,56 +2317,13 @@
 
         <section class="pdp-explore">
           <h2>Keep Exploring</h2>
-          <p>Explore all fan worlds.</p>
+          <p>That's only one shelf — there are thousands more collectibles waiting in the store.</p>
           <div class="pdp-explore-chips">${pdpExploreWorlds(p)}</div>
           <div class="pdp-explore-actions">
-            <button class="pdp-explore-top" onclick="pdpScrollTop()">Back to top</button>
+            <button class="pdp-explore-all" onclick="pdpJumpAll()">Browse all products →</button>
+            <button class="pdp-explore-top" onclick="pdpScrollTop()">↑ Back to top</button>
           </div>
         </section>
-        <section class="snitch-eband">
-      <h3>Made For The Fandom</h3>
-      <p>Anime collectibles, cosplay props, fan-world merch and gift boxes — hand-checked, safely packed and shipped India-wide by The Artesania Studio. New drops every Friday, 6 PM.</p>
-      <button onclick="filterCategory('All')">Explore Everything →</button>
-    </section>
-        <footer>
-      <div class="foot-grid">
-        <div class="foot-col">
-          <div class="footer-brand">Ink & Blink</div>
-          <div class="footer-sub">The Artesania Studio</div>
-          <p>Premium anime collectibles, katanas & gifts by The Artesania Studio. Hand-checked, safely packed, shipped India-wide. New drops every Friday.</p>
-          <p>💬 Direct orders & support: <b>+91 90755 90745</b></p>
-        </div>
-        <div class="foot-col">
-          <h4>Quick Links</h4>
-          <a href="#" onclick="scrollToGrid(); return false;">All Products</a>
-          <a href="#">Terms</a>
-          <a href="#">Shipping</a>
-          <a href="#">Replacement Policy</a>
-          <a href="#">Contact</a>
-          <a onclick="footerModeSwitch(); return false;">💼 Wholesale Portal</a>
-        </div>
-        <div class="foot-col">
-          <h4>Shop</h4>
-          <a onclick="jumpCategory('Katanas')">Katanas</a>
-          <a onclick="jumpCategory('Anime Figures')">Anime Figures</a>
-          <a onclick="jumpCategory('Wands')">Wands</a>
-          <a onclick="jumpCategory('Cosplay')">Cosplay</a>
-          <a onclick="jumpCategory('Keychains')">Keychains</a>
-          <a onclick="jumpCategory('Gifts & Stationery')">Gifts & Stationery</a>
-        </div>
-        <div class="foot-col">
-          <h4>Why Ink & Blink</h4>
-          <a onclick="scrollToGrid(); return false;">🔥 Shop Best Sellers</a>
-          <a>🛡️ 100% Quality-Checked</a>
-          <a id="foot-dispatch">🚚 72h Avg. Dispatch</a>
-          <a id="foot-orders">📦 4,800+ Orders Delivered</a>
-          <a id="foot-rating">⭐ 4.8★ Average Rating</a>
-        </div>
-      </div>
-      <div class="foot-legal">
-        <span>© <span id="foot-year">2026</span> Ink & Blink — All Rights Reserved.</span>
-      </div>
-    </footer>
       `;
 
       pdpRenderMain();
@@ -2759,6 +2344,72 @@
       return `<video src="${src}" controls playsinline preload="metadata"></video>`;
     }
 
+    let pdpZoom = { on: false };
+    function pdpZoomReset() {
+      const lens = document.getElementById("pdp-zoom-lens");
+      const res = document.getElementById("pdp-zoom-result");
+      if (lens) lens.style.display = "none";
+      if (res) res.style.display = "none";
+      const main = document.getElementById("pdp-main");
+      if (main) { main.classList.remove("zoomable"); main.onmouseenter = null; main.onmousemove = null; main.onmouseleave = null; }
+      pdpZoom = { on: false };
+    }
+    function pdpImageRect(img, box) {
+      const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+      const bw = box.clientWidth, bh = box.clientHeight;
+      const scale = Math.min(bw / nw, bh / nh);
+      const w = nw * scale, h = nh * scale;
+      return { left: (bw - w) / 2, top: (bh - h) / 2, w, h };
+    }
+    function pdpZoomInit() {
+      pdpZoomReset();
+      const main = document.getElementById("pdp-main");
+      const res = document.getElementById("pdp-zoom-result");
+      if (!main || !res) return;
+      const img = main.querySelector("img");
+      if (!img || window.matchMedia("(max-width: 980px)").matches || window.matchMedia("(hover: none)").matches) return;
+      let lens = main.querySelector(".pdp-zoom-lens");
+      if (!lens) { lens = document.createElement("div"); lens.className = "pdp-zoom-lens"; lens.id = "pdp-zoom-lens"; main.appendChild(lens); }
+      pdpZoom = { on: true, img, lens, res, main };
+      main.classList.add("zoomable");
+      const move = (e) => {
+        if (!pdpZoom.on || !pdpZoom.img) return;
+        const im = pdpZoom.img, ln = pdpZoom.lens, rs = pdpZoom.res, mn = pdpZoom.main;
+        if (!im.naturalWidth) return;
+        const r = mn.getBoundingClientRect();
+        const ir = pdpImageRect(im, mn);
+        let x = e.clientX - r.left;
+        let y = e.clientY - r.top;
+        x = Math.max(ir.left, Math.min(ir.left + ir.w, x));
+        y = Math.max(ir.top, Math.min(ir.top + ir.h, y));
+        const lw = ln.offsetWidth || 140;
+        const lh = ln.offsetHeight || 140;
+        let lx = x - lw / 2;
+        let ly = y - lh / 2;
+        lx = Math.max(ir.left, Math.min(ir.left + ir.w - lw, lx));
+        ly = Math.max(ir.top, Math.min(ir.top + ir.h - lh, ly));
+        if (lw > ir.w) lx = ir.left + (ir.w - lw) / 2;
+        if (lh > ir.h) ly = ir.top + (ir.h - lh) / 2;
+        ln.style.left = lx + "px";
+        ln.style.top = ly + "px";
+        ln.style.display = "block";
+        const rw = rs.clientWidth || 500;
+        const rh = rs.clientHeight || 666;
+        const ratioX = rw / lw;
+        const ratioY = rh / lh;
+        rs.style.backgroundImage = `url("${im.currentSrc || im.src}")`;
+        rs.style.backgroundSize = (ir.w * ratioX) + "px " + (ir.h * ratioY) + "px";
+        rs.style.backgroundPosition = (-(lx - ir.left) * ratioX) + "px " + (-(ly - ir.top) * ratioY) + "px";
+        rs.style.display = "block";
+      };
+      main.onmouseenter = move;
+      main.onmousemove = move;
+      main.onmouseleave = () => {
+        if (pdpZoom.lens) pdpZoom.lens.style.display = "none";
+        if (pdpZoom.res) pdpZoom.res.style.display = "none";
+      };
+    }
+
     function pdpRenderMain() {
       const m = pdpMedia[pdpMediaIdx];
       const main = document.getElementById("pdp-main");
@@ -2768,6 +2419,15 @@
         : pdpVideoEmbed(m.src);
       const thumbs = document.getElementById("pdp-thumbs");
       if (thumbs) thumbs.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === pdpMediaIdx));
+      if (m.type === "image") {
+        const img = main.querySelector("img");
+        if (img) {
+          if (img.complete) pdpZoomInit();
+          else img.addEventListener("load", pdpZoomInit, { once: true });
+        }
+      } else {
+        pdpZoomReset();
+      }
     }
 
     function renderPdpThumbs() {
@@ -2840,9 +2500,10 @@
       filterCategory(c);
     }
 
-        function pdpExploreWorlds(p) {
-      const names = worldList().map(([n]) => n);
-      return names.map(w => `<button class="pdp-explore-chip${w === p.world ? ' on' : ''}" onclick="pdpJumpWorld(decodeURIComponent('${encodeURIComponent(w)}'))">${escHtml(w)}</button>`).join("");
+    function pdpExploreWorlds(p) {
+      const names = worldList().map(([n]) => n).filter(n => n && n !== p.world);
+      const picks = (p.world ? [p.world] : []).concat(names.slice(0, 7));
+      return picks.map(w => `<button class="pdp-explore-chip" onclick="pdpJumpWorld(decodeURIComponent('${encodeURIComponent(w)}'))">🌍 ${escHtml(w)}</button>`).join("");
     }
     function pdpJumpWorld(w) { closePDP(); filterWorld(w); }
     function pdpJumpAll() { closePDP(); resetFilters(); }
@@ -2857,13 +2518,8 @@
       const main = document.querySelector("#pdp-main video");
       if (main) { try { main.pause(); } catch (e) {} }
       view.classList.remove("open");
-      try { sessionStorage.removeItem('ink_open_pdp'); } catch (e) {}
       document.body.style.overflow = "";
-      if (wasOpen && !fromHistory && history.state && history.state.pdp && history.state.pdpPushed) {
-        history.back();
-      } else {
-        try { const u = new URL(location.href); u.searchParams.delete('p'); history.replaceState({}, "", u.pathname + u.search + u.hash); } catch(e) {}
-      }
+      if (wasOpen && !fromHistory && history.state && history.state.pdp) history.back();
     }
 
     window.addEventListener("popstate", e => {
@@ -2902,7 +2558,7 @@
     }
 
     function onSearchEnter() {
-      if (currentSearch) scrollToGrid();
+      if (currentSearch) document.getElementById("product-grid").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function clearSearch() {
@@ -2959,18 +2615,18 @@
     // deleting a banner product falls through to another item from the same
     // category instead of showing a random product.
     const SN_SLIDES = [
-      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "⚔️ Signature Katanas", title: "OWN YOUR<br> FANDOM", sub: "Hand-checked 104 cm katanas — display-grade finishes, safely packed and shipped India-wide.", label: "SHOP NOW →" },
-      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "🕷️ LED Masks & Helmets", title: "WEAR<br> THE CHARACTER", sub: "Flicker-eye LED masks and wearable helmets — the pieces everyone stops to ask about.", label: "SHOP NOW →" },
-      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🪄 Wands & Magic", title: "CAST A<br> SPELL", sub: "Light-up, fire-effect and boxed wands for the fan who already owns the robe.", label: "SHOP NOW →" },
-      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🎎 Collectible Figures", title: "BUILD THE<br> SHELF", sub: "From Q-posket cuties to 1/6 scale showpieces — thousands of figures across 47 fan worlds.", label: "SHOP NOW →" },
-      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "🎁 The Gift Edit", title: "GIFTS THAT<br> HIT", sub: "Gift-boxed pen sets, diaries and keepsakes — ready to gift, wrapped safe and shipped fast.", label: "SHOP NOW →" }
+      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "⚔️ Signature Katanas", title: "OWN YOUR<br>FANDOM.", sub: "Hand-checked 104 cm katanas — display-grade finishes, safely packed and shipped India-wide.", label: "SHOP NOW →" },
+      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "🕷️ LED Masks & Helmets", title: "WEAR<br>THE MASK.", sub: "Flicker-eye LED masks and wearable helmets — the pieces everyone stops to ask about.", label: "SHOP NOW →" },
+      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🪄 Wands & Magic", title: "CAST A<br>SPELL.", sub: "Light-up, fire-effect and boxed wands for the fan who already owns the robe.", label: "SHOP NOW →" },
+      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🎎 Collectible Figures", title: "BUILD THE<br>SHELF.", sub: "From Q-posket cuties to 1/6 scale showpieces — thousands of figures across 47 fan worlds.", label: "SHOP NOW →" },
+      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "🎁 The Gift Edit", title: "GIFTS THAT<br>HIT.", sub: "Gift-boxed pen sets, diaries and keepsakes — ready to gift, wrapped safe and shipped fast.", label: "SHOP NOW →" }
     ];
     const SN_SLIDES_WHOLESALE = [
-      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "💼 Artesania Wholesale", title: "SCALE YOUR<br> STORE", sub: "Reseller pricing on every katana — verified margins, MOQ ₹5,000 and weekly restocks.", label: "SHOP NOW →" },
-      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "📦 B2B Pricing Active", title: "STOCK WHAT<br>SELLS", sub: "LED masks are our fastest reorder — reseller price at 1.5× supplier cost.", label: "SHOP NOW →" },
-      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🤝 Bulk Wands", title: "MARGIN-PROOF<br>MAGIC", sub: "Boxed and light-up wands move in every gift store — mixed cases available on request.", label: "SHOP NOW →" },
-      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🏷️ Reseller Prices", title: "FILL THE<br>SHELF", sub: "Figures from entry price to 1/6 scale premium — one catalog, one invoice, GST included.", label: "SHOP NOW →" },
-      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "🎁 Gift Wholesale", title: "GIFT-PRICE<br>MARGINS", sub: "The gift range that sells all year — pallet-grade packing and dedicated support.", label: "SHOP NOW →" }
+      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "💼 Artesania Wholesale", title: "SCALE YOUR<br>STORE.", sub: "Reseller pricing on every katana — verified margins, MOQ ₹5,000 and weekly restocks.", label: "SHOP NOW →" },
+      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "📦 B2B Pricing Active", title: "STOCK WHAT<br>SELLS.", sub: "LED masks are our fastest reorder — reseller price at 1.5× supplier cost.", label: "SHOP NOW →" },
+      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🤝 Bulk Wands", title: "MARGIN-PROOF<br>MAGIC.", sub: "Boxed and light-up wands move in every gift store — mixed cases available on request.", label: "SHOP NOW →" },
+      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🏷️ Reseller Prices", title: "FILL THE<br>SHELF.", sub: "Figures from entry price to 1/6 scale premium — one catalog, one invoice, GST included.", label: "SHOP NOW →" },
+      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "🎁 Gift Wholesale", title: "GIFT-PRICE<br>MARGINS.", sub: "The gift range that sells all year — pallet-grade packing and dedicated support.", label: "SHOP NOW →" }
     ];
     let snSlideIdx = 0, snSlideTimer = null;
 
@@ -3023,40 +2679,34 @@
       // Two photos per banner: preferred products first, then the priciest
       // items in the same category as a safe fallback.
       const twoFor = (s) => {
-        let usable = products.filter(p => snHasImg(p) && inCat(p, s.cat) && !/blank-listing/i.test(p.img));
-        if (s.cat === "Katanas") {
-          const rx = s.fromMatch ? new RegExp(s.fromMatch, "i") : null;
-          const skip = s.fromSkip ? new RegExp(s.fromSkip, "i") : null;
-          const narrow = usable.filter(p => (!rx || rx.test(p.name)) && (!skip || !skip.test(p.name)));
-          if (narrow.length >= 2) usable = narrow;
-        }
-        const banded = usable.filter(p => snPriceOf(p) >= 299 && snPriceOf(p) <= 6000);
-        const pool = (banded.length >= 2 ? banded : usable);
-        // Newest products first, so newly published flow images can appear in
-        // the banner. Product ids are timestamp-like and larger for newer items.
-        const newest = pool.slice().sort((a, b) => {
-          const na = Number(a.id) || 0, nb = Number(b.id) || 0;
-          return nb - na;
-        }).slice(0, 16);
-        // Rotate the featured pair daily while staying inside the newest pool.
-        const today = new Date();
-        const dayNum = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
-        const startIdx = (dayNum + (s.theme || 0) * 3) % Math.max(1, newest.length);
         const out = [];
-        for (let k = 0; k < newest.length && out.length < 2; k++) {
-          const p = newest[(startIdx + k) % newest.length];
-          if (!out.includes(p)) out.push(p);
+        (s.ids || []).forEach(id => {
+          if (out.length >= 2) return;
+          const hit = products.find(p => String(p.id) === String(id));
+          if (snHasImg(hit) && !out.includes(hit)) out.push(hit);
+        });
+        if (out.length < 2) {
+          const usable = products.filter(p => snHasImg(p) && inCat(p, s.cat) && !/blank-listing/i.test(p.img));
+          // Stay in a sane price band so a fallback never shows a ₹3 lakh
+          // showpiece or an ₹80 keychain in a banner.
+          const banded = usable.filter(p => snPriceOf(p) >= 299 && snPriceOf(p) <= 6000);
+          const pool = (banded.length >= 2 ? banded : usable)
+            .slice()
+            .sort((a, b) => snPriceOf(b) - snPriceOf(a));
+          for (const p of pool) {
+            if (out.length >= 2) break;
+            if (!out.includes(p)) out.push(p);
+          }
         }
         return out.slice(0, 2);
       };
 
-box.innerHTML = slides.map((s, i) => {
+      box.innerHTML = slides.map((s, i) => {
         const picks = twoFor(s);
         const from = fromPrice(s.cat, s);
         const cards = picks.map((p, n) => {
           const price = snPriceOf(p);
-          const pid = String(p.id).replace(/'/g, "\\'");
-          return '<div class="sn-prod-card sn-card-' + (n + 1) + '" role="button" tabindex="0" style="cursor:pointer" onclick="openPDP(\'' + pid + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openPDP(\'' + pid + '\')}">' +
+          return '<div class="sn-prod-card sn-card-' + (n + 1) + '">' +
             '<img src="' + String(p.img).replace(/([?&])w=\d+/, "$1w=1600") + '" alt="' + escHtml(p.name) + '" decoding="async">' +
             (price ? '<span class="sn-prod-price">₹' + price.toLocaleString("en-IN") + '</span>' : '') +
           '</div>';
@@ -3067,10 +2717,8 @@ box.innerHTML = slides.map((s, i) => {
             '<span class="sn-eyebrow">' + s.eyebrow + '</span>' +
             '<h2>' + s.title + '</h2>' +
             '<p>' + s.sub + '</p>' +
-            '<div class="sn-cta-row">' +
-              (from ? '<div class="sn-from">Starting from <b>₹' + from.toLocaleString("en-IN") + '</b></div>' : '') +
-              '<button onclick="snGoCat(' + i + ')">' + s.label + '</button>' +
-            '</div>' +
+            (from ? '<div class="sn-from">Starting from <b>₹' + from.toLocaleString("en-IN") + '</b></div>' : '') +
+            '<button onclick="snGoCat(' + i + ')">' + s.label + '</button>' +
           '</div>' +
           '<div class="sn-slide-media">' + cards + '</div>' +
         '</div>';
@@ -3123,6 +2771,8 @@ box.innerHTML = slides.map((s, i) => {
         ? wanted
         : (categories.find(c => c.toLowerCase().includes(wanted.toLowerCase())) || "All");
       filterCategory(found);
+      const grid = document.getElementById("product-grid");
+      if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     // ---------- Snitch-style category drawer ----------
@@ -3168,6 +2818,8 @@ box.innerHTML = slides.map((s, i) => {
         b.onclick = () => {
           filterCategory(cat);
           closeCatDrawer();
+          const grid = document.getElementById("product-grid");
+          if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
         };
         nav.appendChild(b);
       });
@@ -3291,7 +2943,6 @@ box.innerHTML = slides.map((s, i) => {
     }
 
     function filterCategory(cat) {
-      const _pdp=document.getElementById("pdp-view"); if(_pdp && _pdp.classList.contains("open")) closePDP();
       clearSearchBox();
       currentWorld = "";
       currentCategory = cat;
@@ -3414,31 +3065,6 @@ box.innerHTML = slides.map((s, i) => {
 
     const catIcons = { "All": "🛍️", "Katanas": "🗡️", "Anime Figures": "🧸", "Wands": "🪄", "Cosplay": "🎭", "Keychains": "🔑", "Gifts & Stationery": "🎁" };
 
-    let catsExpandedMobile = false;
-    function toggleCatsMore() {
-      catsExpandedMobile = !catsExpandedMobile;
-      renderCategories();
-    }
-    function catsShownCount() {
-      const container = document.getElementById("categories-container");
-      const total = categories.length;
-      if (!container || !total) return total;
-      if (window.innerWidth <= 600) return Math.min(total, 8); // mobile: 4 x 2 rows
-      const cs = getComputedStyle(container);
-      if (cs.display === "grid") {
-        const cols = (cs.gridTemplateColumns || '').split(' ').filter(Boolean).length;
-        if (cols > 0) return Math.max(2, Math.min(total, cols * 2));
-      }
-      const width = container.getBoundingClientRect().width || container.clientWidth || 1200;
-      const gap = parseFloat(cs.columnGap || cs.gap) || 16;
-      const cols = Math.max(1, Math.floor((width + gap) / (130 + gap)));
-      return Math.max(2, Math.min(total, cols * 2));
-    }
-    let catsExpanded = false;
-    function toggleCatsMore() {
-      catsExpanded = !catsExpanded;
-      renderCategories();
-    }
     function renderCategories() {
       const container = document.getElementById("categories-container");
       const select = document.getElementById("new-category");
@@ -3447,50 +3073,25 @@ box.innerHTML = slides.map((s, i) => {
       if (select) select.innerHTML = "";
       renderSnNav();
 
-      const limit = catsShownCount();
-      const visibleCats = (!catsExpanded) ? categories.slice(0, limit) : categories;
-
-      visibleCats.forEach(cat => {
+      categories.forEach(cat => {
         const btn = document.createElement("button");
         btn.className = `cat-btn ${currentCategory === cat ? 'active' : ''}`;
         btn.dataset.cat = cat;
         const img = categoryImages[cat];
-        btn.innerHTML = `<span class="cat-circle"><span class="cat-emoji">${catIcons[cat] || "?"}</span>${img ? `<img class="cat-fill" src="${img}" alt="${cat}" onerror="this.remove()" onload="if(this.previousElementSibling) this.previousElementSibling.style.display='none'">` : ""}</span><span class="cat-label">${cat}</span>`;
+        btn.innerHTML = `<span class="cat-circle"><span class="cat-emoji">${catIcons[cat] || "⭐"}</span>${img ? `<img class="cat-fill" src="${img}" alt="${cat}" onerror="this.remove()" onload="if(this.previousElementSibling) this.previousElementSibling.style.display='none'">` : ""}</span><span class="cat-label">${cat}</span>`;
         btn.onclick = () => filterCategory(cat);
         container.appendChild(btn);
+
+        if(cat !== "All" && select) {
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat;
+          select.appendChild(opt);
+        }
       });
-
-      // populate select fully
-      if (select) {
-        select.innerHTML = '';
-        categories.forEach(cat => {
-          if(cat !== "All") {
-            const opt = document.createElement("option");
-            opt.value = cat;
-            opt.textContent = cat;
-            select.appendChild(opt);
-          }
-        });
-      }
-
-      const moreWrap = document.getElementById('cats-more-wrap');
-      const moreBtn = document.getElementById('cats-more-btn');
-      if (moreWrap && moreBtn) {
-        const hasMore = categories.length > limit;
-        moreWrap.style.display = hasMore ? 'flex' : 'none';
-        moreBtn.textContent = catsExpanded ? 'Hide categories' : ('Show all categories (' + categories.length + ')');
-        moreBtn.style.background = 'transparent';
-        moreBtn.style.border = 'none';
-        moreBtn.style.color = 'inherit';
-        moreBtn.style.padding = '6px 4px';
-        moreBtn.style.font = 'inherit';
-        moreBtn.style.fontSize = '12px';
-        moreBtn.style.fontWeight = '700';
-        moreBtn.style.cursor = 'pointer';
-      }
     }
 
-function renderProducts() {
+    function renderProducts() {
       const grid = document.getElementById("product-grid");
       grid.innerHTML = "";
       const filtered = filteredProducts();
@@ -3528,12 +3129,9 @@ function renderProducts() {
         card.innerHTML = `
           <div class="product-img-wrap">
             <span class="product-tag">${p.packQty && p.singleOf ? "Pack of " + p.packQty : p.category}</span>
-            ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; left:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">⭐</span>'}
+            ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; right:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">⭐</span>'}
             ${variantCount ? `<span class="variant-count">${variantCount} ${escHtml(variantKindText(p))}</span>` : ""}
             <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "♥" : "♡"}</button>
-            <button class="card-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </button>
             <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
           </div>
           <div class="product-info">
@@ -3888,6 +3486,7 @@ function renderProducts() {
         <div class="nova-item">
           <img src="${p.img}" alt="${p.name}" loading="lazy" onclick="openPDP('${p.id}')" onerror="this.style.display='none'">
           <div class="n-name" onclick="openPDP('${p.id}')" style="cursor:pointer">${p.name}</div>
+          <button class="n-btn" onclick="buyNow(${p.id})">Buy Now</button>
         </div>
       `).join("");
       track.innerHTML = `<div class="nova-run">${items}</div><div class="nova-run" aria-hidden="true">${items}</div>`;
@@ -3909,19 +3508,11 @@ function renderProducts() {
     }
 
     function jumpCategory(cat) {
-      const _pdp=document.getElementById("pdp-view"); if(_pdp && _pdp.classList.contains("open")) closePDP();
       if (categories.includes(cat)) filterCategory(cat);
       scrollToGrid();
     }
     function scrollToGrid() {
-      const _pdp=document.getElementById("pdp-view"); if(_pdp && _pdp.classList.contains("open")) closePDP();
-      var el = document.querySelector('.grid-head') || document.getElementById("grid-title") || document.getElementById("product-grid");
-      if (!el) return;
-      syncSiteHeadH();
-      var head = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--site-head-h')) || 120);
-      var y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - head - 2);
-      window.scrollTo({ top: y, behavior: 'smooth' });
-      setTimeout(function(){ window.scrollTo({ top: y, behavior: 'auto' }); }, 450);
+      document.getElementById("product-grid").scrollIntoView({ behavior: "smooth" });
     }
 
     // ---------- ADMIN PANEL ----------
@@ -3948,18 +3539,11 @@ function renderProducts() {
       const drawer = document.getElementById("cart-drawer");
       const overlay = document.getElementById("overlay");
       if (open) {
-        const wish = document.getElementById("wish-drawer");
-        if (wish) wish.classList.remove("open");
-        hideAccount();
         drawer.classList.add("open"); overlay.classList.add("open");
         const em = document.getElementById("order-email");
         if (em && customerInfo && customerInfo.email && !em.value) em.value = customerInfo.email;
       }
-      else {
-        drawer.classList.remove("open");
-        const wishOpen = document.getElementById("wish-drawer")?.classList.contains("open");
-        if (overlay && !wishOpen) overlay.classList.remove("open");
-      }
+      else { overlay.classList.remove("open"); drawer.classList.remove("open"); }
     }
 
     function updateCartUI() {
@@ -3984,9 +3568,8 @@ function renderProducts() {
           <img src="${escHtml(image)}" alt="${escHtml(label)}" onerror="this.style.display='none'">
           <div style="flex:1;">
             <h4 style="font-size:0.85rem;">${escHtml(label)}</h4>
-            <span class="cart-qty-price">Qty: ${qty} × ₹${activePrice}</span>
-          </div>
-          <button class="cart-remove-btn" aria-label="Remove item" title="Remove item" onclick="removeFromCart('${escHtml(key)}')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+            <span style="font-size:0.8rem; color:var(--purple-light);">Qty: ${qty} × ₹${activePrice}</span>
+            <button style="background:none; border:none; color:#ff4d6b; font-size:0.75rem; cursor:pointer; text-decoration:underline;" onclick="removeFromCart('${escHtml(key)}')">Remove</button>
           </div>
         `;
         list.appendChild(itemEl);
@@ -4168,31 +3751,6 @@ function renderProducts() {
     }
 
 
-    // ---- Theme (dark by default, remembered per visitor) ----
-    function themeIsDark() {
-      return document.body.classList.contains("dark");
-    }
-    function syncThemeButton() {
-      var btn = document.getElementById("theme-toggle");
-      if (!btn) return;
-      var dark = themeIsDark();
-      var label = dark ? "Switch to light mode" : "Switch to dark mode";
-      btn.title = label;
-      btn.setAttribute("aria-label", label);
-      btn.setAttribute("aria-pressed", dark ? "true" : "false");
-      var txt = document.getElementById("theme-label");
-      if (txt) txt.textContent = "";
-    }
-    function applyTheme(mode) {
-      var dark = mode !== "light";
-      document.body.classList.toggle("dark", dark);
-      try { localStorage.setItem("ib-theme", dark ? "dark" : "light"); } catch (e) {}
-      syncThemeButton();
-    }
-    function toggleTheme() {
-      applyTheme(themeIsDark() ? "light" : "dark");
-    }
-
     // ---- Boot: if this visitor already logged in before, open the store straight away ----
     const footYear = document.getElementById("foot-year");
     if (footYear) footYear.textContent = new Date().getFullYear();
@@ -4204,8 +3762,6 @@ function renderProducts() {
     loadRemoteReviews();
     refreshCatalogFromCloud();  // always fetch the live catalog (dashboard-published), for guests AND signed-in visitors
     updateWishUI();
-    updateCartUI();
-    syncThemeButton();
-  </script>
+    updateCartUI();  </script>
 </body>
 </html>
