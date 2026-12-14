@@ -3407,8 +3407,9 @@ box.innerHTML = slides.map((s, i) => {
         parts.push(`<button class="page-btn ${n === currentPage ? "active" : ""}" onclick="goToPage(${n})" aria-label="Page ${n}"${n === currentPage ? ' aria-current="page"' : ""}>${n}</button>`);
       });
       parts.push(`<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage >= totalPages ? "disabled" : ""} aria-label="Next page">Next ›</button>`);
-      wrap.innerHTML = `<div class="page-row">${parts.join("")}</div>
-        <div class="page-meta">Page ${currentPage} of ${totalPages} · ${total.toLocaleString("en-IN")} products · ${PRODUCTS_PER_PAGE} per page</div>`;
+            wrap.innerHTML = `<div class="page-row">${parts.join("")}</div>
+        <div class="page-meta">Page ${currentPage} of ${totalPages} · ${total.toLocaleString("en-IN")} products · ${PRODUCTS_PER_PAGE} per page</div>
+        <div class="page-meta" style="margin-top:6px">Want more from this category? Message us on <a href="https://wa.me/919075590745" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700">9075590745</a></div>`;
       wrap.classList.add("on");
     }
 
@@ -3505,7 +3506,7 @@ function renderProducts() {
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:1.6rem 0;">
-          <p>${currentSearch ? `Not on the website? We might have missed adding it! Please message us on <a href="https://wa.me/919075590745" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700">9075590745</a>, we'll help you out.` : "No products here yet."}</p>
+          <p>${currentSearch ? `Not on the website? We might have missed adding it! Please message us on <a href="https://wa.me/919075590745" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700">9075590745</a>, we'll help you out.` : `Coming soon! Want it right now? Message us on <a href="https://wa.me/919075590745" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700">9075590745</a>`}</p>
           <button class="load-more-btn grid-empty-reset" onclick="resetFilters()">Show all products</button>
         </div>`;
         renderPagination(0, 0);
