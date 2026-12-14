@@ -235,7 +235,10 @@
           <div><label>Category:</label><select id="new-category"></select></div>
           <div><label>Fan World (optional):</label><select id="new-world" onchange="onWorldSelectChange()"></select></div>
         </div>
-        <label>Main Image — Upload from Computer:</label>
+                <label>Main Image - Upload from Computer:</label>
+        <div id="edit-main-preview-wrap" style="margin:6px 0 8px;display:none;">
+          <img id="edit-main-preview" src="" alt="Product preview" style="width:180px;max-width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid #e3e3ea;background:#f6f6fb;display:block;">
+        </div>
         <input type="file" id="new-img-file" accept="image/*" onchange="onMainImagePicked(this)">
         <div class="crop-note" id="new-img-crop-note" style="display:none;"></div>
         <div class="sync-note" style="margin-top:0.35rem;">
@@ -243,7 +246,7 @@
           <br><span id="photo-upload-mode" style="opacity:0.85;"></span>
         </div>
         <label>Main Image — Or Paste Image URL:</label>
-        <input type="text" id="new-img-url" placeholder="https://… or images/photo.webp">
+        <input type="text" id="new-img-url" placeholder="https://... or images/photo.webp" oninput="(function(v){const w=document.getElementById('edit-main-preview-wrap'),im=document.getElementById('edit-main-preview'); if(!w||!im) return; v=(v||'').trim(); if(v){im.src=v; w.style.display='block';} else if(!document.getElementById('new-img-file').files.length){im.src=''; w.style.display='none';}})(this.value)">
         <label>Extra Photos (product page gallery):</label>
         <div class="sync-note" style="margin-top:0.25rem;">
           Pick photos from your computer or choose ones already in the photo library — no links to copy. Every picked photo is cropped to 3:4, saved as a real file when you press <b>+ Save Product</b>, and goes live when you <b>Publish</b>.
@@ -1063,8 +1066,13 @@ function json_(o) {
       shown.forEach(p => {
         const item = document.createElement("div");
         item.className = "list-item";
+        const thumb = (p.img || (p.images && p.images[0]) || "");
+        const skuTxt = p.sku ? ` • SKU: ${escAdmin(p.sku)}` : "";
         item.innerHTML = `
-          <span><b>${escAdmin(p.name)}</b> [${escAdmin(p.category)}]${p.world ? " · 🌍 " + escAdmin(p.world) : ""}${p.packQty && p.singleOf ? " · 📦 Pack of " + p.packQty : ""}${Array.isArray(p.variants) && p.variants.length ? ` · 🎨 ${p.variants.length} ${escAdmin(p.variantKind || "options")}` : ""} (R:₹${p.retailPrice} | W:₹${p.wholesalePrice})${(p.images && p.images.length) ? " 🖼" : ""}${(p.videos && p.videos.length) ? " 🎬" : ""}${p.description ? " 📝" : ""}</span>
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+            ${thumb ? `<img src="${escAdmin(thumb)}" alt="" loading="lazy" style="width:42px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #e3e3ea;background:#f6f6fb;flex:0 0 auto;">` : `<div style="width:42px;height:56px;border-radius:6px;border:1px solid #e3e3ea;background:#f6f6fb;flex:0 0 auto;"></div>`}
+            <span style="min-width:0;"><b>${escAdmin(p.name)}</b> [${escAdmin(p.category)}]${p.world ? " · " + escAdmin(p.world) : ""}${p.packQty && p.singleOf ? " · Pack of " + p.packQty : ""}${Array.isArray(p.variants) && p.variants.length ? ` · ${p.variants.length} ${escAdmin(p.variantKind || "options")}` : ""} (R:₹${p.retailPrice} | W:₹${p.wholesalePrice})${skuTxt}${(p.images && p.images.length) ? " 🖼" : ""}${(p.videos && p.videos.length) ? " 🎬" : ""}${p.description ? " 📝" : ""}</span>
+          </div>
           <div class="btns">
             <button class="mini" onclick="startEditProduct(${p.id})">Edit</button>
             <button class="mini danger" onclick="deleteProduct(${p.id})">Delete</button>
@@ -1109,8 +1117,9 @@ function json_(o) {
         idx = products.length + 1;
       }
       const n = String(Math.max(1, idx)).padStart(4, "0");
-      const bd = Math.round(Number(isNaN(wholesale) ? (isNaN(retail) ? 0 : retail) : wholesale));
-      el.value = `IB${n}-BDS-${bd}`;
+      const base = Number(isNaN(wholesale) ? (isNaN(retail) ? 0 : retail) : wholesale);
+      const bds = Math.round(base * 0.66); // wholesale price - 34%
+      el.value = `IB${n}-BDS-${bds}`;
     }
 
     function startEditProduct(id) {
@@ -1126,6 +1135,9 @@ function json_(o) {
       document.getElementById("new-category").value = p.category;
       setWorldSelect(p.world || "");
       document.getElementById("new-img-url").value = (typeof p.img === "string" && p.img.startsWith("data:")) ? "" : p.img;
+      const mainPrev = document.getElementById("edit-main-preview");
+      const mainPrevWrap = document.getElementById("edit-main-preview-wrap");
+      if (mainPrev && mainPrevWrap) { const src = (p.img || ""); mainPrev.src = src; mainPrevWrap.style.display = src ? "block" : "none"; }
       const mainImgFile = document.getElementById("new-img-file");
       if (mainImgFile) mainImgFile.value = "";
       const mainImgNote = document.getElementById("new-img-crop-note");
@@ -1165,6 +1177,9 @@ function json_(o) {
       if (imgNote) { imgNote.style.display = "none"; imgNote.textContent = ""; }
       setWorldSelect("");
       document.getElementById("new-img-file").value = "";
+      const mainPrev = document.getElementById("edit-main-preview");
+      const mainPrevWrap = document.getElementById("edit-main-preview-wrap");
+      if (mainPrev && mainPrevWrap) { mainPrev.src = ""; mainPrevWrap.style.display = "none"; }
       const skuEl = document.getElementById("new-sku"); if (skuEl) { skuEl.dataset.touched = ""; skuEl.value = ""; }
       updateSkuPreview(true);
       document.getElementById("form-title").textContent = "Add New Product";
@@ -1734,20 +1749,27 @@ function json_(o) {
     // The main product photo input.
     async function onMainImagePicked(input) {
       const note = document.getElementById("new-img-crop-note");
+      const prev = document.getElementById("edit-main-preview");
+      const wrap = document.getElementById("edit-main-preview-wrap");
       const file = input.files && input.files[0];
       if (!file) {
         if (note) { note.style.display = "none"; note.textContent = ""; }
+        const urlVal = (document.getElementById("new-img-url").value || "").trim();
+        if (prev && wrap) { prev.src = urlVal; wrap.style.display = urlVal ? "block" : "none"; }
         return;
       }
       const shot = await cropPickedPhoto(file, "Main product photo");
       if (!shot) {
         input.value = "";
         if (note) { note.style.display = "none"; note.textContent = ""; }
+        const urlVal = (document.getElementById("new-img-url").value || "").trim();
+        if (prev && wrap) { prev.src = urlVal; wrap.style.display = urlVal ? "block" : "none"; }
         return;
       }
+      if (prev && wrap) { prev.src = shot.dataUrl; wrap.style.display = "block"; }
       if (note) {
         note.style.display = "block";
-        note.textContent = "✓ Cropped to 3:4 — " + shot.width + " × " + shot.height + " px";
+        note.textContent = "Cropped to 3:4 - " + shot.width + " x " + shot.height + " px";
       }
     }
 
