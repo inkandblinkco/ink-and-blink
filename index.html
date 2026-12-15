@@ -1759,7 +1759,7 @@
 
     let products = newestFirst(JSON.parse(localStorage.getItem("ink_products")) || (defaultProducts.map(p => ({ badgeDefault: null, ...p }))));
     let cart = JSON.parse(localStorage.getItem("ink_cart")) || {};
-    let currentMode = "Retail";
+    let currentMode = localStorage.getItem("ink_mode") === "Wholesale" ? "Wholesale" : "Retail";
     let currentCategory = "All";
     let currentWorld = "";
     let currentPage = 1;
@@ -2106,7 +2106,17 @@
               }
             } catch (e) {}
             if (currentMode === "Wholesale") {
-              await loadWholesalePrices();
+              const ok = await loadWholesalePrices();
+              if (!ok) {
+                currentMode = "Retail";
+                try { localStorage.setItem("ink_mode", "Retail"); } catch (e) {}
+              } else {
+                document.body.classList.add("wholesale");
+                const gridTitle = document.getElementById("grid-title");
+                savedGridTitle = "Wholesale Catalog 💼";
+                if (gridTitle) gridTitle.textContent = savedGridTitle;
+                try { updateFooterModeLink(); } catch (e) {}
+              }
             }
             try {
               const cachedProducts = JSON.stringify(products);
@@ -3231,6 +3241,7 @@ box.innerHTML = slides.map((s, i) => {
 
     function setMode(mode) {
       currentMode = mode;
+      try { localStorage.setItem("ink_mode", mode); } catch (e) {}
       document.body.classList.toggle("wholesale", mode === "Wholesale");
       updateFooterModeLink();
 
