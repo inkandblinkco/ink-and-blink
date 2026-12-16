@@ -1872,10 +1872,10 @@
       const list = worldList();
       const limit = worldsShownCount();
       lastWorldLimit = limit;
-      const q = (document.getElementById("worlds-search")?.value || "").trim().toLowerCase();
+      const q = normSearch(document.getElementById("worlds-search")?.value || "");
       let shown = list;
       if (q) {
-        shown = list.filter(([n]) => n.toLowerCase().includes(q));
+        shown = list.filter(([n]) => normSearch(n).includes(q));
       } else if (!worldsPanelOpen) {
         shown = list.slice(0, limit);
         if (currentWorld && !shown.some(([n]) => n === currentWorld)) {
@@ -2897,6 +2897,10 @@
     let currentSearch = "";
     let savedGridTitle = "Trending This Week 🔥";
 
+    function normSearch(s) {
+      return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    }
+
     function onSearchInput(v) {
       currentSearch = v.trim();
       document.getElementById("search-clear").style.display = currentSearch ? "inline-flex" : "none";
@@ -2925,14 +2929,15 @@
     }
 
     function searchFilter(list) {
-      const q = currentSearch.toLowerCase();
+      const q = normSearch(currentSearch);
+      if (!q) return list;
       return list.filter(p =>
-        (p.name || "").toLowerCase().includes(q) ||
-        (p.category || "").toLowerCase().includes(q) ||
-        (p.world || "").toLowerCase().includes(q) ||
-        (p.description || p.desc || "").toLowerCase().includes(q) ||
-        (p.tags || []).join(" ").toLowerCase().includes(q) ||
-        (hasVariants(p) ? p.variants.map(v => v.name || "").join(" ").toLowerCase().includes(q) : false)
+        normSearch(p.name).includes(q) ||
+        normSearch(p.category).includes(q) ||
+        normSearch(p.world).includes(q) ||
+        normSearch(p.description || p.desc).includes(q) ||
+        normSearch((p.tags || []).join(" ")).includes(q) ||
+        (hasVariants(p) ? normSearch(p.variants.map(v => v.name || "").join(" ")).includes(q) : false)
       );
     }
 
