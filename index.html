@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ink & Blink â€” Anime Figures, Katanas & Collectibles by Artesania Studio</title>
+  <title>Ink & Blink — Anime Figures, Katanas & Collectibles by Artesania Studio</title>
   <link rel="icon" type="image/png" href="logo-original.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,7 +253,7 @@
   </style>
 
   <style id="nova-theme">
-    /* ====== NOVA REDESIGN (printinggnova-style) â€” override layer ====== */
+    /* ====== NOVA REDESIGN (printinggnova-style) — override layer ====== */
     /* Original purple palette passes through from the base stylesheet */
     :root {
       --bg-card: rgba(24, 15, 48, 0.72);
@@ -488,7 +488,7 @@
   </style>
 
   <style id="snitch-theme">
-    /* ====== SNITCH-STYLE CLEAN LIGHT THEME â€” minimal, full-spacing, anime accents kept ====== */
+    /* ====== SNITCH-STYLE CLEAN LIGHT THEME — minimal, full-spacing, anime accents kept ====== */
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap');
 
     :root {
@@ -607,7 +607,7 @@
     /* Footer: stays black (Snitch-style), soften link copy */
     .foot-col a, .foot-legal { color: #9a9aa4 !important; }
 
-    /* Wholesale mode: same clean light theme â€” blue B2B accent instead of purple */
+    /* Wholesale mode: same clean light theme — blue B2B accent instead of purple */
     body.wholesale {
       --purple-glow: #2f6fd0;
       --purple-light: #1d55b8;
@@ -782,7 +782,7 @@
     .snitch-eband button { background: #fff; color: #14141a; border: none; border-radius: 8px; padding: 0.95rem 2.2rem; font-weight: 800; font-size: 0.95rem; cursor: pointer; font-family: inherit; transition: background 0.2s; }
     .snitch-eband button:hover { background: #e8e6f5; }
 
-    /* ===== LOGIN GATE â†’ OPTIONAL ACCOUNT MODAL (store loads directly) ===== */
+    /* ===== LOGIN GATE → OPTIONAL ACCOUNT MODAL (store loads directly) ===== */
     #customer-login-page { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 2rem; background: rgba(20, 20, 30, 0.55); backdrop-filter: blur(7px); }
     #customer-login-page.open { display: flex; animation: fadeModal 0.25s ease; }
     @keyframes fadeModal { from { opacity: 0; } to { opacity: 1; } }
@@ -1072,7 +1072,7 @@
       #customer-login-page { padding: 0.8rem; }
       #customer-login-page .customer-login-box { max-height: calc(100vh - 1.6rem); overflow-y: auto; }
     }
-    /* Smaller phones (â‰¤430px): drop the wordmark so the search bar stays usable */
+    /* Smaller phones (≤430px): drop the wordmark so the search bar stays usable */
     @media (max-width: 430px) {
       .brand-text { display: none; }
     }
@@ -1300,7 +1300,7 @@
         <img src="logo-original.png?v=3" alt="Ink & Blink logo" class="logo-img" onerror="this.remove()" onload="this.parentElement.querySelector('.logo-fallback').style.display='none'">
       </div>
       <h2>Ink & Blink</h2>
-      <p>By The Artesania Studio â€¢ Collectibles worth owning</p>
+      <p>By The Artesania Studio • Collectibles worth owning</p>
 
       <div class="auth-tabs">
         <button type="button" id="auth-tab-create" class="auth-tab active" onclick="authTab('create')">Create Account</button>
@@ -1310,23 +1310,23 @@
       <div id="auth-create">
         <input type="text" id="visitor-name" placeholder="Full Name" required>
         <input type="tel" id="visitor-phone" placeholder="WhatsApp Mobile Number" required>
-        <input type="email" id="visitor-email" placeholder="Email (optional â€” needed only when you order)">
-        <button class="btn-primary-big" onclick="createAccount()">Create Account â†’</button>
+        <input type="email" id="visitor-email" placeholder="Email (optional — needed only when you order)">
+        <button class="btn-primary-big" onclick="createAccount()">Create Account →</button>
       </div>
 
       <div id="auth-signin" style="display:none">
         <input type="tel" id="signin-phone" placeholder="WhatsApp Mobile Number" oninput="fillSavedName()">
         <input type="text" id="signin-name" placeholder="Your Name" required>
-        <button class="btn-primary-big" onclick="signInStore()">Sign In â†’</button>
+        <button class="btn-primary-big" onclick="signInStore()">Sign In →</button>
       </div>
 
       <p class="auth-note" id="auth-hint">New here? Create an account to save your wishlist & order faster.</p>
-      <button class="gate-skip" onclick="closeAccountGate()">Skip for now â†’</button>
+      <button class="gate-skip" onclick="closeAccountGate()">Skip for now →</button>
 
       <div class="login-perk">
-        <span>âœ… 100% Original</span>
-        <span>ðŸšš Fast Dispatch</span>
-        <span>ðŸ”’ Safe Orders</span>
+        <span>✅ 100% Original</span>
+        <span>🚚 Fast Dispatch</span>
+        <span>🔒 Safe Orders</span>
       </div>
     </div>
   </div>
@@ -1341,11 +1341,11 @@
       <div id="review-form-body">
         <label>Your rating</label>
         <div class="star-picker" id="star-picker" aria-label="Choose a rating">
-          <span data-star="1" onclick="setReviewStars(1)">â˜…</span>
-          <span data-star="2" onclick="setReviewStars(2)">â˜…</span>
-          <span data-star="3" onclick="setReviewStars(3)">â˜…</span>
-          <span data-star="4" onclick="setReviewStars(4)">â˜…</span>
-          <span data-star="5" onclick="setReviewStars(5)">â˜…</span>
+          <span data-star="1" onclick="setReviewStars(1)">★</span>
+          <span data-star="2" onclick="setReviewStars(2)">★</span>
+          <span data-star="3" onclick="setReviewStars(3)">★</span>
+          <span data-star="4" onclick="setReviewStars(4)">★</span>
+          <span data-star="5" onclick="setReviewStars(5)">★</span>
         </div>
         <div class="review-row2">
           <div>
@@ -1361,14 +1361,14 @@
         <select id="rev-product"><option value="">Whole store / general</option></select>
         <label for="rev-text">Your review</label>
         <textarea id="rev-text" maxlength="700" placeholder="What did you order? How was the quality, packing and dispatch?"></textarea>
-        <button class="review-submit" onclick="submitReview()">Submit Review â†’</button>
-        <p class="review-note">ðŸ”’ Only your first name and city are shown publicly. Your phone number and email are never published.</p>
+        <button class="review-submit" onclick="submitReview()">Submit Review →</button>
+        <p class="review-note">🔒 Only your first name and city are shown publicly. Your phone number and email are never published.</p>
       </div>
 
       <div id="review-thanks" class="review-thanks" style="display:none">
-        <h3>Thank you! ðŸ§¡</h3>
+        <h3>Thank you! 🧡</h3>
         <p id="review-thanks-msg"></p>
-        <a id="review-wa-send" class="review-wa-btn" href="#" target="_blank" rel="noopener">ðŸ“² Send it to the studio on WhatsApp</a>
+        <a id="review-wa-send" class="review-wa-btn" href="#" target="_blank" rel="noopener">📲 Send it to the studio on WhatsApp</a>
         <button class="review-close-link" onclick="closeReviewForm()">Close</button>
       </div>
     </div>
@@ -1376,7 +1376,7 @@
 
   <!-- MAIN SHOP -->
   <div id="shop-page">
-    <div id="promo-banner" class="promo-banner">âœ¨ Free shipping on retail orders above â‚¹999 â€” this week only!</div>
+    <div id="promo-banner" class="promo-banner">✨ Free shipping on retail orders above ₹999 — this week only!</div>
 
     <header>
       <button class="sn-burger" id="sn-burger" onclick="openCatDrawer()" aria-label="Open category menu" aria-expanded="false" aria-controls="cat-drawer">
@@ -1393,8 +1393,8 @@
         </div>
       </div>
       <div class="sn-search-box">
-        <span class="sn-search-ico">ðŸ”</span>
-        <input type="text" id="search-input" class="sn-search" placeholder="Search katanas, figures, giftsâ€¦" autocomplete="off" oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter') onSearchEnter()">
+        <span class="sn-search-ico">🔍</span>
+        <input type="text" id="search-input" class="sn-search" placeholder="Search katanas, figures, gifts…" autocomplete="off" oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter') onSearchEnter()">
         <button class="sn-search-clear" id="search-clear" style="display:none" onclick="clearSearch()" aria-label="Clear search">&times;</button>
       </div>
       <div class="nav-actions">
@@ -1437,14 +1437,14 @@
     <!-- Snitch-style hero slider -->
     <section class="snitch-hero" id="snitch-hero">
       <div class="sn-slides" id="sn-slides"></div>
-      <button class="sn-sl-btn sn-sl-prev" onclick="snSlide(-1)" aria-label="Previous">â€¹</button>
-      <button class="sn-sl-btn sn-sl-next" onclick="snSlide(1)" aria-label="Next">â€º</button>
+      <button class="sn-sl-btn sn-sl-prev" onclick="snSlide(-1)" aria-label="Previous">‹</button>
+      <button class="sn-sl-btn sn-sl-next" onclick="snSlide(1)" aria-label="Next">›</button>
       <div class="sn-dots" id="sn-dots"></div>
     </section>
 
     <div class="sn-stats-row">
       <div class="stat"><b id="stat-orders">4,800+</b><span>Orders Delivered</span></div>
-      <div class="stat"><b id="stat-rating">4.8â˜…</b><span>Average Rating</span></div>
+      <div class="stat"><b id="stat-rating">4.8★</b><span>Average Rating</span></div>
       <div class="stat"><b id="stat-dispatch">72h</b><span>Avg. Dispatch</span></div>
     </div>
 
@@ -1461,7 +1461,7 @@
     <section class="nova-marquee-section">
       <div class="nova-marquee-title">
         <h2>Shop The Collection</h2>
-        <button class="view-all" onclick="filterCategory('All')">View All â†’</button>
+        <button class="view-all" onclick="filterCategory('All')">View All →</button>
       </div>
       <div class="nova-marquee">
         <div class="nova-track" id="nova-track"></div>
@@ -1476,27 +1476,27 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           </button>
           <input class="worlds-search" id="worlds-search" type="search" placeholder="Search fan worlds..." oninput="onWorldSearchInput()" aria-label="Search fan worlds">
-          <button class="worlds-clear" id="worlds-clear" onclick="resetFilters()">âœ• Clear filters</button>
+          <button class="worlds-clear" id="worlds-clear" onclick="resetFilters()">✕ Clear filters</button>
         </div>
       </div>
       <div class="anime-strip" id="anime-strip"></div>
       <div class="worlds-more-wrap" id="worlds-more-wrap">
-        <button class="worlds-more-btn" id="worlds-more-btn" type="button" aria-expanded="false" aria-controls="worlds-all-panel" onclick="toggleWorldsPanel()">Show all fan worlds <span class="chev">â–¾</span></button>
+        <button class="worlds-more-btn" id="worlds-more-btn" type="button" aria-expanded="false" aria-controls="worlds-all-panel" onclick="toggleWorldsPanel()">Show all fan worlds <span class="chev">▾</span></button>
       </div>
       <div class="worlds-all-panel" id="worlds-all-panel">
         <div class="world-chips" id="world-chips"></div>
         <p class="worlds-empty" id="worlds-empty">No fan world matches that name.</p>
-        <div class="worlds-hide-wrap"><button class="worlds-more-btn worlds-hide-btn" type="button" onclick="toggleWorldsPanel()">Hide fan worlds <span class="chev">â–´</span></button></div>
+        <div class="worlds-hide-wrap"><button class="worlds-more-btn worlds-hide-btn" type="button" onclick="toggleWorldsPanel()">Hide fan worlds <span class="chev">▴</span></button></div>
       </div>
       <div class="world-subfilters" id="world-subfilters"></div>
     </section>
 
     <div class="wrap">
       <div class="grid-head">
-        <h2 id="grid-title">Trending This Week ðŸ”¥</h2>
+        <h2 id="grid-title">Trending This Week 🔥</h2>
         <div style="display:flex; align-items:center; gap:12px;">
-          <span class="live-dot" id="grid-live">â— restocked regularly</span>
-          <button class="view-all" onclick="resetFilters()">View All â†’</button>
+          <span class="live-dot" id="grid-live">● restocked regularly</span>
+          <button class="view-all" onclick="resetFilters()">View All →</button>
         </div>
       </div>
       <div class="product-grid" id="product-grid"></div>
@@ -1504,23 +1504,23 @@
     </div>
 
     <div class="trust-strip">
-      <div class="trust-item"><span class="tk">ðŸ›¡ï¸</span> Original & Quality-Checked</div>
-      <div class="trust-item"><span class="tk">ðŸšš</span> Fast India-Wide Dispatch</div>
-      <div class="trust-item"><span class="tk">ðŸ”’</span> Secure WhatsApp Ordering</div>
-      <div class="trust-item"><span class="tk">ðŸ“¦</span> Bubble-Wrapped, Graded Packaging</div>
+      <div class="trust-item"><span class="tk">🛡️</span> Original & Quality-Checked</div>
+      <div class="trust-item"><span class="tk">🚚</span> Fast India-Wide Dispatch</div>
+      <div class="trust-item"><span class="tk">🔒</span> Secure WhatsApp Ordering</div>
+      <div class="trust-item"><span class="tk">📦</span> Bubble-Wrapped, Graded Packaging</div>
     </div>
 
     <!-- Editorial black band -->
     <section class="snitch-eband">
       <h3>Made For The Fandom</h3>
-      <p>Anime collectibles, cosplay props, fan-world merch and gift boxes â€” hand-checked, safely packed and shipped India-wide by The Artesania Studio. New drops every Friday, 6 PM.</p>
-      <button onclick="filterCategory('All')">Explore Everything â†’</button>
+      <p>Anime collectibles, cosplay props, fan-world merch and gift boxes — hand-checked, safely packed and shipped India-wide by The Artesania Studio. New drops every Friday, 6 PM.</p>
+      <button onclick="filterCategory('All')">Explore Everything →</button>
     </section>
 
     <section class="testimonials">
-      <h2>Loved by Collectors ðŸ§¡</h2>
+      <h2>Loved by Collectors 🧡</h2>
       <p class="sub">Real words from people who ordered this month.</p>
-      <div class="review-cta-row"><button class="review-cta" onclick="openReviewForm()">âœï¸ Write a Review</button></div>
+      <div class="review-cta-row"><button class="review-cta" onclick="openReviewForm()">✍️ Write a Review</button></div>
       <div id="review-carousel-root"></div>
     </section>
 
@@ -1538,7 +1538,7 @@
           <div class="footer-brand">Ink & Blink</div>
           <div class="footer-sub">The Artesania Studio</div>
           <p>Premium anime collectibles, katanas & gifts by The Artesania Studio. Hand-checked, safely packed, shipped India-wide. New drops every Friday.</p>
-          <p>ðŸ’¬ Direct orders & support: <b>+91 90755 90745</b></p>
+          <p>💬 Direct orders & support: <b>+91 90755 90745</b></p>
         </div>
         <div class="foot-col">
           <h4>Quick Links</h4>
@@ -1547,7 +1547,7 @@
           <a href="#">Shipping</a>
           <a href="#">Replacement Policy</a>
           <a href="#">Contact</a>
-          <a onclick="footerModeSwitch(); return false;">ðŸ’¼ Wholesale Portal</a>
+          <a onclick="footerModeSwitch(); return false;">💼 Wholesale Portal</a>
         </div>
         <div class="foot-col">
           <h4>Shop</h4>
@@ -1560,23 +1560,23 @@
         </div>
         <div class="foot-col">
           <h4>Why Ink & Blink</h4>
-          <a onclick="scrollToGrid(); return false;">ðŸ”¥ Shop Best Sellers</a>
-          <a>ðŸ›¡ï¸ 100% Quality-Checked</a>
-          <a id="foot-dispatch">ðŸšš 72h Avg. Dispatch</a>
-          <a id="foot-orders">ðŸ“¦ 4,800+ Orders Delivered</a>
-          <a id="foot-rating">â­ 4.8â˜… Average Rating</a>
+          <a onclick="scrollToGrid(); return false;">🔥 Shop Best Sellers</a>
+          <a>🛡️ 100% Quality-Checked</a>
+          <a id="foot-dispatch">🚚 72h Avg. Dispatch</a>
+          <a id="foot-orders">📦 4,800+ Orders Delivered</a>
+          <a id="foot-rating">⭐ 4.8★ Average Rating</a>
         </div>
       </div>
       <div class="foot-legal">
-        <span>Â© <span id="foot-year">2026</span> Ink & Blink â€” All Rights Reserved.</span>
+        <span>© <span id="foot-year">2026</span> Ink & Blink — All Rights Reserved.</span>
       </div>
     </footer>
   </div>
 
   <!-- Sticky mobile bag bar -->
   <div id="sticky-bag">
-    <div class="sb-total"><span id="sb-total-amount">â‚¹0</span><small id="sb-bag-info">0 items in bag</small></div>
-    <button onclick="toggleCart(true)">View Bag â†’</button>
+    <div class="sb-total"><span id="sb-total-amount">₹0</span><small id="sb-bag-info">0 items in bag</small></div>
+    <button onclick="toggleCart(true)">View Bag →</button>
   </div>
 
 
@@ -1590,13 +1590,13 @@
     <div class="cart-footer">
       <div class="cart-total-row">
         <span>Estimated Total:</span>
-        <span id="cart-total-price">â‚¹0.00</span>
+        <span id="cart-total-price">₹0.00</span>
       </div>
-      <div class="cart-hint" id="cart-hint">ðŸŽ Add â‚¹999 more for FREE shipping</div>
+      <div class="cart-hint" id="cart-hint">🎁 Add ₹999 more for FREE shipping</div>
       <input type="email" id="order-email" placeholder="Your Email (required to confirm order)">
-      <div class="email-hint">ðŸ“§ Required â€” your order is not confirmed without an email address.</div>
-      <button class="whatsapp-checkout-btn" onclick="placeOrder()">ðŸ§¾ Place Order</button>
-      <a class="wa-alt" href="#" onclick="checkoutWhatsApp(); return false;">Prefer WhatsApp? Order there instead â†’</a>
+      <div class="email-hint">📧 Required — your order is not confirmed without an email address.</div>
+      <button class="whatsapp-checkout-btn" onclick="placeOrder()">🧾 Place Order</button>
+      <a class="wa-alt" href="#" onclick="checkoutWhatsApp(); return false;">Prefer WhatsApp? Order there instead →</a>
     </div>
   </div>
 
@@ -1607,13 +1607,13 @@
     <div class="ac-head">
       <div class="ac-avatar" id="ac-avatar">I&B</div>
       <div class="ac-meta">
-        <div class="ac-name" id="ac-name">â€”</div>
-        <div class="ac-phone" id="ac-phone">â€”</div>
+        <div class="ac-name" id="ac-name">—</div>
+        <div class="ac-phone" id="ac-phone">—</div>
         <div class="ac-email" id="ac-email"></div>
       </div>
     </div>
-    <div class="ac-row" onclick="toggleWishDrawer(true); hideAccount();">â™¡ Wishlist <span id="ac-wish-count">(0)</span></div>
-    <div class="ac-row" id="ac-edit-profile" onclick="openProfileEditor()">âœï¸ Edit profile</div>
+    <div class="ac-row" onclick="toggleWishDrawer(true); hideAccount();">♡ Wishlist <span id="ac-wish-count">(0)</span></div>
+    <div class="ac-row" id="ac-edit-profile" onclick="openProfileEditor()">✏️ Edit profile</div>
     <div id="ac-profile-editor" style="display:none;padding:0.35rem 0.4rem 0.6rem;">
       <input type="text" id="ac-new-name" placeholder="Your name" style="width:100%;box-sizing:border-box;border:1px solid #e3def8;border-radius:8px;padding:0.5rem 0.6rem;font-family:inherit;font-size:0.85rem;">
       <input type="email" id="ac-new-email" placeholder="Email (for order confirmations)" style="width:100%;box-sizing:border-box;border:1px solid #e3def8;border-radius:8px;padding:0.5rem 0.6rem;font-family:inherit;font-size:0.85rem;margin-top:6px;">
@@ -1622,21 +1622,21 @@
         <button type="button" class="ac-mini-btn ghost" onclick="closeProfileEditor()">Cancel</button>
       </div>
     </div>
-    <div class="ac-row ac-muted" id="ac-orders">ðŸ§¾ Orders â€” tracked on WhatsApp</div>
-    <div class="ac-row ac-muted ac-wholesale" id="ac-wholesale-row" style="display:none">ðŸ· Wholesale unlocked</div>
-    <button class="ac-signout" onclick="signOutAccount()">Sign Out â†’</button>
+    <div class="ac-row ac-muted" id="ac-orders">🧾 Orders — tracked on WhatsApp</div>
+    <div class="ac-row ac-muted ac-wholesale" id="ac-wholesale-row" style="display:none">🏷 Wholesale unlocked</div>
+    <button class="ac-signout" onclick="signOutAccount()">Sign Out →</button>
   </div>
 
   <!-- WISHLIST DRAWER -->
   <div id="wish-drawer">
     <div class="cart-header">
-      <h3>Your Wishlist â™¡</h3>
+      <h3>Your Wishlist ♡</h3>
       <button class="close-cart" onclick="toggleWishDrawer(false)">&times;</button>
     </div>
     <div class="cart-items-list" id="wish-items-list"></div>
     <div class="wish-footer">
-      <p class="wish-empty" id="wish-empty">No favourites yet â€” tap â™¡ on any product to save it here.</p>
-      <button class="whatsapp-checkout-btn" id="wish-add-all" onclick="wishAddAllToBag()">ðŸ›ï¸ Move All to Bag</button>
+      <p class="wish-empty" id="wish-empty">No favourites yet — tap ♡ on any product to save it here.</p>
+      <button class="whatsapp-checkout-btn" id="wish-add-all" onclick="wishAddAllToBag()">🛍️ Move All to Bag</button>
     </div>
   </div>
 
@@ -1648,13 +1648,13 @@
   <!-- ORDER PLACED PAGE -->
   <div id="order-placed">
     <div class="order-box">
-      <div class="order-tick">âœ…</div>
+      <div class="order-tick">✅</div>
       <h2>Order Placed Successfully!</h2>
-      <p class="order-num">Order No: <b id="op-number">â€”</b></p>
+      <p class="order-num">Order No: <b id="op-number">—</b></p>
       <div class="op-items" id="op-items"></div>
-      <div class="op-total-row"><span>Total:</span><span>â‚¹<span id="op-total">0</span></span></div>
-      <div class="op-ship-row"><span>Shipping:</span><span id="op-shipping">â€”</span></div>
-      <p id="op-email-note" class="op-note">ðŸ“§ A confirmation email with your exact items has been sent from The Artesania Studio.</p>
+      <div class="op-total-row"><span>Total:</span><span>₹<span id="op-total">0</span></span></div>
+      <div class="op-ship-row"><span>Shipping:</span><span id="op-shipping">—</span></div>
+      <p id="op-email-note" class="op-note">📧 A confirmation email with your exact items has been sent from The Artesania Studio.</p>
       <p class="op-note">Our team will confirm payment & dispatch on WhatsApp: <b>+91 90755 90745</b></p>
       <button class="btn-primary-big" onclick="closeOrderPage()">Continue Shopping</button>
     </div>
@@ -1665,7 +1665,7 @@
 
     // ---- Visitor login capture: POSTs name+phone to the owner's Google Sheet ----
     const LEADS_URL = "https://script.google.com/macros/s/AKfycby9jZKgVJhN_o97946iT5vC1loveR-HuKB6gAnX4fhhZaedSPdLTrcWfgDzqOgkiW0HZg/exec";
-    const ORDERS_URL = "https://script.google.com/macros/s/AKfycbxEelymwlfQy2EU1aPs3I4rlyKC-duycAJue3KG1-uM05Rl144S6a7FaQq3yx7_GVN3/exec"; // built-in default â€” survives browser data clearing
+    const ORDERS_URL = "https://script.google.com/macros/s/AKfycbxEelymwlfQy2EU1aPs3I4rlyKC-duycAJue3KG1-uM05Rl144S6a7FaQq3yx7_GVN3/exec"; // built-in default — survives browser data clearing
     const SITE_IMG_BASE = "https://inkandblinkco.github.io/ink-and-blink/";
 
     // ---- Passwords are stored as one-way SHA-256 hashes (never plain text) ----
@@ -1684,16 +1684,16 @@
 
     const defaultCategories = ["All", "Katanas", "Anime Figures", "Wands", "Cosplay", "Keychains", "Gifts & Stationery"];
     const defaultProducts = [
-      { id: 1, name: "Demon Slayer Nichirin Katana (Metal)", category: "Katanas", retailPrice: 1999, badge: "ðŸ”¥ Best Seller", img: "https://images.unsplash.com/photo-1589241062272-c0a000071dfa?w=500&auto=format&fit=crop&q=80" },
-      { id: 2, name: "One Piece Roronoa Zoro Wado Ichimonji", category: "Katanas", retailPrice: 2199, badge: "âš¡ High Demand", img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=500&auto=format&fit=crop&q=80" },
-      { id: 3, name: "Naruto Uzumaki Sage Mode PVC Figure", category: "Anime Figures", retailPrice: 1299, badge: "âœ¨ Studio Choice", img: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500&auto=format&fit=crop&q=80" },
-      { id: 4, name: "Gojo Satoru Unlimited Void Figurine", category: "Anime Figures", retailPrice: 1799, badge: "ðŸ”¥ Best Seller", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=80" },
-      { id: 5, name: "Wizard Elder Magic Wand with Box", category: "Wands", retailPrice: 699, badge: "ðŸŽ Great Gift", img: "https://images.unsplash.com/photo-1514539079130-25950c84af65?w=500&auto=format&fit=crop&q=80" },
-      { id: 6, name: "Hermione Granger Light-up Wand", category: "Wands", retailPrice: 899, badge: "âœ¨ Studio Choice", img: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500&auto=format&fit=crop&q=80" }
+      { id: 1, name: "Demon Slayer Nichirin Katana (Metal)", category: "Katanas", retailPrice: 1999, badge: "🔥 Best Seller", img: "https://images.unsplash.com/photo-1589241062272-c0a000071dfa?w=500&auto=format&fit=crop&q=80" },
+      { id: 2, name: "One Piece Roronoa Zoro Wado Ichimonji", category: "Katanas", retailPrice: 2199, badge: "⚡ High Demand", img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=500&auto=format&fit=crop&q=80" },
+      { id: 3, name: "Naruto Uzumaki Sage Mode PVC Figure", category: "Anime Figures", retailPrice: 1299, badge: "✨ Studio Choice", img: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500&auto=format&fit=crop&q=80" },
+      { id: 4, name: "Gojo Satoru Unlimited Void Figurine", category: "Anime Figures", retailPrice: 1799, badge: "🔥 Best Seller", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=80" },
+      { id: 5, name: "Wizard Elder Magic Wand with Box", category: "Wands", retailPrice: 699, badge: "🎁 Great Gift", img: "https://images.unsplash.com/photo-1514539079130-25950c84af65?w=500&auto=format&fit=crop&q=80" },
+      { id: 6, name: "Hermione Granger Light-up Wand", category: "Wands", retailPrice: 899, badge: "✨ Studio Choice", img: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500&auto=format&fit=crop&q=80" }
     ];
 
     const retailTestimonials = [
-      { text: "The Nichirin katana is genuinely display-worthy. Packaging was impeccable â€” arrived without a single scratch. Already ordered two more!", who: "Aarav S.", city: "Mumbai" },
+      { text: "The Nichirin katana is genuinely display-worthy. Packaging was impeccable — arrived without a single scratch. Already ordered two more!", who: "Aarav S.", city: "Mumbai" },
       { text: "Ordered the midnight gift box for my brother's birthday. He hasn't stopped flexing it. Dispatch was within 48 hours!", who: "Priya K.", city: "Delhi" },
       { text: "Finally a store that cares about anime merch seriously. The gojo figure paint finish surprised me at this price.", who: "Rohit M.", city: "Hyderabad" },
       { text: "Third order from Ink & Blink. Their WhatsApp support replies within minutes. That alone keeps me coming back.", who: "Sanya R.", city: "Pune" },
@@ -1702,18 +1702,18 @@
     ];
 
     const retailAnnouncements = [
-      "âœ¨ Free shipping on retail orders above â‚¹999 â€” this week only!",
-      "ðŸ”¥ New collectible drops every Friday â€” 6 PM sharp",
-      "ðŸ“¦ Loved & trusted by collectors across India",
-      "ðŸ’¬ Order instantly on WhatsApp: +91 90755 90745",
-      "ðŸ§¡ Quality-checked & bubble-wrapped before every dispatch"
+      "✨ Free shipping on retail orders above ₹999 — this week only!",
+      "🔥 New collectible drops every Friday — 6 PM sharp",
+      "📦 Loved & trusted by collectors across India",
+      "💬 Order instantly on WhatsApp: +91 90755 90745",
+      "🧡 Quality-checked & bubble-wrapped before every dispatch"
     ];
     const wholesaleAnnouncements = [
-      "ðŸ’¼ Wholesale unlocked â€” B2B pricing active on every product",
-      "ðŸ“¦ Minimum order value â‚¹5,000 for bulk dispatch",
-      "ðŸ’° Reseller margins updated weekly â€” reorder rates stay locked",
-      "ðŸšš Pallet-grade packing & GST invoice available",
-      "ðŸ¤ Dedicated account support on WhatsApp"
+      "💼 Wholesale unlocked — B2B pricing active on every product",
+      "📦 Minimum order value ₹5,000 for bulk dispatch",
+      "💰 Reseller margins updated weekly — reorder rates stay locked",
+      "🚚 Pallet-grade packing & GST invoice available",
+      "🤝 Dedicated account support on WhatsApp"
     ];
 
     let announceTimer = null;
@@ -1802,7 +1802,7 @@
       return new Set((storeHiddenReviews || []).map(String));
     }
 
-    // Free public counter â€” makes "Orders Delivered" grow with every order placed on the store.
+    // Free public counter — makes "Orders Delivered" grow with every order placed on the store.
     // If the counter is unreachable, the base number from the dashboard is shown instead.
     const LIVE_COUNTER = "https://abacus.jasoncameron.dev";
     const LIVE_COUNTER_NS = "inkandblinkco";
@@ -1814,7 +1814,7 @@
     }
     function reviewStarsHtml(n) {
       n = Math.max(1, Math.min(5, Math.round(Number(n) || 5)));
-      return "â˜…".repeat(n) + "â˜†".repeat(5 - n);
+      return "★".repeat(n) + "☆".repeat(5 - n);
     }
 
     function worldGradient(name) {
@@ -2012,7 +2012,7 @@
       const p = cartProductForKey(key);
       if (!p) return key;
       const v = cartVariantFor(p, key);
-      return v && v.name ? p.name + " â€” " + v.name : p.name;
+      return v && v.name ? p.name + " — " + v.name : p.name;
     }
     function cartPriceForKey(key) {
       const p = cartProductForKey(key);
@@ -2113,18 +2113,18 @@
               } else {
                 document.body.classList.add("wholesale");
                 const gridTitle = document.getElementById("grid-title");
-                savedGridTitle = "Wholesale Catalog ðŸ’¼";
+                savedGridTitle = "Wholesale Catalog 💼";
                 if (gridTitle) gridTitle.textContent = savedGridTitle;
                 try { updateFooterModeLink(); } catch (e) {}
               }
             }
             try {
               const cachedProducts = JSON.stringify(products);
-              // keep the offline cache light â€” a 2,000+ product catalog is too big for localStorage
+              // keep the offline cache light — a 2,000+ product catalog is too big for localStorage
               if (cachedProducts.length < 1200000) localStorage.setItem("ink_products", cachedProducts);
               else localStorage.removeItem("ink_products");
               localStorage.setItem("ink_categories", JSON.stringify(categories));
-            } catch (e) { /* storage full â€” the store still works from the cloud copy */ }
+            } catch (e) { /* storage full — the store still works from the cloud copy */ }
             renderCategories();
             renderProducts();
             renderReviews();
@@ -2149,7 +2149,7 @@
             } catch(e) {}
             loadLiveOrderCount();
             loadRemoteReviews();
-            return; // success â€” stop trying sources
+            return; // success — stop trying sources
           }
         } catch (e) {
           // try next source; if all fail, local fallback stays in use
@@ -2211,7 +2211,7 @@
     // script. The old leads spreadsheet must never receive accounts, or the
     // same number gets a fresh row every time they visit.
     function sendLead(rec, type) {
-      // Always the built-in Orders script â€” never a saved/old URL.
+      // Always the built-in Orders script — never a saved/old URL.
       postCustomerRecord(rec, type, ORDERS_URL);
     }
 
@@ -2255,9 +2255,9 @@
       const action = pendingCheckoutAction;
       pendingCheckoutAction = null;
       const first = String(rec.name || "").trim().split(" ")[0] || "there";
-      if (rec.lastMode === "returning") snToast(`You are already our precious customer, ${first}! We logged you in. ðŸ’œ`);
-      else if (rec.lastMode === "signin") snToast(`Welcome back, ${first}! ðŸ‘‹`);
-      else snToast(`Account created â€” welcome, ${first}! ðŸŽ‰`);
+      if (rec.lastMode === "returning") snToast(`You are already our precious customer, ${first}! We logged you in. 💜`);
+      else if (rec.lastMode === "signin") snToast(`Welcome back, ${first}! 👋`);
+      else snToast(`Account created — welcome, ${first}! 🎉`);
       if (action === "placeOrder") { placeOrder(); return; }
       if (action === "whatsapp") { checkoutWhatsApp(); return; }
       revealStore();
@@ -2280,7 +2280,7 @@
       const existing = remote || local;
       if (existing) {
         // This number (or email) already belongs to a customer. Never replace
-        // their original name â€” silently log them into the original account.
+        // their original name — silently log them into the original account.
         const rec = {
           name: existing.name || name,
           phone: existing.phone || phone,
@@ -2306,9 +2306,9 @@
       const hint = document.getElementById("auth-hint");
       if (rec) {
         if (!document.getElementById("signin-name").value.trim()) document.getElementById("signin-name").value = rec.name;
-        hint.textContent = `Found it â€” welcome back, ${rec.name}!`;
+        hint.textContent = `Found it — welcome back, ${rec.name}!`;
       } else {
-        hint.textContent = "New number â€” we'll create your account when you sign in.";
+        hint.textContent = "New number — we'll create your account when you sign in.";
       }
     }
 
@@ -2364,8 +2364,8 @@
       if (on) {
         document.getElementById("ac-avatar").textContent = customerInfo.name.trim().slice(0, 2).toUpperCase();
         document.getElementById("ac-name").textContent = customerInfo.name;
-        document.getElementById("ac-phone").textContent = "ðŸ“± " + customerInfo.phone;
-        document.getElementById("ac-email").textContent = customerInfo.email ? "âœ‰ï¸ " + customerInfo.email : "";
+        document.getElementById("ac-phone").textContent = "📱 " + customerInfo.phone;
+        document.getElementById("ac-email").textContent = customerInfo.email ? "✉️ " + customerInfo.email : "";
         document.getElementById("ac-wish-count").textContent = `(${wishlist.length})`;
         document.getElementById("ac-wholesale-row").style.display = currentMode === "Wholesale" ? "block" : "none";
       }
@@ -2416,8 +2416,8 @@
       closeProfileEditor();
       document.getElementById("ac-avatar").textContent = name.trim().slice(0, 2).toUpperCase();
       document.getElementById("ac-name").textContent = name;
-      document.getElementById("ac-email").textContent = email ? "âœ‰ï¸ " + email : "";
-      snToast("Profile updated. âœ…");
+      document.getElementById("ac-email").textContent = email ? "✉️ " + email : "";
+      snToast("Profile updated. ✅");
     }
     // old entry point kept for compatibility
     function registerCustomer() { createAccount(); }
@@ -2448,14 +2448,14 @@
         const bid = String(b.dataset.id || "");
         const on = wishlist.some(x => String(x) === bid);
         b.classList.toggle("active", on);
-        b.textContent = on ? "â™¥" : "â™¡";
+        b.textContent = on ? "♥" : "♡";
       });
       const pdpId = changedId || ((typeof pdpProduct !== 'undefined' && pdpProduct) ? String(pdpProduct.id) : "");
       if (pdpId) {
         const on = wishlist.some(x => String(x) === String(pdpId));
         document.querySelectorAll(".pdp-wish-btn").forEach(b => {
           b.classList.toggle("active", on);
-          b.textContent = on ? "â™¥" : "â™¡";
+          b.textContent = on ? "♥" : "♡";
         });
       }
     }
@@ -2474,7 +2474,7 @@
           <img src="${p.img}" alt="${p.name}" style="cursor:pointer" onerror="this.style.display='none'" onclick="toggleWishDrawer(false); openPDP('${p.id}')">
           <div class="cart-item-info">
             <div class="cart-item-name" style="cursor:pointer" onclick="toggleWishDrawer(false); openPDP('${p.id}')">${p.name}</div>
-            <div style="font-size:0.85rem; font-weight:700; margin-top:3px;">â‚¹${wishPrice(p)}</div>
+            <div style="font-size:0.85rem; font-weight:700; margin-top:3px;">₹${wishPrice(p)}</div>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; margin-left:auto;">
             <button class="add-btn${isSoldOut(p) ? ' soldout-advance' : ''}" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="${isSoldOut(p) ? `requestAdvancePayment('${p.id}')` : `wishToBag('${p.id}')`}">${isSoldOut(p) ? 'Request on Advance Payment' : 'Add to Bag'}</button>
@@ -2514,7 +2514,7 @@
       cart[String(id)] = (cart[String(id)] || 0) + 1;
       localStorage.setItem("ink_cart", JSON.stringify(cart));
       updateCartUI();
-      snToast(`ðŸ›ï¸ "${p.name}" added to Bag`);
+      snToast(`🛍️ "${p.name}" added to Bag`);
     }
 
     function wishAddAllToBag() {
@@ -2527,7 +2527,7 @@
       updateCartUI();
       toggleWishDrawer(false);
       toggleCart(true);
-      snToast((added ? `ðŸ›ï¸ ${added} item${added > 1 ? "s" : ""} moved to Bag` : "Nothing to move") + (needChoice ? ` Â· ${needChoice} item${needChoice > 1 ? "s" : ""} need an option â€” open it from the wishlist` : ""));
+      snToast((added ? `🛍️ ${added} item${added > 1 ? "s" : ""} moved to Bag` : "Nothing to move") + (needChoice ? ` · ${needChoice} item${needChoice > 1 ? "s" : ""} need an option — open it from the wishlist` : ""));
     }
 
     // ---------- Product Detail Page (PDP) ----------
@@ -2629,9 +2629,9 @@
             <div class="rating-row">${pdpRatingRowHtml(p)}</div>
             <h1>${p.name}</h1>
             <div class="pdp-chips">
-              ${p.world ? `<button class="pdp-chip pdp-chip-link" onclick="pdpFilterWorld()">ðŸŒ ${escHtml(p.world)}</button>` : ""}
+              ${p.world ? `<button class="pdp-chip pdp-chip-link" onclick="pdpFilterWorld()">🌍 ${escHtml(p.world)}</button>` : ""}
               <button class="pdp-chip pdp-chip-link" onclick="pdpFilterCategory()">${escHtml(p.category)}</button>
-              ${p.packQty && p.singleOf ? `<span class="pdp-chip">ðŸ“¦ Pack of ${p.packQty}</span>` : ""}
+              ${p.packQty && p.singleOf ? `<span class="pdp-chip">📦 Pack of ${p.packQty}</span>` : ""}
             </div>
             ${p.badge ? `<div class="pdp-chip">${p.badge}</div>` : ""}
             ${hasVariants(p) ? `
@@ -2642,18 +2642,18 @@
                   const d = currentMode === "Wholesale" ? (Number(v.wholesaleDelta) || 0) : (Number(v.retailDelta) || 0);
                   return `<button class="pdp-variant-chip${i === 0 ? " on" : ""}" data-variant="${i}" onclick="pdpSelectVariant(${i})">
                     ${v.img ? `<img src="${escHtml(v.img)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
-                    <span>${escHtml(v.name)}</span>${d ? `<small>+â‚¹${d}</small>` : ""}
+                    <span>${escHtml(v.name)}</span>${d ? `<small>+₹${d}</small>` : ""}
                   </button>`;
                 }).join("")}
               </div>
             </div>` : ""}
             <div class="price-row" id="pdp-price-row">
-              <span class="price">â‚¹${price}</span>
-              ${currentMode === "Retail" ? `<span class="compare-price">â‚¹${comparePrice}</span>` : ''}
+              <span class="price">₹${price}</span>
+              ${currentMode === "Retail" ? `<span class="compare-price">₹${comparePrice}</span>` : ''}
               ${currentMode === "Retail" && savePct > 0 ? `<span class="save-chip">SAVE ${savePct}%</span>` : ""}
             </div>
-            <div class="ship-hint">${currentMode === "Retail" ? "ðŸšš Free shipping above â‚¹999" : "ðŸ“¦ MOQ â‚¹6,000 per bulk order"}</div>
-            ${linked ? `<button class="pdp-pack-link" onclick="openPDP('${linked.id}')">${p.packOf ? `ðŸ›ï¸ Want more? Get the ${p.packQty}-piece pack â€” â‚¹${activePriceFor(linked)}` : `ðŸ”¹ Just need one? Shop the single piece â€” â‚¹${activePriceFor(linked)}`}</button>` : ""}
+            <div class="ship-hint">${currentMode === "Retail" ? "🚚 Free shipping above ₹999" : "📦 MOQ ₹6,000 per bulk order"}</div>
+            ${linked ? `<button class="pdp-pack-link" onclick="openPDP('${linked.id}')">${p.packOf ? `🛍️ Want more? Get the ${p.packQty}-piece pack — ₹${activePriceFor(linked)}` : `🔹 Just need one? Shop the single piece — ₹${activePriceFor(linked)}`}</button>` : ""}
 
             ${(p.description || "").trim() ? `
             <div class="pdp-details">
@@ -2661,7 +2661,7 @@
               <p>${p.description}</p>
             </div>` : `
             <div class="pdp-details pdp-details-empty">
-              <p>Hand-checked piece by The Artesania Studio. For more details & live photos, message us on WhatsApp â€” we respond in minutes. ðŸ’¬</p>
+              <p>Hand-checked piece by The Artesania Studio. For more details & live photos, message us on WhatsApp — we respond in minutes. 💬</p>
             </div>`}
 
                         <div class="pdp-buy">
@@ -2669,19 +2669,19 @@
               ${isSoldOut(p)
                 ? `<button class="add-btn soldout-advance" onclick="requestAdvancePayment('${p.id}', pdpVariantIndex)">Request on Advance Payment</button>`
                 : `<button class="add-btn" onclick="pdpAddToBag()">${currentMode === "Wholesale" ? "Add to Bulk Order" : "Add to Bag"}</button>`}
-              <button class="pdp-wish-btn ${wished ? "active" : ""}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wished ? "â™¥" : "â™¡"}</button>
+              <button class="pdp-wish-btn ${wished ? "active" : ""}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wished ? "♥" : "♡"}</button>
               <button class="pdp-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share product">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               </button>
             </div>
 
-            ${galleryHasVideo() ? `<div class="pdp-chip">ðŸŽ¬ Product video available â€” check the gallery</div>` : ""}
+            ${galleryHasVideo() ? `<div class="pdp-chip">🎬 Product video available — check the gallery</div>` : ""}
             <div class="pdp-trust">
-              <div>âœ… Hand-checked quality</div>
-              <div>ðŸ“¦ Bubble-wrapped packing</div>
-              <div>ðŸšš Fast India-wide dispatch</div>
+              <div>✅ Hand-checked quality</div>
+              <div>📦 Bubble-wrapped packing</div>
+              <div>🚚 Fast India-wide dispatch</div>
             </div>
-            <a class="pdp-wa" href="#" onclick="pdpWhatsApp(); return false;">ðŸ’¬ Ask about this on WhatsApp</a>
+            <a class="pdp-wa" href="#" onclick="pdpWhatsApp(); return false;">💬 Ask about this on WhatsApp</a>
           </div>
         </div>
 
@@ -2694,7 +2694,7 @@
               <div class="pdp-rel-card" onclick="openPDP('${x.id}')">
                 <div class="pdp-rel-img"><img src="${x.img}" alt="${x.name}" loading="lazy" onerror="this.style.display='none'"></div>
                 <div class="pdp-rel-name">${x.name}</div>
-                <div class="pdp-rel-price">â‚¹${displayPriceFor(x)}</div>
+                <div class="pdp-rel-price">₹${displayPriceFor(x)}</div>
               </div>
             `).join("")}
           </div>
@@ -2710,8 +2710,8 @@
         </section>
         <section class="snitch-eband">
       <h3>Made For The Fandom</h3>
-      <p>Anime collectibles, cosplay props, fan-world merch and gift boxes â€” hand-checked, safely packed and shipped India-wide by The Artesania Studio. New drops every Friday, 6 PM.</p>
-      <button onclick="filterCategory('All')">Explore Everything â†’</button>
+      <p>Anime collectibles, cosplay props, fan-world merch and gift boxes — hand-checked, safely packed and shipped India-wide by The Artesania Studio. New drops every Friday, 6 PM.</p>
+      <button onclick="filterCategory('All')">Explore Everything →</button>
     </section>
         <footer>
       <div class="foot-grid">
@@ -2719,7 +2719,7 @@
           <div class="footer-brand">Ink & Blink</div>
           <div class="footer-sub">The Artesania Studio</div>
           <p>Premium anime collectibles, katanas & gifts by The Artesania Studio. Hand-checked, safely packed, shipped India-wide. New drops every Friday.</p>
-          <p>ðŸ’¬ Direct orders & support: <b>+91 90755 90745</b></p>
+          <p>💬 Direct orders & support: <b>+91 90755 90745</b></p>
         </div>
         <div class="foot-col">
           <h4>Quick Links</h4>
@@ -2728,7 +2728,7 @@
           <a href="#">Shipping</a>
           <a href="#">Replacement Policy</a>
           <a href="#">Contact</a>
-          <a onclick="footerModeSwitch(); return false;">ðŸ’¼ Wholesale Portal</a>
+          <a onclick="footerModeSwitch(); return false;">💼 Wholesale Portal</a>
         </div>
         <div class="foot-col">
           <h4>Shop</h4>
@@ -2741,15 +2741,15 @@
         </div>
         <div class="foot-col">
           <h4>Why Ink & Blink</h4>
-          <a onclick="scrollToGrid(); return false;">ðŸ”¥ Shop Best Sellers</a>
-          <a>ðŸ›¡ï¸ 100% Quality-Checked</a>
-          <a id="foot-dispatch">ðŸšš 72h Avg. Dispatch</a>
-          <a id="foot-orders">ðŸ“¦ 4,800+ Orders Delivered</a>
-          <a id="foot-rating">â­ 4.8â˜… Average Rating</a>
+          <a onclick="scrollToGrid(); return false;">🔥 Shop Best Sellers</a>
+          <a>🛡️ 100% Quality-Checked</a>
+          <a id="foot-dispatch">🚚 72h Avg. Dispatch</a>
+          <a id="foot-orders">📦 4,800+ Orders Delivered</a>
+          <a id="foot-rating">⭐ 4.8★ Average Rating</a>
         </div>
       </div>
       <div class="foot-legal">
-        <span>Â© <span id="foot-year">2026</span> Ink & Blink â€” All Rights Reserved.</span>
+        <span>© <span id="foot-year">2026</span> Ink & Blink — All Rights Reserved.</span>
       </div>
     </footer>
       `;
@@ -2788,7 +2788,7 @@
       if (!thumbs) return;
       thumbs.innerHTML = pdpMedia.map((m, i) => `
         <button class="${i === 0 ? "on" : ""}" onclick="pdpSetMedia(${i})" aria-label="Media ${i + 1}">
-          ${m.type === "image" ? `<img src="${escHtml(m.src)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='ðŸ–¼'">` : `<span>â–¶</span>`}
+          ${m.type === "image" ? `<img src="${escHtml(m.src)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='🖼'">` : `<span>▶</span>`}
         </button>
       `).join("");
     }
@@ -2803,8 +2803,8 @@
       const comparePrice = comparePriceFor(pdpProduct, variant);
       const savePct = Math.max(0, Math.round((comparePrice - price) / comparePrice * 100));
       row.innerHTML = `
-        <span class="price">â‚¹${price}</span>
-        ${currentMode === "Retail" ? `<span class="compare-price">â‚¹${comparePrice}</span>` : ""}
+        <span class="price">₹${price}</span>
+        ${currentMode === "Retail" ? `<span class="compare-price">₹${comparePrice}</span>` : ""}
         ${currentMode === "Retail" && savePct > 0 ? `<span class="save-chip">SAVE ${savePct}%</span>` : ""}
       `;
     }
@@ -2829,14 +2829,14 @@
       localStorage.setItem("ink_cart", JSON.stringify(cart));
       updateCartUI();
       const v = currentPdpVariant();
-      snToast(`ðŸ›ï¸ ${q} Ã— "${pdpProduct.name}${v && v.name ? " â€” " + v.name : ""}" added to Bag`);
+      snToast(`🛍️ ${q} × "${pdpProduct.name}${v && v.name ? " — " + v.name : ""}" added to Bag`);
     }
 
     function pdpWhatsApp() {
       if (!pdpProduct) return;
       const v = currentPdpVariant();
-      const label = v && v.name ? `${pdpProduct.name} â€” ${v.name}` : pdpProduct.name;
-      const msg = `Hi! I'm interested in "${label}" (â‚¹${activePriceFor(pdpProduct, v)}). Can you share more details/photos?`;
+      const label = v && v.name ? `${pdpProduct.name} — ${v.name}` : pdpProduct.name;
+      const msg = `Hi! I'm interested in "${label}" (₹${activePriceFor(pdpProduct, v)}). Can you share more details/photos?`;
       window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
     }
 
@@ -2942,7 +2942,7 @@
 
     // ---------- Search ----------
     let currentSearch = "";
-    let savedGridTitle = "Trending This Week ðŸ”¥";
+    let savedGridTitle = "Trending This Week 🔥";
 
     function normSearch(s) {
       return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -3021,18 +3021,18 @@
     // deleting a banner product falls through to another item from the same
     // category instead of showing a random product.
     const SN_SLIDES = [
-      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "âš”ï¸ Signature Katanas", title: "OWN YOUR<br> FANDOM", sub: "Hand-checked 104 cm katanas â€” display-grade finishes, safely packed and shipped India-wide.", label: "SHOP NOW â†’" },
-      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "ðŸ•·ï¸ LED Masks & Helmets", title: "WEAR<br> THE CHARACTER", sub: "Flicker-eye LED masks and wearable helmets â€” the pieces everyone stops to ask about.", label: "SHOP NOW â†’" },
-      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "ðŸª„ Wands & Magic", title: "CAST A<br> SPELL", sub: "Light-up, fire-effect and boxed wands for the fan who already owns the robe.", label: "SHOP NOW â†’" },
-      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "ðŸŽŽ Collectible Figures", title: "BUILD THE<br> SHELF", sub: "From Q-posket cuties to 1/6 scale showpieces â€” thousands of figures across 47 fan worlds.", label: "SHOP NOW â†’" },
-      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "ðŸŽ The Gift Edit", title: "GIFTS THAT<br> HIT", sub: "Gift-boxed pen sets, diaries and keepsakes â€” ready to gift, wrapped safe and shipped fast.", label: "SHOP NOW â†’" }
+      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "⚔️ Signature Katanas", title: "OWN YOUR<br> FANDOM", sub: "Hand-checked 104 cm katanas — display-grade finishes, safely packed and shipped India-wide.", label: "SHOP NOW →" },
+      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "🕷️ LED Masks & Helmets", title: "WEAR<br> THE CHARACTER", sub: "Flicker-eye LED masks and wearable helmets — the pieces everyone stops to ask about.", label: "SHOP NOW →" },
+      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🪄 Wands & Magic", title: "CAST A<br> SPELL", sub: "Light-up, fire-effect and boxed wands for the fan who already owns the robe.", label: "SHOP NOW →" },
+      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🎎 Collectible Figures", title: "BUILD THE<br> SHELF", sub: "From Q-posket cuties to 1/6 scale showpieces — thousands of figures across 47 fan worlds.", label: "SHOP NOW →" },
+      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "🎁 The Gift Edit", title: "GIFTS THAT<br> HIT", sub: "Gift-boxed pen sets, diaries and keepsakes — ready to gift, wrapped safe and shipped fast.", label: "SHOP NOW →" }
     ];
     const SN_SLIDES_WHOLESALE = [
-      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "ðŸ’¼ Artesania Wholesale", title: "SCALE YOUR<br> STORE", sub: "Reseller pricing on every katana â€” verified margins, MOQ â‚¹6,000 and weekly restocks.", label: "SHOP NOW â†’" },
-      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "ðŸ“¦ B2B Pricing Active", title: "STOCK WHAT<br>SELLS", sub: "LED masks are our fastest reorder â€” reseller price at 1.5Ã— supplier cost.", label: "SHOP NOW â†’" },
-      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "ðŸ¤ Bulk Wands", title: "MARGIN-PROOF<br>MAGIC", sub: "Boxed and light-up wands move in every gift store â€” mixed cases available on request.", label: "SHOP NOW â†’" },
-      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "ðŸ·ï¸ Reseller Prices", title: "FILL THE<br>SHELF", sub: "Figures from entry price to 1/6 scale premium â€” one catalog, one invoice, GST included.", label: "SHOP NOW â†’" },
-      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "ðŸŽ Gift Wholesale", title: "GIFT-PRICE<br>MARGINS", sub: "The gift range that sells all year â€” pallet-grade packing and dedicated support.", label: "SHOP NOW â†’" }
+      { ids: [8932597104797, 15401224241402, 8906321395869, 8693249605789], theme: 1, cat: "Katanas", fromMatch: "104\\s*cm", fromSkip: "stand|keychain|poster|card|sticker", eyebrow: "💼 Artesania Wholesale", title: "SCALE YOUR<br> STORE", sub: "Reseller pricing on every katana — verified margins, MOQ ₹6,000 and weekly restocks.", label: "SHOP NOW →" },
+      { ids: [15402570809594, 9047716036765, 15402570776826, 8867806380189], theme: 2, cat: "Cosplay", eyebrow: "📦 B2B Pricing Active", title: "STOCK WHAT<br>SELLS", sub: "LED masks are our fastest reorder — reseller price at 1.5× supplier cost.", label: "SHOP NOW →" },
+      { ids: [8827761852573, 8827772698781, 8827765096605, 8827766145181], theme: 3, cat: "Wands", eyebrow: "🤝 Bulk Wands", title: "MARGIN-PROOF<br>MAGIC", sub: "Boxed and light-up wands move in every gift store — mixed cases available on request.", label: "SHOP NOW →" },
+      { ids: [8808846000285, 15453946609914, 9026746679453, 8486085492893], theme: 4, cat: "Anime Figures", eyebrow: "🏷️ Reseller Prices", title: "FILL THE<br>SHELF", sub: "Figures from entry price to 1/6 scale premium — one catalog, one invoice, GST included.", label: "SHOP NOW →" },
+      { ids: [15409015914746, 8971827708061, 8715582734493, 15406752235770], theme: 5, cat: "Gifts & Stationery", eyebrow: "🎁 Gift Wholesale", title: "GIFT-PRICE<br>MARGINS", sub: "The gift range that sells all year — pallet-grade packing and dedicated support.", label: "SHOP NOW →" }
     ];
     let snSlideIdx = 0, snSlideTimer = null;
 
@@ -3050,7 +3050,7 @@
       const inCat = (p, cat) => cat === "All" || p.category === cat;
 
       // "Starting from" = the LOWEST price in that product category on the
-      // whole site (retail, or reseller when wholesale mode is on) â€” not the
+      // whole site (retail, or reseller when wholesale mode is on) — not the
       // price of the two photos shown beside it. A slide can narrow the pool
       // with fromMatch/fromSkip (e.g. only real 104 cm swords) and always
       // falls back to the plain category minimum.
@@ -3120,7 +3120,7 @@ box.innerHTML = slides.map((s, i) => {
           const pid = String(p.id).replace(/'/g, "\\'");
           return '<div class="sn-prod-card sn-card-' + (n + 1) + '" role="button" tabindex="0" style="cursor:pointer" onclick="openPDP(\'' + pid + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openPDP(\'' + pid + '\')}">' +
             '<img src="' + String(p.img).replace(/([?&])w=\d+/, "$1w=1600") + '" alt="' + escHtml(p.name) + '" decoding="async">' +
-            (price ? '<span class="sn-prod-price">â‚¹' + price.toLocaleString("en-IN") + '</span>' : '') +
+            (price ? '<span class="sn-prod-price">₹' + price.toLocaleString("en-IN") + '</span>' : '') +
           '</div>';
         }).join("");
         return '<div class="sn-slide sn-t' + (s.theme || 1) + (i === 0 ? " on" : "") + '">' +
@@ -3130,7 +3130,7 @@ box.innerHTML = slides.map((s, i) => {
             '<h2>' + s.title + '</h2>' +
             '<p>' + s.sub + '</p>' +
             '<div class="sn-cta-row">' +
-              (from ? '<div class="sn-from">Starting from <b>â‚¹' + from.toLocaleString("en-IN") + '</b></div>' : '') +
+              (from ? '<div class="sn-from">Starting from <b>₹' + from.toLocaleString("en-IN") + '</b></div>' : '') +
               '<button onclick="snGoCat(' + i + ')">' + s.label + '</button>' +
             '</div>' +
           '</div>' +
@@ -3222,11 +3222,11 @@ box.innerHTML = slides.map((s, i) => {
       nav.innerHTML = "";
       ["All"].concat(categories.filter(c => c !== "All")).forEach(cat => {
         const b = document.createElement("button");
-        const icon = catIcons[cat] || "â­";
-        b.innerHTML = `<span class="nav-ico">${icon}</span><span>${cat === "All" ? "NEW IN" : escHtml(cat)}</span><span class="nav-arrow">â€º</span>`;
+        const icon = catIcons[cat] || "⭐";
+        b.innerHTML = `<span class="nav-ico">${icon}</span><span>${cat === "All" ? "NEW IN" : escHtml(cat)}</span><span class="nav-arrow">›</span>`;
         b.className = currentCategory === cat && !currentWorld && !currentSearch ? "active" : "";
         b.dataset.cat = cat;
-        b.setAttribute("aria-label", cat === "All" ? "New in â€” all products" : cat);
+        b.setAttribute("aria-label", cat === "All" ? "New in — all products" : cat);
         b.onclick = () => {
           filterCategory(cat);
           closeCatDrawer();
@@ -3241,7 +3241,7 @@ box.innerHTML = slides.map((s, i) => {
       row.innerHTML = "";
       const catalogBtn = document.createElement("button");
       catalogBtn.className = "action-btn";
-      catalogBtn.textContent = currentMode === "Wholesale" ? "ðŸ“Š View Full Catalog â†“" : "ðŸ”¥ Shop Best Sellers â†“";
+      catalogBtn.textContent = currentMode === "Wholesale" ? "📊 View Full Catalog ↓" : "🔥 Shop Best Sellers ↓";
       catalogBtn.onclick = () => document.querySelector(".categories-bar").scrollIntoView({ behavior: "smooth" });
       row.appendChild(catalogBtn);
       if (currentMode === "Wholesale") {
@@ -3249,7 +3249,7 @@ box.innerHTML = slides.map((s, i) => {
         waBtn.className = "action-btn";
         waBtn.style.background = "linear-gradient(120deg, #1faf55, #25D366)";
         waBtn.style.boxShadow = "0 4px 16px rgba(37,211,102,0.35)";
-        waBtn.textContent = "ðŸ’¬ Talk to B2B Support";
+        waBtn.textContent = "💬 Talk to B2B Support";
         waBtn.onclick = () => window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hi! I'm interested in wholesale pricing from Ink & Blink."), "_blank");
         row.appendChild(waBtn);
       }
@@ -3267,12 +3267,12 @@ box.innerHTML = slides.map((s, i) => {
     function updateFooterModeLink() {
       const link = document.getElementById("footer-mode-link");
       if (!link) return;
-      link.textContent = currentMode === "Wholesale" ? "ðŸ›ï¸ Switch to Retail Store" : "ðŸ”’ Wholesale Portal";
+      link.textContent = currentMode === "Wholesale" ? "🛍️ Switch to Retail Store" : "🔒 Wholesale Portal";
     }
 
     async function handleModeSwitch(targetMode) {
       if (targetMode === "Wholesale") {
-        const pass = prompt("ðŸ”’ Wholesale Portal Locked.\nEnter Wholesale Password to continue:");
+        const pass = prompt("🔒 Wholesale Portal Locked.\nEnter Wholesale Password to continue:");
         if (pass === null) return;
         const hash = await sha256Hex(pass);
         if (hash === WHOLESALE_HASH) {
@@ -3302,19 +3302,19 @@ box.innerHTML = slides.map((s, i) => {
       }
 
       const gridTitle = document.getElementById("grid-title");
-      savedGridTitle = mode === "Wholesale" ? "Wholesale Catalog ðŸ’¼" : "Trending This Week ðŸ”¥";
+      savedGridTitle = mode === "Wholesale" ? "Wholesale Catalog 💼" : "Trending This Week 🔥";
       if (gridTitle) gridTitle.textContent = savedGridTitle;
       currentPage = 1;
 
-      // legacy hero elements (older layout) â€” guarded so mode switch never breaks
+      // legacy hero elements (older layout) — guarded so mode switch never breaks
       const title = document.getElementById("hero-title");
       const sub = document.getElementById("hero-sub");
       const eyebrow = document.getElementById("hero-eyebrow");
       if (title) title.innerHTML = mode === "Wholesale" ? "Scale Your Store.<br>With Studio Supply." : "Own Your Fandom.<br>Not Just Watch It.";
       if (sub) sub.textContent = mode === "Wholesale"
-        ? "B2B sourcing for anime & gift retail: verified margins, MOQ â‚¹6,000, quality-graded stock and weekly restocks. Built for resellers who reorder."
-        : "From display-grade katanas to studio-quality figures â€” every piece is hand-checked, safely packed and shipped with obsession. New drops every Friday.";
-      if (eyebrow) eyebrow.textContent = mode === "Wholesale" ? "ðŸ’¼ Artesania Wholesale Portal" : "âœ¦ Premium Anime Collectibles & Gifts";
+        ? "B2B sourcing for anime & gift retail: verified margins, MOQ ₹6,000, quality-graded stock and weekly restocks. Built for resellers who reorder."
+        : "From display-grade katanas to studio-quality figures — every piece is hand-checked, safely packed and shipped with obsession. New drops every Friday.";
+      if (eyebrow) eyebrow.textContent = mode === "Wholesale" ? "💼 Artesania Wholesale Portal" : "✦ Premium Anime Collectibles & Gifts";
 
       renderHeroSlider();
       renderProducts();
@@ -3447,8 +3447,8 @@ box.innerHTML = slides.map((s, i) => {
     function updateGridHead(filtered) {
       const title = document.getElementById("grid-title");
       const live = document.getElementById("grid-live");
-      if (currentSearch) title.textContent = `Search: â€œ${currentSearch}â€`;
-      else if (currentWorld && currentCategory !== "All") title.textContent = `${currentCategory} Â· ${currentWorld}`;
+      if (currentSearch) title.textContent = `Search: “${currentSearch}”`;
+      else if (currentWorld && currentCategory !== "All") title.textContent = `${currentCategory} · ${currentWorld}`;
       else if (currentWorld) title.textContent = `${currentWorld} Collection`;
       else if (currentCategory !== "All") title.textContent = currentCategory;
       else title.textContent = savedGridTitle;
@@ -3464,19 +3464,19 @@ box.innerHTML = slides.map((s, i) => {
         return;
       }
       const parts = [];
-      parts.push(`<button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage <= 1 ? "disabled" : ""} aria-label="Previous page">â€¹ Prev</button>`);
+      parts.push(`<button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage <= 1 ? "disabled" : ""} aria-label="Previous page">‹ Prev</button>`);
       pageWindow(currentPage, totalPages).forEach(n => {
-        if (n === "...") { parts.push('<span class="page-gap">â€¦</span>'); return; }
+        if (n === "...") { parts.push('<span class="page-gap">…</span>'); return; }
         parts.push(`<button class="page-btn ${n === currentPage ? "active" : ""}" onclick="goToPage(${n})" aria-label="Page ${n}"${n === currentPage ? ' aria-current="page"' : ""}>${n}</button>`);
       });
-      parts.push(`<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage >= totalPages ? "disabled" : ""} aria-label="Next page">Next â€º</button>`);
+      parts.push(`<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage >= totalPages ? "disabled" : ""} aria-label="Next page">Next ›</button>`);
             wrap.innerHTML = `<div class="page-row">${parts.join("")}</div>
-        <div class="page-meta">Page ${currentPage} of ${totalPages} Â· ${total.toLocaleString("en-IN")} products Â· ${PRODUCTS_PER_PAGE} per page</div>
+        <div class="page-meta">Page ${currentPage} of ${totalPages} · ${total.toLocaleString("en-IN")} products · ${PRODUCTS_PER_PAGE} per page</div>
         <div class="page-meta" style="margin-top:6px">Want more from this category? Message us on <a href="https://wa.me/919075590745" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:700">9075590745</a></div>`;
       wrap.classList.add("on");
     }
 
-    const catIcons = { "All": "ðŸ›ï¸", "Katanas": "ðŸ—¡ï¸", "Anime Figures": "ðŸ§¸", "Wands": "ðŸª„", "Cosplay": "ðŸŽ­", "Keychains": "ðŸ”‘", "Gifts & Stationery": "ðŸŽ" };
+    const catIcons = { "All": "🛍️", "Katanas": "🗡️", "Anime Figures": "🧸", "Wands": "🪄", "Cosplay": "🎭", "Keychains": "🔑", "Gifts & Stationery": "🎁" };
 
     let catsExpandedMobile = false;
     function toggleCatsMore() {
@@ -3592,23 +3592,23 @@ function renderProducts() {
         card.innerHTML = `
           <div class="product-img-wrap">
             <span class="product-tag">${p.packQty && p.singleOf ? "Pack of " + p.packQty : p.category}</span>
-            ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; left:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">â­</span>'}
+            ${p.badge ? `<span class="urgency-badge">${p.badge}</span>` : '<span style="position:absolute; top:12px; left:12px; font-size:0.95rem; filter:drop-shadow(0 0 6px rgba(255,183,3,0.6));">⭐</span>'}
             ${variantCount ? `<span class="variant-count">${variantCount} ${escHtml(variantKindText(p))}</span>` : ""}
-            <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "â™¥" : "â™¡"}</button>
+            <button class="wish-btn ${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "active" : ""}" data-id="${p.id}" onclick="toggleWish('${p.id}', event)" aria-label="Add to wishlist">${wishlist.includes(String(p.id)) || wishlist.includes(Number(p.id)) ? "♥" : "♡"}</button>
             <button class="card-share-btn" onclick="shareProduct('${p.id}', event)" aria-label="Share product" title="Share">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
             <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
           </div>
           <div class="product-info">
-            <div class="rating-row"><span class="stars">â˜…â˜…â˜…â˜…â˜…</span><small>${(Number(storeStats.rating) || 4.8).toFixed(1)} Â· verified buyers</small></div>
+            <div class="rating-row"><span class="stars">★★★★★</span><small>${(Number(storeStats.rating) || 4.8).toFixed(1)} · verified buyers</small></div>
             <h3>${p.name}</h3>
             <div class="price-row${String(activePrice).length >= 6 ? " price-long" : ""}">
-              <span class="price">${variantCount ? "From " : ""}â‚¹${activePrice}</span>
-              ${currentMode === "Retail" ? `<span class="compare-price">â‚¹${comparePrice}</span>` : ''}
+              <span class="price">${variantCount ? "From " : ""}₹${activePrice}</span>
+              ${currentMode === "Retail" ? `<span class="compare-price">₹${comparePrice}</span>` : ''}
               ${currentMode === "Retail" && savePct > 0 ? `<span class="save-chip">SAVE ${savePct}%</span>` : ''}
             </div>
-            <div class="ship-hint">${currentMode === "Retail" ? "ðŸšš Free shipping above â‚¹999" : "ðŸ“¦ MOQ â‚¹6,000 per bulk order"}</div>
+            <div class="ship-hint">${currentMode === "Retail" ? "🚚 Free shipping above ₹999" : "📦 MOQ ₹6,000 per bulk order"}</div>
             <div class="product-footer">
               ${isSoldOut(p) ? '' : `<input type="number" class="qty-input" id="qty-${p.id}" value="1" min="1" max="99">`}
               <button class="add-btn${isSoldOut(p) ? ' soldout-advance' : ''}" onclick="${isSoldOut(p) ? `requestAdvancePayment('${p.id}')` : (variantCount ? `openPDP('${p.id}')` : `addToCart(${p.id})`)}">${isSoldOut(p) ? "Request on Advance Payment" : (variantCount ? "Choose option" : (currentMode === "Wholesale" ? "Add to Bulk Order" : "Add to Bag"))}</button>
@@ -3637,7 +3637,7 @@ function renderProducts() {
     }
     function ratingStatLabel() {
       const r = Number(storeStats.rating);
-      return (isFinite(r) ? r : 4.8).toFixed(1) + "â˜…";
+      return (isFinite(r) ? r : 4.8).toFixed(1) + "★";
     }
     function dispatchStatLabel() {
       const h = Math.max(1, Math.round(Number(storeStats.dispatchHours) || 72));
@@ -3648,9 +3648,9 @@ function renderProducts() {
       const so = document.getElementById("stat-orders"); if (so) so.textContent = orders;
       const sr = document.getElementById("stat-rating"); if (sr) sr.textContent = rating;
       const sd = document.getElementById("stat-dispatch"); if (sd) sd.textContent = dispatch;
-      const fo = document.getElementById("foot-orders"); if (fo) fo.textContent = "ðŸ“¦ " + orders + " Orders Delivered";
-      const fr = document.getElementById("foot-rating"); if (fr) fr.textContent = "â­ " + rating + " Average Rating";
-      const fd = document.getElementById("foot-dispatch"); if (fd) fd.textContent = "ðŸšš " + dispatch + " Avg. Dispatch";
+      const fo = document.getElementById("foot-orders"); if (fo) fo.textContent = "📦 " + orders + " Orders Delivered";
+      const fr = document.getElementById("foot-rating"); if (fr) fr.textContent = "⭐ " + rating + " Average Rating";
+      const fd = document.getElementById("foot-dispatch"); if (fd) fd.textContent = "🚚 " + dispatch + " Avg. Dispatch";
     }
     async function loadLiveOrderCount() {
       if (!storeStats.ordersAuto) return;
@@ -3665,7 +3665,7 @@ function renderProducts() {
           liveOrderDelta = data.value;
           renderStats();
         }
-      } catch (e) { /* counter unavailable â€” keep showing the base number */ }
+      } catch (e) { /* counter unavailable — keep showing the base number */ }
     }
     function bumpLiveOrderCount() {
       if (!storeStats.ordersAuto) return;
@@ -3749,14 +3749,14 @@ function renderProducts() {
       return `<div class="${cls || "pdp-rev-card"}">
         <div class="review-stars">${reviewStarsHtml(r.stars || 5)}</div>
         <p>${escHtml(r.text)}</p>
-        <div class="${cls === "rev-card" ? "rev-who" : "pdp-rev-who"}"><b>${escHtml(r.name || r.who || "Customer")}</b>${r.city ? " Â· " + escHtml(r.city) : ""}${verified ? ' Â· <span class="review-verified">âœ“ Verified Buyer</span>' : ""}${date ? " Â· " + date : ""}</div>
+        <div class="${cls === "rev-card" ? "rev-who" : "pdp-rev-who"}"><b>${escHtml(r.name || r.who || "Customer")}</b>${r.city ? " · " + escHtml(r.city) : ""}${verified ? ' · <span class="review-verified">✓ Verified Buyer</span>' : ""}${date ? " · " + date : ""}</div>
       </div>`;
     }
     function pdpRatingRowHtml(p) {
       const list = reviewsForProduct(p.id);
       const count = list.length;
       const avg = count ? list.reduce((s, r) => s + (Number(r.stars) || 5), 0) / count : (Number(storeStats.rating) || 4.8);
-      return `<span class="stars">â˜…â˜…â˜…â˜…â˜…</span><small>${avg.toFixed(1)} Â· ${count ? count + (count === 1 ? " review" : " reviews") : "verified buyers"}</small>`;
+      return `<span class="stars">★★★★★</span><small>${avg.toFixed(1)} · ${count ? count + (count === 1 ? " review" : " reviews") : "verified buyers"}</small>`;
     }
     function pdpReviewsHtml(p) {
       const list = reviewsForProduct(p.id).slice(0, 12);
@@ -3766,12 +3766,12 @@ function renderProducts() {
         <div class="pdp-rev-head">
           <div>
             <h2>Customer Reviews</h2>
-            <div class="pdp-rev-sub">${count ? `<b>${avg.toFixed(1)}â˜…</b> from ${count} review${count === 1 ? "" : "s"}` : "No reviews for this piece yet â€” be the first."}</div>
+            <div class="pdp-rev-sub">${count ? `<b>${avg.toFixed(1)}★</b> from ${count} review${count === 1 ? "" : "s"}` : "No reviews for this piece yet — be the first."}</div>
           </div>
-          <button class="pdp-rev-write" onclick="openReviewForm(${p.id})">âœï¸ Write a Review</button>
+          <button class="pdp-rev-write" onclick="openReviewForm(${p.id})">✍️ Write a Review</button>
         </div>
         <div class="pdp-rev-list">
-          ${list.length ? list.map(r => reviewCardHtml(r)).join("") : `<div class="pdp-rev-empty">Own <b>${escHtml(p.name)}</b>? Share a quick review â€” it helps other collectors buy with confidence.</div>`}
+          ${list.length ? list.map(r => reviewCardHtml(r)).join("") : `<div class="pdp-rev-empty">Own <b>${escHtml(p.name)}</b>? Share a quick review — it helps other collectors buy with confidence.</div>`}
         </div>
       </section>`;
     }
@@ -3819,7 +3819,7 @@ function renderProducts() {
       const prod = pid ? products.find(x => String(x.id) === String(pid)) : null;
       if (!name) { alert("Please add your name (first name is enough)."); return; }
       if (text.length < 10) { alert("Please write at least a sentence so your review helps other collectors."); return; }
-      if (/https?:\/\/|www\./i.test(text)) { alert("Reviews can't contain links â€” please remove them and try again."); return; }
+      if (/https?:\/\/|www\./i.test(text)) { alert("Reviews can't contain links — please remove them and try again."); return; }
 
       const review = {
         id: "r-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -3831,7 +3831,7 @@ function renderProducts() {
         published: true
       };
 
-      // Reviews go live immediately â€” no approval step.
+      // Reviews go live immediately — no approval step.
       storeReviews = mergeReviewLists([review], storeReviews);
       try { localStorage.setItem("ink_reviews", JSON.stringify(storeReviews)); } catch (e) {}
       try {
@@ -3855,7 +3855,7 @@ function renderProducts() {
         } catch (e) {}
       }
 
-      const waText = "New review for Ink & Blink\n\nRating: " + reviewStars + "â˜…\nName: " + name +
+      const waText = "New review for Ink & Blink\n\nRating: " + reviewStars + "★\nName: " + name +
         (city ? "\nCity: " + city : "") +
         (prod ? "\nProduct: " + prod.name : "") +
         "\n\n" + text + "\n\n(Submitted from the website)";
@@ -3863,16 +3863,16 @@ function renderProducts() {
       if (wa) wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
       const msg = document.getElementById("review-thanks-msg");
       if (reviewUrl) {
-        msg.textContent = "Your review is live on the site â€” thank you! Other collectors can see it right now. ðŸŽ‰";
-        if (wa) wa.textContent = "ðŸ“² Send a copy to the studio on WhatsApp (optional)";
+        msg.textContent = "Your review is live on the site — thank you! Other collectors can see it right now. 🎉";
+        if (wa) wa.textContent = "📲 Send a copy to the studio on WhatsApp (optional)";
       } else {
         msg.textContent = "Your review is showing on this device right away. Tap below to send it to the studio so it appears for every visitor too.";
-        if (wa) wa.textContent = "ðŸ“² Send it to the studio";
+        if (wa) wa.textContent = "📲 Send it to the studio";
       }
       document.getElementById("review-form-body").style.display = "none";
       document.getElementById("review-thanks").style.display = "block";
       document.getElementById("review-modal").scrollTop = 0;
-      snToast("Review posted â€” thank you! ðŸ§¡");
+      snToast("Review posted — thank you! 🧡");
     }
 
     function renderReviews() {
@@ -3888,9 +3888,9 @@ function renderProducts() {
 
       root.innerHTML = `
         <div class="rev-carousel">
-          <button class="rev-nav prev" onclick="revMove(-1)" aria-label="Previous review">â€¹</button>
+          <button class="rev-nav prev" onclick="revMove(-1)" aria-label="Previous review">‹</button>
           <div class="rev-viewport"><div class="rev-track" id="rev-track">${slides}</div></div>
-          <button class="rev-nav next" onclick="revMove(1)" aria-label="Next review">â€º</button>
+          <button class="rev-nav next" onclick="revMove(1)" aria-label="Next review">›</button>
         </div>
         <div class="rev-dots" id="rev-dots"></div>
       `;
@@ -4050,7 +4050,7 @@ function renderProducts() {
           <img src="${escHtml(image)}" alt="${escHtml(label)}" onerror="this.style.display='none'">
           <div style="flex:1;">
             <h4 style="font-size:0.85rem;">${escHtml(label)}</h4>
-            <span class="cart-qty-price">Qty: ${qty} Ã— â‚¹${activePrice}</span>
+            <span class="cart-qty-price">Qty: ${qty} × ₹${activePrice}</span>
           </div>
           <button class="cart-remove-btn" aria-label="Remove item" title="Remove item" onclick="removeFromCart('${escHtml(key)}')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
           </div>
@@ -4062,23 +4062,23 @@ function renderProducts() {
       document.getElementById("cart-count").textContent = `(${totalCount})`;
       const cBadge = document.getElementById("cart-badge");
       if (cBadge) { cBadge.textContent = totalCount; cBadge.classList.toggle("zero", totalCount === 0); }
-      document.getElementById("cart-total-price").textContent = `â‚¹${totalPrice.toLocaleString('en-IN')}.00`;
+      document.getElementById("cart-total-price").textContent = `₹${totalPrice.toLocaleString('en-IN')}.00`;
 
       const hint = document.getElementById("cart-hint");
       if (hint) {
         if (currentMode === "Retail") {
           const FREE_SHIP_AT = 999;
           if (totalPrice >= FREE_SHIP_AT) {
-            hint.textContent = "ðŸŽ‰ You've unlocked FREE shipping!";
+            hint.textContent = "🎉 You've unlocked FREE shipping!";
           } else {
-            hint.textContent = `ðŸŽ Add â‚¹${(FREE_SHIP_AT - totalPrice).toLocaleString('en-IN')} more for FREE shipping`;
+            hint.textContent = `🎁 Add ₹${(FREE_SHIP_AT - totalPrice).toLocaleString('en-IN')} more for FREE shipping`;
           }
         } else {
           const MOQ = 6000;
           if (totalPrice >= MOQ) {
-            hint.textContent = "âœ… Minimum order value cleared â€” ready for bulk dispatch.";
+            hint.textContent = "✅ Minimum order value cleared — ready for bulk dispatch.";
           } else {
-            hint.textContent = `ðŸ“¦ Add â‚¹${(MOQ - totalPrice).toLocaleString('en-IN')} more to reach the â‚¹6,000 MOQ`;
+            hint.textContent = `📦 Add ₹${(MOQ - totalPrice).toLocaleString('en-IN')} more to reach the ₹6,000 MOQ`;
           }
         }
       }
@@ -4086,7 +4086,7 @@ function renderProducts() {
       // sticky bag bar (mobile)
       const sbAmt = document.getElementById("sb-total-amount");
       const sbInfo = document.getElementById("sb-bag-info");
-      if (sbAmt) sbAmt.textContent = "â‚¹" + totalPrice.toLocaleString('en-IN');
+      if (sbAmt) sbAmt.textContent = "₹" + totalPrice.toLocaleString('en-IN');
       if (sbInfo) sbInfo.textContent = totalCount + (totalCount === 1 ? " item" : " items") + " in bag";
       document.body.classList.toggle("bag-empty", totalCount === 0);
     }
@@ -4109,11 +4109,11 @@ function renderProducts() {
           const activePrice = cartPriceForKey(key);
           const subtotal = activePrice * qty;
           total += subtotal;
-          message += "- " + cartNameForKey(key) + " (Qty: " + qty + ") - â‚¹" + subtotal + "\n";
+          message += "- " + cartNameForKey(key) + " (Qty: " + qty + ") - ₹" + subtotal + "\n";
         }
       }
 
-      message += "\nEstimated Total: â‚¹" + total.toLocaleString('en-IN') + "\n\nThank you for shopping with Ink & Blink!";
+      message += "\nEstimated Total: ₹" + total.toLocaleString('en-IN') + "\n\nThank you for shopping with Ink & Blink!";
       window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
     }
 
@@ -4135,7 +4135,7 @@ function renderProducts() {
     }
 
     function shippingNoteFor(subtotal) {
-      if (currentMode === "Wholesale") return subtotal >= 6000 ? "Pallet-grade packing included (MOQ met)" : "MOQ â‚¹6,000 per bulk order - confirm with team";
+      if (currentMode === "Wholesale") return subtotal >= 6000 ? "Pallet-grade packing included (MOQ met)" : "MOQ ₹6,000 per bulk order - confirm with team";
       return subtotal >= 999 ? "FREE shipping" : "Shipping calculated after confirmation";
     }
 
@@ -4219,7 +4219,7 @@ function renderProducts() {
 
       document.getElementById("op-items").innerHTML = order.items.map(it => {
         const thumb = it.img ? `<img class="op-item-img" src="${escHtml(it.img)}" alt="">` : "";
-        return `<div class="op-item"><span class="op-item-left">${thumb}<span>${escHtml(it.name)} Ã— ${it.qty}</span></span><b>â‚¹${it.subtotal.toLocaleString("en-IN")}</b></div>`;
+        return `<div class="op-item"><span class="op-item-left">${thumb}<span>${escHtml(it.name)} × ${it.qty}</span></span><b>₹${it.subtotal.toLocaleString("en-IN")}</b></div>`;
       }).join("");
       document.getElementById("op-number").textContent = order.orderNumber;
       document.getElementById("op-total").textContent = order.total.toLocaleString("en-IN");
@@ -4263,7 +4263,7 @@ function renderProducts() {
     const footYear = document.getElementById("foot-year");
     if (footYear) footYear.textContent = new Date().getFullYear();
 
-    // Store opens directly for everyone â€” creating an account / signing in is optional
+    // Store opens directly for everyone — creating an account / signing in is optional
     revealStore();
     renderStats();
     loadLiveOrderCount();
