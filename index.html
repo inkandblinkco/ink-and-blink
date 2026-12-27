@@ -2889,6 +2889,30 @@
       }
     }
 
+    function isHomeView() {
+      const pdpOpen = document.getElementById("pdp-view") && document.getElementById("pdp-view").classList.contains("open");
+      const cartOpen = document.getElementById("cart-drawer") && document.getElementById("cart-drawer").classList.contains("open");
+      const wishOpen = document.getElementById("wishlist-drawer") && document.getElementById("wishlist-drawer").classList.contains("open");
+      const accountOpen = document.getElementById("account-modal") && document.getElementById("account-modal").style.display === "flex";
+      const catOpen = document.getElementById("cat-drawer") && document.getElementById("cat-drawer").classList.contains("open");
+      return !pdpOpen && !cartOpen && !wishOpen && !accountOpen && !catOpen &&
+        !currentSearch && !currentWorld && (currentCategory === "All" || !currentCategory) && currentPage === 1;
+    }
+    function goHomeView() {
+      try { closePDP(true); } catch(e) {}
+      try { toggleCart(false); } catch(e) {}
+      try { toggleWishDrawer(false); } catch(e) {}
+      try { hideAccount(); } catch(e) {}
+      try { closeCatDrawer(); } catch(e) {}
+      currentSearch = "";
+      const si = document.getElementById("search-input"); if (si) si.value = "";
+      const sc = document.getElementById("search-clear"); if (sc) sc.style.display = "none";
+      currentWorld = "";
+      currentCategory = "All";
+      currentPage = 1;
+      try { renderWorlds(); renderSubfilters(); renderProducts(); renderSnNav(); } catch(e) {}
+      try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e) {}
+    }
     window.addEventListener("popstate", e => {
       const st = e.state;
       if (st && st.pdp) {
@@ -2897,11 +2921,21 @@
         return;
       }
       const view = document.getElementById("pdp-view");
-      if (view && view.classList.contains("open")) closePDP(true);
+      if (view && view.classList.contains("open")) { closePDP(true); }
+      if (isHomeView()) {
+        // Already on home page: allow browser to leave site.
+        if (st && st.ink === 'home') { history.back(); }
+        return;
+      }
+      // Any non-home view: go to home page instead of leaving site.
+      goHomeView();
+      try { history.pushState({ink:'home'}, "", location.pathname + location.search); } catch(e) {}
     });
     // A reload while a product page was open should start clean (no ghost history entry).
     if (history.state && history.state.pdp) {
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      try { history.replaceState({ink:'home'}, "", location.pathname + location.search); } catch (e) {}
+    } else {
+      try { history.replaceState({ink:'root'}, "", location.href); history.pushState({ink:'home'}, "", location.href); } catch(e) {}
     }
 
     document.addEventListener("keydown", e => { if (e.key === "Escape") { closePDP(); hideAccount(); toggleWishDrawer(false); toggleCart(false); closeCatDrawer(); } });
